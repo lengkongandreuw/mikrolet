@@ -1,0 +1,182 @@
+{
+  "source": "C:\\Users\\lenovo\\Documents\\mikrolet\\mikrolet",
+  "destination": "SourceAssets/Vehicles/UserDrop-2026-12-10",
+  "receivedDate": "2026-12-10",
+  "status": "archived-and-byte-verified; awaiting model validation",
+  "fileCount": 17,
+  "totalBytes": 20145699.0,
+  "files": [
+    {
+      "path": "m1.jpeg",
+      "bytes": 1772093,
+      "sha256": "02A21AE61DF7EE59F1F0A26278AEFAE9C23804330BA35E2A22A509CCF91CBABD",
+      "verified": true
+    },
+    {
+      "path": "m2.jpeg",
+      "bytes": 1828480,
+      "sha256": "7C008B335EA653FD9F2E2A9470E326D21AD567B48D1FFDA8A94B7FE0047DE7B8",
+      "verified": true
+    },
+    {
+      "path": "m3.jpeg",
+      "bytes": 1857805,
+      "sha256": "8E1C77ADA9974028A2D1FE8102B38AFF1C5D6065FEA46FD26E27D97B97647928",
+      "verified": true
+    },
+    {
+      "path": "m4.jpeg",
+      "bytes": 1882222,
+      "sha256": "326C0E1E32C716B9886D2E3F0D526DB5FC6C1E599D4B22B6C8FDC9D45E98ED90",
+      "verified": true
+    },
+    {
+      "path": "microlet 1.fbx",
+      "bytes": 241472,
+      "sha256": "13400655733C4D49B655F2E1EFC46A6AB2939EFD5986BE9A83D4CA7901E63E84",
+      "verified": true
+    },
+    {
+      "path": "microlet 1.zip",
+      "bytes": 2724016,
+      "sha256": "D09297F861403A35D054339AC0FD4DF2B55CCAF55452A23A7F0946822708B3B7",
+      "verified": true
+    },
+    {
+      "path": "microlet 3.zip",
+      "bytes": 1202510,
+      "sha256": "4E3FB7E0B75AE65A54F8EC5428F4C63829490CEBEE91808C4C89AA60A6C95BEF",
+      "verified": true
+    },
+    {
+      "path": "microlet_1.fbm/microlet_1_basecolor.jpg",
+      "bytes": 2373144,
+      "sha256": "AE1A486639455085C83367C1355187B1476D687C27CBC7D32F795BAB45B42DC7",
+      "verified": true
+    },
+    {
+      "path": "microlet_1.fbx",
+      "bytes": 379904,
+      "sha256": "87EA7C08D1470C00F8B4537676028A19F346E14D8774E3FFE8B895814319E6A6",
+      "verified": true
+    },
+    {
+      "path": "mikrolet 2.zip",
+      "bytes": 1254944,
+      "sha256": "4446FDEDC718B2F82BFBD70F897B7C126762AA796765CE25670D03C0F744D5C4",
+      "verified": true
+    },
+    {
+      "path": "mikrolet4.zip",
+      "bytes": 1055092,
+      "sha256": "474A9265EB632C5AD3758B4D3CBF79B928B64E68B90777514634D37B9338A552",
+      "verified": true
+    },
+    {
+      "path": "tripo_convert_4bb4de9a-8cd4-4d24-a68d-f0588492acab.fbm/tripo_image_4bb4de9a-8cd4-4d24-a68d-f0588492acab_0_0.jpg",
+      "bytes": 865694,
+      "sha256": "69C5160E22F889C12FF93F7BC2F6A33868EFB4455A8BC8D15AE0FD3F76E5C95B",
+      "verified": true
+    },
+    {
+      "path": "tripo_convert_4bb4de9a-8cd4-4d24-a68d-f0588492acab.fbx",
+      "bytes": 356300,
+      "sha256": "A6D02736D5F294615164962F3AE956553AF7CD228D5C93F6D9EC8CC487AD1004",
+      "verified": true
+    },
+    {
+      "path": "tripo_convert_c77dacec-d2ad-4716-bb8d-a9b2aa58f4fd.fbm/tripo_image_c77dacec-d2ad-4716-bb8d-a9b2aa58f4fd_0_0.jpg",
+      "bytes": 925759,
+      "sha256": "A9EE6989AECA5325F866B1275E2E974A337EBD22041E8F596926E4C2D8F3B745",
+      "verified": true
+    },
+    {
+      "path": "tripo_convert_c77dacec-d2ad-4716-bb8d-a9b2aa58f4fd.fbx",
+      "bytes": 350972,
+      "sha256": "AC9357F7E6B88AAA2675866C11E1382EE48678642238869431BEC5B25EDF5EFF",
+      "verified": true
+    },
+    {
+      "path": "tripo_convert_df8cb370-de0c-4da8-83ed-e8bc55049da1.fbm/tripo_image_df8cb370-de0c-4da8-83ed-e8bc55049da1_0_0.jpg",
+      "bytes": 723104,
+      "sha256": "78468C90AC35B4A5658DB8EAFBCC9DF01EC8EE500009181D7C50A630D0775671",
+      "verified": true
+    },
+    {
+      "path": "tripo_convert_df8cb370-de0c-4da8-83ed-e8bc55049da1.fbx",
+      "bytes": 352188,
+      "sha256": "ED13CA7D0850CF75DB08403F5E6EC81EC8E16FF6AACE7D04AA777154869A8046",
+      "verified": true
+    }
+  ],
+  "archives": [
+    {
+      "archive": "microlet 1.zip",
+      "entries": [
+        {
+          "path": "microlet_1.fbx",
+          "bytes": 379904,
+          "sha256": "87EA7C08D1470C00F8B4537676028A19F346E14D8774E3FFE8B895814319E6A6",
+          "matchesLooseFile": true
+        },
+        {
+          "path": "microlet_1.fbm/microlet_1_basecolor.jpg",
+          "bytes": 2373144,
+          "sha256": "AE1A486639455085C83367C1355187B1476D687C27CBC7D32F795BAB45B42DC7",
+          "matchesLooseFile": true
+        }
+      ]
+    },
+    {
+      "archive": "microlet 3.zip",
+      "entries": [
+        {
+          "path": "tripo_convert_4bb4de9a-8cd4-4d24-a68d-f0588492acab.fbx",
+          "bytes": 356300,
+          "sha256": "A6D02736D5F294615164962F3AE956553AF7CD228D5C93F6D9EC8CC487AD1004",
+          "matchesLooseFile": true
+        },
+        {
+          "path": "tripo_convert_4bb4de9a-8cd4-4d24-a68d-f0588492acab.fbm/tripo_image_4bb4de9a-8cd4-4d24-a68d-f0588492acab_0_0.jpg",
+          "bytes": 865694,
+          "sha256": "69C5160E22F889C12FF93F7BC2F6A33868EFB4455A8BC8D15AE0FD3F76E5C95B",
+          "matchesLooseFile": true
+        }
+      ]
+    },
+    {
+      "archive": "mikrolet 2.zip",
+      "entries": [
+        {
+          "path": "tripo_convert_c77dacec-d2ad-4716-bb8d-a9b2aa58f4fd.fbx",
+          "bytes": 350972,
+          "sha256": "AC9357F7E6B88AAA2675866C11E1382EE48678642238869431BEC5B25EDF5EFF",
+          "matchesLooseFile": true
+        },
+        {
+          "path": "tripo_convert_c77dacec-d2ad-4716-bb8d-a9b2aa58f4fd.fbm/tripo_image_c77dacec-d2ad-4716-bb8d-a9b2aa58f4fd_0_0.jpg",
+          "bytes": 925759,
+          "sha256": "A9EE6989AECA5325F866B1275E2E974A337EBD22041E8F596926E4C2D8F3B745",
+          "matchesLooseFile": true
+        }
+      ]
+    },
+    {
+      "archive": "mikrolet4.zip",
+      "entries": [
+        {
+          "path": "tripo_convert_df8cb370-de0c-4da8-83ed-e8bc55049da1.fbx",
+          "bytes": 352188,
+          "sha256": "ED13CA7D0850CF75DB08403F5E6EC81EC8E16FF6AACE7D04AA777154869A8046",
+          "matchesLooseFile": true
+        },
+        {
+          "path": "tripo_convert_df8cb370-de0c-4da8-83ed-e8bc55049da1.fbm/tripo_image_df8cb370-de0c-4da8-83ed-e8bc55049da1_0_0.jpg",
+          "bytes": 723104,
+          "sha256": "78468C90AC35B4A5658DB8EAFBCC9DF01EC8EE500009181D7C50A630D0775671",
+          "matchesLooseFile": true
+        }
+      ]
+    }
+  ]
+}

@@ -33,6 +33,8 @@ URP uses the template's lightweight Mobile pipeline, 2x MSAA, no depth/opaque ca
 
 ## Approved direction
 
+User-supplied vehicle sources are archived in `SourceAssets/Vehicles/UserDrop-2026-12-10/`. See `Documentation/VEHICLE-ASSET-INVENTORY.md` and `vehicle-source-manifest.json` for the phase plan, source mapping and verified checksums. These sources await Phase 2 model validation.
+
 - Miniature diorama world, rounded toy-like vehicle forms, matte materials, tropical pastel colors.
 - Minimal, distinctive mechanic/workshop UI; English is the default language.
 - Final UI artwork (cards, panels, buttons, icons and decorative frames) must be generated with GPT Images. Unity code handles interaction, layout and dynamic text. Phase 0 contains diagnostic text only, not final designed UI components.
