@@ -1,0 +1,125 @@
+{
+  "browserName": "chrome",
+  "version": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "mode": "headless, isolated test profile",
+  "loadMs": 4435,
+  "graphics": {
+    "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "renderer": "ANGLE (AMD, AMD Radeon (TM) Graphics (0x000015E7) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+  },
+  "checks": {
+    "load": true,
+    "wasd": true,
+    "arrows": true,
+    "pause": true,
+    "reset": true,
+    "resize": true,
+    "reload": true
+  },
+  "fps": {
+    "samples": [
+      60.08360290527344,
+      60.01809310913086,
+      59.98123550415039,
+      59.973567962646484,
+      59.9664192199707,
+      59.972618103027344,
+      59.96669006347656,
+      59.96037292480469,
+      59.965824127197266,
+      59.9683837890625
+    ],
+    "minimum": 59.96037292480469,
+    "average": 59.985680770874026
+  },
+  "initial": {
+    "x": 0,
+    "z": 0,
+    "fps": 10.020040512084961,
+    "elapsed": 0.019999992102384567,
+    "inputFrames": 0,
+    "resetCount": 0,
+    "paused": false
+  },
+  "forward": {
+    "x": 0,
+    "z": 7.202998638153076,
+    "fps": 46.56398391723633,
+    "elapsed": 1.2939997911453247,
+    "inputFrames": 61,
+    "resetCount": 0,
+    "paused": false
+  },
+  "right": {
+    "x": 4.549999237060547,
+    "z": 7.202998638153076,
+    "fps": 58.63941192626953,
+    "elapsed": 2.3099987506866455,
+    "inputFrames": 100,
+    "resetCount": 0,
+    "paused": false
+  },
+  "backward": {
+    "x": 4.549999237060547,
+    "z": 3.9409995079040527,
+    "fps": 59.804420471191406,
+    "elapsed": 3.059998035430908,
+    "inputFrames": 128,
+    "resetCount": 0,
+    "paused": false
+  },
+  "left": {
+    "x": 1.2810001373291016,
+    "z": 3.9409995079040527,
+    "fps": 60.01438903808594,
+    "elapsed": 4.059997081756592,
+    "inputFrames": 156,
+    "resetCount": 0,
+    "paused": false
+  },
+  "paused": {
+    "x": 1.2810001373291016,
+    "z": 3.9409995079040527,
+    "fps": 60.02140808105469,
+    "elapsed": 4.093997478485107,
+    "inputFrames": 156,
+    "resetCount": 0,
+    "paused": true
+  },
+  "reset": {
+    "x": 0,
+    "z": 0,
+    "fps": 60.02717208862305,
+    "elapsed": 4.977000713348389,
+    "inputFrames": 156,
+    "resetCount": 1,
+    "paused": false
+  },
+  "arrow": {
+    "x": 0,
+    "z": 3.1569995880126953,
+    "fps": 59.969970703125,
+    "elapsed": 5.7440032958984375,
+    "inputFrames": 183,
+    "resetCount": 1,
+    "paused": false
+  },
+  "reloaded": {
+    "x": 0,
+    "z": 0,
+    "fps": 10.117362022399902,
+    "elapsed": 0.019999992102384567,
+    "inputFrames": 0,
+    "resetCount": 0,
+    "paused": false
+  },
+  "errors": [],
+  "consoleErrors": [],
+  "networkFailures": []
+}

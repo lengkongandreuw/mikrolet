@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-10",
+  "timezone": "Asia/Shanghai",
+  "cpu": {
+    "Name": "AMD Ryzen 7 7730U with Radeon Graphics         ",
+    "NumberOfLogicalProcessors": 16
+  },
+  "gpu": [
+    {
+      "Name": "AMD Radeon (TM) Graphics",
+      "DriverVersion": "31.0.21921.13001"
+    }
+  ],
+  "ramGB": 13.9,
+  "unity": "6000.6.3f1",
+  "webBuildSupport": true
+}
