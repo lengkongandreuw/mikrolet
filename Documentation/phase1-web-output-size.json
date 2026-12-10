@@ -1,0 +1,75 @@
+{
+  "totalBytes": 44073810.0,
+  "fileCount": 17,
+  "compression": "Disabled",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 6425
+    },
+    {
+      "path": "Build\\MIKROLET-Web-Phase1.data",
+      "bytes": 9888627
+    },
+    {
+      "path": "Build\\MIKROLET-Web-Phase1.framework.js",
+      "bytes": 331609
+    },
+    {
+      "path": "Build\\MIKROLET-Web-Phase1.loader.js",
+      "bytes": 20263
+    },
+    {
+      "path": "Build\\MIKROLET-Web-Phase1.wasm",
+      "bytes": 33812772
+    },
+    {
+      "path": "TemplateData\\favicon.ico",
+      "bytes": 2305
+    },
+    {
+      "path": "TemplateData\\fullscreen-button.png",
+      "bytes": 175
+    },
+    {
+      "path": "TemplateData\\MemoryProfiler.png",
+      "bytes": 665
+    },
+    {
+      "path": "TemplateData\\progress-bar-empty-dark.png",
+      "bytes": 96
+    },
+    {
+      "path": "TemplateData\\progress-bar-empty-light.png",
+      "bytes": 109
+    },
+    {
+      "path": "TemplateData\\progress-bar-full-dark.png",
+      "bytes": 74
+    },
+    {
+      "path": "TemplateData\\progress-bar-full-light.png",
+      "bytes": 84
+    },
+    {
+      "path": "TemplateData\\style.css",
+      "bytes": 1666
+    },
+    {
+      "path": "TemplateData\\unity-logo-dark.png",
+      "bytes": 3042
+    },
+    {
+      "path": "TemplateData\\unity-logo-light.png",
+      "bytes": 3077
+    },
+    {
+      "path": "TemplateData\\unity-logo-title-footer.png",
+      "bytes": 1151
+    },
+    {
+      "path": "TemplateData\\webmemd-icon.png",
+      "bytes": 1670
+    }
+  ]
+}

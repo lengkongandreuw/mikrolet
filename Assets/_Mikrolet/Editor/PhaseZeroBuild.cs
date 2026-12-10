@@ -16,6 +16,11 @@ namespace Mikrolet.Editor
         [MenuItem("MIKROLET/Phase 0/Create Test Scene")]
         public static void CreateScene()
         {
+            CreateBaseScene(true);
+        }
+
+        internal static void CreateBaseScene(bool savePhaseZero)
+        {
             Directory.CreateDirectory("Assets/_Mikrolet/Scenes");
             Directory.CreateDirectory("Assets/_Mikrolet/Art/Materials");
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
@@ -95,13 +100,16 @@ namespace Mikrolet.Editor
             controller.controls = controls;
             cam.transform.position = cube.transform.position + new Vector3(10, 14, -16);
             cam.transform.LookAt(cube.transform.position);
-            EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            if (savePhaseZero)
+            {
+                EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), ScenePath);
+                EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            }
             AssetDatabase.SaveAssets();
             Debug.Log("MIKROLET_PHASE0_SCENE_READY");
         }
 
-        private static Material Material(string name, Color color)
+        internal static Material Material(string name, Color color)
         {
             var path = "Assets/_Mikrolet/Art/Materials/" + name + ".mat";
             var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
@@ -117,7 +125,7 @@ namespace Mikrolet.Editor
             return mat;
         }
 
-        private static GameObject Box(string name, Vector3 position, Vector3 scale, Material material)
+        internal static GameObject Box(string name, Vector3 position, Vector3 scale, Material material)
         {
             var obj = GameObject.CreatePrimitive(PrimitiveType.Cube);
             obj.name = name;
@@ -127,7 +135,7 @@ namespace Mikrolet.Editor
             return obj;
         }
 
-        private static Text Label(Transform parent, string name, Vector2 position, Vector2 size, int fontSize, TextAnchor alignment)
+        internal static Text Label(Transform parent, string name, Vector2 position, Vector2 size, int fontSize, TextAnchor alignment)
         {
             var obj = new GameObject(name, typeof(RectTransform), typeof(Text), typeof(Shadow));
             obj.transform.SetParent(parent, false);

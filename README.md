@@ -1,4 +1,4 @@
-# MIKROLET — Phase 0
+# MIKROLET — Phase 1 prototype
 
 Unity project for the browser-first mikrolet driving game.
 
@@ -7,14 +7,27 @@ Unity project for the browser-first mikrolet driving game.
 Open this folder in Unity Hub using **6000.6.3f1** with **Web Build Support** installed.
 The editor version is recorded for reproducibility; its fit with the PRD's LTS requirement must be settled before production.
 
-- Scene: `Assets/_Mikrolet/Scenes/WebSpike.unity` (created by the build script).
-- Menu: `MIKROLET > Phase 0 > Create Test Scene`.
-- Menu: `MIKROLET > Phase 0 > Build Web`.
-- Command line: run `Tools/Build-Web.ps1` in PowerShell.
-- Web output: sibling folder `MIKROLET-Web-Phase0`.
+- Active scene: `Assets/_Mikrolet/Scenes/CityPrototype.unity`.
+- Menu: `MIKROLET > Phase 1 > Create Prototype`.
+- Menu: `MIKROLET > Phase 1 > Build Web`.
+- Command line: run `Tools/Build-Web.ps1 -Phase 1` in PowerShell. Use `-Phase 0` for the original spike.
+- Web output: sibling folder `MIKROLET-Web-Phase1`.
+- Preview: run `Tools/Start-Preview.ps1` or `node Tools/Serve-Web.cjs`, then open `http://127.0.0.1:8080`.
 - Serve that folder over HTTP; do not open `index.html` using `file://`.
 
-The Phase 0 scene is a technical validation arena. WASD/arrows move the cube, R resets, P/Esc toggles pause. The camera follows the cube. The labels report position, input frames, reset count and approximate FPS. There is no passenger, economy or driving physics system yet.
+The user approved Phase 0 and requested three browser journeys for Phase 1, overriding the PRD's initial ten-journey test count for this phase. The original `WebSpike.unity` remains available as the technical validation scene.
+
+## Driving and passenger prototype
+
+W / Up accelerates. S / Down brakes and then reverses. A / D (or Left / Right) steers. Space is the handbrake. E interacts with a stop below 3 km/h, R recovers to the terminal, P / Esc pauses. Click the canvas to focus keyboard input.
+
+The greybox has Terminal (z=0), School (z=24) and Market (z=-24), with marked 4.5 m interaction radii. Waiting capsule passengers have locked fares and unique trip IDs. The terminal has nine passengers for the school to exercise the eight-seat capacity; School has one for Market; Market has one for Terminal. Press E once for each boarding passenger. At a correct destination, one E drops off all matching onboard passengers. Target stops turn yellow while a matching passenger is onboard.
+
+The placeholder minivan uses a kinematic Rigidbody, swept box checks against obstacle blocks, fixed upright orientation, and bounded movement. These are prototype arcade controls, not production wheel physics. Recovery preserves passengers, balance and receipts. Every valid completed passenger trip credits its fare once; an independent ledger also rejects duplicate trip IDs. Passengers transition through Waiting → Boarding → Onboard → Exiting → Despawned.
+
+Balances and passenger state are in memory for Phase 1. Reload starts a fresh session at Rp10,000; persistent save/load and garage customization belong to Phase 3. HUD is English diagnostic text, not the final GPT Images workshop UI.
+
+`node Tools/Phase1-Browser-Test.cjs` runs the three journeys with real browser keyboard events and read-only gameplay telemetry. It also checks moving pickup rejection, steering, full capacity, unique seats, wrong destination, pause, recovery, repeated interaction, resize and scene reload. `PhaseOneChecks.Run` validates transaction/state invariants before every Phase 1 Web build.
 
 URP uses the template's lightweight Mobile pipeline, 2x MSAA, no depth/opaque camera textures and a 40 m shadow distance. Web build compression is disabled for the first local HTTP test; release transfer compression and production budgets remain future work.
 

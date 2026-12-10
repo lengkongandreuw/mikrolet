@@ -4,7 +4,7 @@ Tanggal: 10 Desember 2026 (Asia/Shanghai).
 
 ## Status
 
-Build Web berhasil, pengujian browser lulus, siap ditinjau pengguna. Persetujuan gate belum diberikan. Fase 1 belum dimulai.
+Build Web berhasil dan pengujian browser lulus. Pengguna telah menyetujui gate Fase 0 dan mengizinkan pengerjaan Fase 1 dengan tiga perjalanan uji di browser. Catatan pemilihan LTS untuk produksi tetap berlaku.
 
 ## Pemeriksaan Unity dan Web Build Support
 
@@ -72,4 +72,4 @@ Percobaan kompilasi awal menemukan tipe penghitung build berupa `int` pada versi
 
 ## Tinjauan gate
 
-Kriteria teknis scene terbuka di Chrome, menerima input, dan berjalan tanpa error fatal sudah diuji. Persetujuan pengguna dan keputusan versi LTS masih tercatat sebagai tindak lanjut. Jangan menandai fase berikutnya selesai atau memulai produksi aset final berdasarkan scene ini.
+Kriteria teknis scene terbuka di Chrome, menerima input, dan berjalan tanpa error fatal sudah diuji dan gate disetujui pengguna. Keputusan versi LTS untuk produksi tetap tercatat sebagai tindak lanjut. Persetujuan ini mengizinkan prototipe Fase 1; produksi aset final tetap mengikuti gate Fase 2.

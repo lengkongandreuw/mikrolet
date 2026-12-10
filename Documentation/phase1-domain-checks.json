@@ -1,0 +1,1 @@
+{"result":"passed","assertions":13,"cases":["speed gate","invalid speed","capacity reservations","boarding gate","wrong destination","moving dropoff","batch settlement","repeat interaction","seat release","duplicate receipt","negative credit","duplicate passenger","session reset"]}

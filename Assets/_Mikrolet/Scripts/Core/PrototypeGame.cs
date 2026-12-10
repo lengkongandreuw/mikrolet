@@ -1,0 +1,157 @@
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+using UnityEngine;
+using UnityEngine.InputSystem;
+using UnityEngine.UI;
+
+namespace Mikrolet
+{
+    [Serializable] public sealed class PrototypeZone
+    {
+        public string id, title;
+        public Vector3 position;
+        public Renderer marker;
+    }
+    public sealed class PrototypeGame : MonoBehaviour
+    {
+        public ArcadeVehicle vehicle;
+        public Camera followCamera;
+        public Text status, controls, objective, feedback;
+        public PrototypeZone[] zones;
+        public Transform[] passengerVisuals;
+        public Transform[] passengerSeats;
+        private PassengerSession session;
+        private string message = "Welcome to the terminal. Stop and press E to board a passenger.";
+        private bool paused;
+        private float clock, telemetryClock, smoothDelta = 1f / 60;
+        private string sessionId;
+        private readonly Vector3 cameraOffset = new Vector3(12, 19, -20);
+        [DllImport("__Internal")] private static extern void MikroletPhaseOneReport(string json);
+        [Serializable] private sealed class State
+        {
+            public string phase = "1", sessionId, zone, message;
+            public float x, z, speed, heading, fps;
+            public bool paused;
+            public int balance, occupied, completed, resets, collisionStops;
+            public List<TripView> passengers = new List<TripView>();
+            public List<FareReceipt> receipts = new List<FareReceipt>();
+        }
+        [Serializable] private sealed class TripView
+        {
+            public string id, pickup, destination, state;
+            public int fare, seat;
+        }
+        private void Start()
+        {
+            Application.targetFrameRate = 60;
+            sessionId = Guid.NewGuid().ToString("N");
+            session = new PassengerSession();
+            for (int i = 0; i < 9; i++) session.Add(new PassengerTrip("terminal-school-" + (i + 1), "terminal", "school", 3000));
+            session.Add(new PassengerTrip("school-market-1", "school", "market", 4000));
+            session.Add(new PassengerTrip("market-terminal-1", "market", "terminal", 5000));
+            controls.text = "W / S  Accelerate, brake & reverse     A / D  Steer     SPACE  Handbrake\nE  Pick up / drop off     R  Recover to terminal     P / ESC  Pause";
+            followCamera.transform.position = vehicle.transform.position + cameraOffset;
+            followCamera.transform.LookAt(vehicle.transform.position + Vector3.forward * 3);
+            Report();
+        }
+        private void Update()
+        {
+            if (session == null) return;
+            var key = Keyboard.current;
+            if (key != null && (key.pKey.wasPressedThisFrame || key.escapeKey.wasPressedThisFrame))
+            {
+                paused = !paused;
+                vehicle.Paused = paused;
+            }
+            if (!paused)
+            {
+                clock += Time.deltaTime;
+                session.Tick(Time.deltaTime);
+                if (key != null && key.eKey.wasPressedThisFrame)
+                    message = session.Interact(CurrentZone(), vehicle.SpeedKmh);
+            }
+            UpdateVisuals();
+            smoothDelta = Mathf.Lerp(smoothDelta, Time.unscaledDeltaTime, 0.04f);
+            telemetryClock += Time.unscaledDeltaTime;
+            if (telemetryClock > 0.1f) { telemetryClock = 0; Report(); }
+        }
+        private string CurrentZone()
+        {
+            foreach (var zone in zones)
+                if (Vector2.Distance(new Vector2(vehicle.transform.position.x, vehicle.transform.position.z),
+                        new Vector2(zone.position.x, zone.position.z)) <= 4.5f) return zone.id;
+            return "";
+        }
+        private PrototypeZone Zone(string id)
+        {
+            foreach (var zone in zones) if (zone.id == id) return zone;
+            return zones[0];
+        }
+        private void UpdateVisuals()
+        {
+            for (int i = 0; i < session.Trips.Count; i++)
+            {
+                var trip = session.Trips[i];
+                var visual = passengerVisuals[i];
+                var spawn = Zone(trip.pickup).position + new Vector3(5.2f + (i % 3) * 0.8f, 0.9f, (i % 9 / 3 - 1) * 1.2f);
+                var door = vehicle.transform.position + vehicle.transform.right * 1.5f + Vector3.up * 0.9f;
+                if (trip.state == PassengerState.Waiting) visual.position = spawn;
+                else if (trip.state == PassengerState.Boarding) visual.position = Vector3.Lerp(spawn, door, trip.timer / 0.45f);
+                else if (trip.state == PassengerState.Onboard) visual.position = passengerSeats[trip.seat].position;
+                else if (trip.state == PassengerState.Exiting)
+                    visual.position = Vector3.Lerp(door, Zone(trip.destination).position + new Vector3(5.2f, 0.9f, -2), trip.timer / 0.45f);
+                visual.gameObject.SetActive(trip.state != PassengerState.Despawned);
+                visual.localScale = trip.state == PassengerState.Onboard ? new Vector3(0.24f, 0.3f, 0.24f) : new Vector3(0.5f, 0.8f, 0.5f);
+            }
+        }
+        private void Report()
+        {
+            var currentZone = CurrentZone();
+            var targets = new Dictionary<string, int>();
+            foreach (var trip in session.Trips)
+                if (trip.state == PassengerState.Boarding || trip.state == PassengerState.Onboard)
+                {
+                    if (!targets.ContainsKey(trip.destination)) targets.Add(trip.destination, 0);
+                    targets[trip.destination]++;
+                }
+            string destination = "No passengers onboard. Find a marked stop.";
+            if (targets.Count > 0)
+            {
+                destination = "DESTINATIONS";
+                foreach (var target in targets)
+                {
+                    float distance = Vector3.Distance(vehicle.transform.position, Zone(target.Key).position);
+                    destination += "\n" + Zone(target.Key).title + "  /  " + target.Value + " pax  /  " + Mathf.RoundToInt(distance) + " m";
+                }
+            }
+            foreach (var zone in zones)
+            {
+                bool active = targets.ContainsKey(zone.id);
+                zone.marker.material.SetColor("_BaseColor", active ? new Color(1, 0.77f, 0.22f) : new Color(0.45f, 0.73f, 0.63f));
+            }
+            status.text = "MIKROLET / DRIVING PROTOTYPE\nRp" + session.Economy.Balance.ToString("N0") + "    SEATS " + session.OccupiedSeats + "/8\n" +
+                Mathf.RoundToInt(vehicle.SpeedKmh) + " km/h    " + (paused ? "PAUSED" : Mathf.RoundToInt(1 / Mathf.Max(0.001f, smoothDelta)) + " FPS") +
+                "\nCOMPLETED " + session.CompletedCount + "    " + (currentZone == "" ? "ON THE ROAD" : Zone(currentZone).title);
+            objective.text = destination;
+            feedback.text = message + "\n" + (currentZone != "" && vehicle.SpeedKmh < 3 ? "[ E ]  PICK UP / DROP OFF" : "Stop inside a marked zone below 3 km/h.");
+            var state = new State { sessionId = sessionId, zone = currentZone, message = message,
+                x = vehicle.transform.position.x, z = vehicle.transform.position.z, speed = vehicle.Speed,
+                heading = vehicle.transform.eulerAngles.y, fps = 1 / Mathf.Max(0.001f, smoothDelta), paused = paused,
+                balance = session.Economy.Balance, occupied = session.OccupiedSeats, completed = session.CompletedCount,
+                resets = vehicle.ResetCount, collisionStops = vehicle.CollisionStops };
+            foreach (var trip in session.Trips) state.passengers.Add(new TripView { id = trip.id, pickup = trip.pickup,
+                destination = trip.destination, state = trip.state.ToString(), fare = trip.fare, seat = trip.seat });
+            foreach (var receipt in session.Economy.Receipts) state.receipts.Add(receipt);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            MikroletPhaseOneReport(JsonUtility.ToJson(state));
+#endif
+        }
+        private void LateUpdate()
+        {
+            followCamera.transform.position = Vector3.Lerp(followCamera.transform.position, vehicle.transform.position + cameraOffset,
+                1 - Mathf.Exp(-5 * Time.deltaTime));
+            followCamera.transform.LookAt(vehicle.transform.position + Vector3.forward * 3);
+        }
+    }
+}
