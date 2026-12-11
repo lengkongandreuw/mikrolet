@@ -1,0 +1,19 @@
+{
+  "source": "GPT Images via ChatGPT Plus (chatgpt.com, 2026-12-12); downloaded PNGs, trimmed and squared to 1024 px with transparent background.",
+  "note": "Tools/Generate-Brand-Logos.py holds the same prompts for the OpenAI Images API, for regenerating once API credit is available.",
+  "brands": {
+    "SUZOOKI": {
+      "role": "vehicle maker (player mikrolet)",
+      "placement": "front panel above grille, rear tailgate, both sides"
+    },
+    "ENKAY": {
+      "role": "aftermarket wheels",
+      "placement": "hub of every Sport and Retro wheel"
+    },
+    "MUGENG": {
+      "role": "bumpers and body kits",
+      "placement": "Sport and Classic front bumpers"
+    }
+  },
+  "rules": "Fictional parody-inspired names; symbols, colours and lettering are original and must not resemble any real company logo."
+}

@@ -110,6 +110,7 @@ namespace Mikrolet.Editor
             // After the stock triangle count: spare parts are inactive and must not be counted.
             VehiclePartsSetup.Attach(root, visual, animator);
             game.parts = root.GetComponent<VehiclePartSwapper>();
+            BrandDecals.Apply(root);
             game.developmentPhase = "2";
             game.vehicleAssetId = "VEH-01";
             game.vehicleTriangleCount = triangles;

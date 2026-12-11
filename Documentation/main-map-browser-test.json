@@ -2,7 +2,7 @@
   "result": "passed",
   "mode": "Chrome headless, real keyboard input, graph-routed physical driving; telemetry read only",
   "browser": "Chrome/159.0.8154.58",
-  "loadMs": 6304,
+  "loadMs": 5053,
   "checks": {
     "mainSceneAnd13Bays": true,
     "partSwap": true,
@@ -19,30 +19,30 @@
   "checkpoints": [
     {
       "id": "terminal",
-      "x": 80.71649932861328,
-      "z": -33.53644943237305,
-      "seconds": 9.756,
+      "x": 80.68602752685547,
+      "z": -33.02643966674805,
+      "seconds": 9.752,
       "collisionStops": 0
     },
     {
       "id": "school",
-      "x": 139.8892059326172,
-      "z": -61.090126037597656,
-      "seconds": 20.122,
+      "x": 139.8470001220703,
+      "z": -61.639190673828125,
+      "seconds": 19.64,
       "collisionStops": 0
     },
     {
       "id": "market",
-      "x": 100.06169128417969,
-      "z": 172.69107055664062,
-      "seconds": 48.147,
+      "x": 99.6850814819336,
+      "z": 172.69203186035156,
+      "seconds": 48.08,
       "collisionStops": 0
     },
     {
       "id": "terminal",
-      "x": 79.38152313232422,
-      "z": -32.8294677734375,
-      "seconds": 46.669,
+      "x": 79.18450927734375,
+      "z": -32.82853317260742,
+      "seconds": 45.028,
       "collisionStops": 0
     }
   ],
@@ -182,7 +182,7 @@
   ],
   "final": {
     "phase": "world",
-    "sessionId": "77c4df4a14d94147a757b9f2a9dad908",
+    "sessionId": "014cf0a7044f4ca0b460467ec172423c",
     "zone": "",
     "message": "DROPPED OFF 1  /  +Rp5,000",
     "vehicleAssetId": "VEH-01",
@@ -196,7 +196,7 @@
     "z": 10,
     "speed": 0,
     "heading": 180,
-    "fps": 40.068077087402344,
+    "fps": 59.98690414428711,
     "paused": false,
     "balance": 43000,
     "occupied": 0,
@@ -497,9 +497,9 @@
     ]
   },
   "fps": {
-    "samples": 1093,
-    "p10": 30.232343673706055,
-    "median": 59.9490852355957
+    "samples": 1113,
+    "p10": 59.912410736083984,
+    "median": 59.995967864990234
   },
   "errors": []
 }
