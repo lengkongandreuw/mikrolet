@@ -1,0 +1,1469 @@
+{
+  "modules": [
+    {
+      "id": "DK_VER_Window_2m",
+      "reference": "BLD-02",
+      "description": "Distinctive shutter/classroom/academic window bay",
+      "triangles": 1248,
+      "materials": 5,
+      "bounds_min": [
+        0.0,
+        -0.25949999690055847,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_VER_Door_2m",
+      "reference": "BLD-02",
+      "description": "Door bay with real wall opening and separate door geometry",
+      "triangles": 544,
+      "materials": 5,
+      "bounds_min": [
+        0.0,
+        -0.16499999165534973,
+        -0.07999999821186066
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_SCH_Window_2m",
+      "reference": "BLD-05",
+      "description": "Distinctive shutter/classroom/academic window bay",
+      "triangles": 380,
+      "materials": 3,
+      "bounds_min": [
+        0.0,
+        -0.16499999165534973,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_SCH_Door_2m",
+      "reference": "BLD-05",
+      "description": "Door bay with real wall opening and separate door geometry",
+      "triangles": 544,
+      "materials": 5,
+      "bounds_min": [
+        0.0,
+        -0.16499999165534973,
+        -0.07999999821186066
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_ELT_Window_2m",
+      "reference": "BLD-06",
+      "description": "Distinctive shutter/classroom/academic window bay",
+      "triangles": 368,
+      "materials": 3,
+      "bounds_min": [
+        0.0,
+        -0.16499999165534973,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_ELT_Door_2m",
+      "reference": "BLD-06",
+      "description": "Door bay with real wall opening and separate door geometry",
+      "triangles": 368,
+      "materials": 4,
+      "bounds_min": [
+        0.0,
+        -0.16499999165534973,
+        -0.07999999821186066
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_VER_OchreWall_2m",
+      "reference": "BLD-02",
+      "description": "Ochre plaster with teal skirt",
+      "triangles": 24,
+      "materials": 2,
+      "bounds_min": [
+        0.0,
+        -0.1224999949336052,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_VER_FoldingFront_2m",
+      "reference": "BLD-02",
+      "description": "Folded shop-door stacks; central opening stays clear",
+      "triangles": 500,
+      "materials": 3,
+      "bounds_min": [
+        0.0,
+        -0.22999998927116394,
+        -0.07999999821186066
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_VER_Balcony_2m",
+      "reference": "BLD-02",
+      "description": "Projecting timber balcony",
+      "triangles": 540,
+      "materials": 2,
+      "bounds_min": [
+        -0.027499999850988388,
+        -0.800000011920929,
+        0.0
+      ],
+      "bounds_max": [
+        2.0274999141693115,
+        0.0,
+        1.1399999856948853
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_VER_CornerChamfer_2m",
+      "reference": "BLD-02",
+      "description": "45-degree corner storefront, not a rectangular pasted facade",
+      "triangles": 188,
+      "materials": 4,
+      "bounds_min": [
+        -0.10000000894069672,
+        -0.10000000894069672,
+        0.0
+      ],
+      "bounds_max": [
+        2.0999999046325684,
+        2.0999999046325684,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          2,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_VER_CornerParapet_2m",
+      "reference": "BLD-02",
+      "description": "Diagonal cornice over the chamfer",
+      "triangles": 88,
+      "materials": 2,
+      "bounds_min": [
+        -0.10748007148504257,
+        -0.10748011618852615,
+        -1.9964762998370134e-07
+      ],
+      "bounds_max": [
+        2.107480049133301,
+        2.107480049133301,
+        0.4000001847743988
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          2,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_VER_CornerFloor_2m",
+      "reference": "BLD-02",
+      "description": "Triangular slab matching the chamfered storefront and roof",
+      "triangles": 8,
+      "materials": 1,
+      "bounds_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        2.0,
+        0.18000000715255737
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MKT_TrussFrame_4m",
+      "reference": "BLD-03",
+      "description": "Braced timber truss and stone-foot posts",
+      "triangles": 440,
+      "materials": 2,
+      "bounds_min": [
+        -0.1599999964237213,
+        -0.1599999964237213,
+        0.0
+      ],
+      "bounds_max": [
+        4.159999847412109,
+        0.1599999964237213,
+        4.088569641113281
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          4,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MKT_PatchedRoof_4x2m",
+      "reference": "BLD-03",
+      "description": "Corrugated geometry with blue, grey and rust-colored metal patches",
+      "triangles": 1732,
+      "materials": 4,
+      "bounds_min": [
+        -0.23000000417232513,
+        0.0,
+        -0.04500000178813934
+      ],
+      "bounds_max": [
+        4.230000019073486,
+        2.0,
+        1.165000081062317
+      ],
+      "anchors_blender_xyz": {
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          2,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MKT_TiledCounter_2m",
+      "reference": "BLD-03",
+      "description": "Wet-market counter with tile grid and recessed tray",
+      "triangles": 1288,
+      "materials": 3,
+      "bounds_min": [
+        -0.029999971389770508,
+        -0.3799999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        2.0299999713897705,
+        0.3799999952316284,
+        1.0499999523162842
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MKT_ProduceTable_2m",
+      "reference": "BLD-03",
+      "description": "Raised produce crates, timber table and low-poly goods",
+      "triangles": 916,
+      "materials": 4,
+      "bounds_min": [
+        0.0,
+        -0.4000000059604645,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.4000000059604645,
+        1.190000057220459
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MKT_Rack_2m",
+      "reference": "BLD-03",
+      "description": "Three-shelf metal rack with crates",
+      "triangles": 704,
+      "materials": 2,
+      "bounds_min": [
+        0.050000011920928955,
+        -0.25,
+        0.0
+      ],
+      "bounds_max": [
+        1.9500000476837158,
+        0.25,
+        2.0
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MKT_BlueAwning_2m",
+      "reference": "BLD-03",
+      "description": "Blue fabric canopy and scalloped valance",
+      "triangles": 572,
+      "materials": 2,
+      "bounds_min": [
+        0.0,
+        -1.1050000190734863,
+        2.083643913269043
+      ],
+      "bounds_max": [
+        2.0,
+        0.00435589998960495,
+        2.6475296020507812
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MKT_Bench_2m",
+      "reference": "BLD-03",
+      "description": "Three-plank market bench",
+      "triangles": 220,
+      "materials": 1,
+      "bounds_min": [
+        0.0,
+        -0.22999998927116394,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.22999998927116394,
+        0.57750004529953
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_SCH_Corridor_2m",
+      "reference": "BLD-05",
+      "description": "Covered school corridor with mint-foot column; 1.4m projection",
+      "triangles": 124,
+      "materials": 4,
+      "bounds_min": [
+        -0.10999999940395355,
+        -1.4596973657608032,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.05969735234975815,
+        3.230698347091675
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_SCH_GateArch_6m",
+      "reference": "BLD-05",
+      "description": "Open mint-and-white arched school gate; clear vehicle entry",
+      "triangles": 2024,
+      "materials": 2,
+      "bounds_min": [
+        -0.26499998569488525,
+        -0.26499998569488525,
+        0.0
+      ],
+      "bounds_max": [
+        6.264999866485596,
+        0.26499998569488525,
+        3.9398281574249268
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          6,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_SCH_Fence_2m",
+      "reference": "BLD-05",
+      "description": "Low wall and metal-bar school fence",
+      "triangles": 432,
+      "materials": 3,
+      "bounds_min": [
+        -0.02250000089406967,
+        -0.07500000298023224,
+        0.0
+      ],
+      "bounds_max": [
+        2.0225000381469727,
+        0.07500000298023224,
+        1.6749999523162842
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_SCH_NoticeBoard_2m",
+      "reference": "BLD-05",
+      "description": "Timber noticeboard with neutral paper geometry",
+      "triangles": 180,
+      "materials": 3,
+      "bounds_min": [
+        0.0,
+        -0.08999999612569809,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.05000000074505806,
+        2.174999952316284
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_SCH_FlagPole_5m",
+      "reference": "BLD-05",
+      "description": "Static red-white Indonesian flag and ground plinth",
+      "triangles": 112,
+      "materials": 4,
+      "bounds_min": [
+        -0.32499998807907104,
+        -0.32499998807907104,
+        0.0
+      ],
+      "bounds_max": [
+        1.2999999523162842,
+        0.32499998807907104,
+        5.150000095367432
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_SolidWall_2m",
+      "reference": "BLD-04",
+      "description": "White modern wall bay",
+      "triangles": 12,
+      "materials": 1,
+      "bounds_min": [
+        0.0,
+        -0.09000000357627869,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_CurtainGlass_2m",
+      "reference": "BLD-04",
+      "description": "Full-height opaque stylized curtain glazing",
+      "triangles": 96,
+      "materials": 2,
+      "bounds_min": [
+        -0.03500000014901161,
+        -0.10000000149011612,
+        -0.03500000014901161
+      ],
+      "bounds_max": [
+        2.0350000858306885,
+        0.02250000089406967,
+        3.0350000858306885
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_GlassDoor_2m",
+      "reference": "BLD-04",
+      "description": "Double glazed entry and transom",
+      "triangles": 172,
+      "materials": 2,
+      "bounds_min": [
+        -0.03500000014901161,
+        -0.17499999701976776,
+        -0.03500000014901161
+      ],
+      "bounds_max": [
+        2.0350000858306885,
+        0.02250000089406967,
+        3.0350000858306885
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_LouvreWindow_2m",
+      "reference": "BLD-04",
+      "description": "Ventilation louvre bay",
+      "triangles": 764,
+      "materials": 3,
+      "bounds_min": [
+        0.0,
+        -0.24757838249206543,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_TimberScreen_2m",
+      "reference": "BLD-04",
+      "description": "Vertical timber sun-screen overlay",
+      "triangles": 572,
+      "materials": 1,
+      "bounds_min": [
+        0.03750000149011612,
+        -0.23999999463558197,
+        0.0
+      ],
+      "bounds_max": [
+        1.962499976158142,
+        -0.07999999821186066,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_GlassBalcony_2m",
+      "reference": "BLD-04",
+      "description": "Projecting glass-guard balcony, opaque miniature glass",
+      "triangles": 276,
+      "materials": 3,
+      "bounds_min": [
+        0.0,
+        -1.0,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.0,
+        1.149999976158142
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_EntryPortal_4m",
+      "reference": "BLD-04",
+      "description": "Two-column entry and framed glass canopy",
+      "triangles": 180,
+      "materials": 3,
+      "bounds_min": [
+        -0.15000009536743164,
+        -2.0,
+        0.0
+      ],
+      "bounds_max": [
+        4.150000095367432,
+        0.09999996423721313,
+        3.3424999713897705
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_Pergola_4x2m",
+      "reference": "BLD-04",
+      "description": "Open timber cafe pergola",
+      "triangles": 748,
+      "materials": 1,
+      "bounds_min": [
+        -0.09999990463256836,
+        -2.0999999046325684,
+        0.0
+      ],
+      "bounds_max": [
+        4.099999904632568,
+        0.10000002384185791,
+        3.1050000190734863
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_Planter_2m",
+      "reference": "BLD-04",
+      "description": "Low facade planter with modeled foliage",
+      "triangles": 168,
+      "materials": 3,
+      "bounds_min": [
+        0.0,
+        -0.2750000059604645,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.2750000059604645,
+        0.9099999666213989
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_RooftopHVAC_2m",
+      "reference": "BLD-04",
+      "description": "Roof plant with grille and fan",
+      "triangles": 620,
+      "materials": 2,
+      "bounds_min": [
+        0.1499999761581421,
+        -0.5274999737739563,
+        0.0
+      ],
+      "bounds_max": [
+        1.850000023841858,
+        0.5,
+        0.824999988079071
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_Parapet_2m",
+      "reference": "BLD-04",
+      "description": "White parapet and navy fascia",
+      "triangles": 24,
+      "materials": 2,
+      "bounds_min": [
+        0.0,
+        -0.10000000149011612,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.10000000149011612,
+        0.4399999976158142
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_RoofTile_2x2m",
+      "reference": "BLD-04",
+      "description": "Flush grey roof-deck tile",
+      "triangles": 12,
+      "materials": 1,
+      "bounds_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        2.0,
+        0.1599999964237213
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "opposite": [
+          2,
+          2,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_SolarPanel_2m",
+      "reference": "BLD-06",
+      "description": "Framed rooftop solar panel set",
+      "triangles": 220,
+      "materials": 2,
+      "bounds_min": [
+        0.050000011920928955,
+        0.0013554701581597328,
+        0.053743574768304825
+      ],
+      "bounds_max": [
+        1.9500000476837158,
+        0.9986445307731628,
+        0.2662564218044281
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_MOD_CafeSet_2m",
+      "reference": "BLD-04",
+      "description": "Table and four stools for cafe terraces",
+      "triangles": 484,
+      "materials": 2,
+      "bounds_min": [
+        0.30000001192092896,
+        -0.8199999928474426,
+        0.0
+      ],
+      "bounds_max": [
+        1.7000000476837158,
+        0.8199999928474426,
+        0.8199999928474426
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_ELT_Corridor_2m",
+      "reference": "BLD-06",
+      "description": "Upper academic corridor with metal rails and white columns",
+      "triangles": 596,
+      "materials": 3,
+      "bounds_min": [
+        -0.09000000357627869,
+        -1.2000000476837158,
+        0.0
+      ],
+      "bounds_max": [
+        2.0274999141693115,
+        0.0,
+        3.0799999237060547
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_ELT_GatePortal_6m",
+      "reference": "BLD-06",
+      "description": "Open modern school portal, stone piers and navy lintel",
+      "triangles": 352,
+      "materials": 3,
+      "bounds_min": [
+        -0.375,
+        -0.375,
+        0.0
+      ],
+      "bounds_max": [
+        6.375,
+        0.375,
+        4.119999885559082
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_ELT_MetalRoof_4x2m",
+      "reference": "BLD-06",
+      "description": "Clean blue standing-seam roof, 4m span, 2m repeat",
+      "triangles": 1732,
+      "materials": 3,
+      "bounds_min": [
+        -0.23000000417232513,
+        0.0,
+        -0.04500000178813934
+      ],
+      "bounds_max": [
+        4.230000019073486,
+        2.0,
+        1.165000081062317
+      ],
+      "anchors_blender_xyz": {
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          2,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_ELT_StairFlight_3m",
+      "reference": "BLD-06",
+      "description": "18-step external stair: 3.18m rise and 4.5m run",
+      "triangles": 744,
+      "materials": 2,
+      "bounds_min": [
+        -0.02749999798834324,
+        -0.02250000089406967,
+        0.0
+      ],
+      "bounds_max": [
+        1.527500033378601,
+        4.522500038146973,
+        4.197841167449951
+      ],
+      "anchors_blender_xyz": {
+        "bottom": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          4.5,
+          3.18
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "DK_ELT_ClockTower_2m",
+      "reference": "BLD-06",
+      "description": "Academic clock-tower landmark with modeled dial and hands",
+      "triangles": 878,
+      "materials": 4,
+      "bounds_min": [
+        -0.02499997615814209,
+        -0.02499997615814209,
+        0.0
+      ],
+      "bounds_max": [
+        2.0250000953674316,
+        2.0250000953674316,
+        3.119999885559082
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    }
+  ],
+  "examples": [
+    [
+      "Market dry pavilion",
+      "MarketDry",
+      8,
+      4,
+      1
+    ],
+    [
+      "Wet market",
+      "MarketWet",
+      8,
+      4,
+      1
+    ],
+    [
+      "Kampung corner shop",
+      "CornerShop",
+      8,
+      4,
+      2
+    ],
+    [
+      "Vernacular ruko",
+      "VernacularShop",
+      8,
+      4,
+      2
+    ],
+    [
+      "Public school",
+      "PublicSchool",
+      12,
+      4,
+      1
+    ],
+    [
+      "Elite administration",
+      "EliteAdmin",
+      12,
+      8,
+      2
+    ],
+    [
+      "Modern retail",
+      "ModernRetail",
+      12,
+      8,
+      2
+    ],
+    [
+      "Modern cafe",
+      "ModernCafe",
+      8,
+      4,
+      1
+    ]
+  ],
+  "references": [
+    "BLD-02",
+    "BLD-03",
+    "BLD-04",
+    "BLD-05",
+    "BLD-06"
+  ],
+  "module_count": 43,
+  "grid_metres": 2,
+  "wall_height_metres": 3,
+  "units": "metres",
+  "finish": "matte palette, modeled details; no image textures"
+}

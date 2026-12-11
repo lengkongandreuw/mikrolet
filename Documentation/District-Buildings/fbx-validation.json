@@ -1,0 +1,272 @@
+{
+  "result": "passed",
+  "module_count": 43,
+  "reference_families": [
+    "BLD-02",
+    "BLD-03",
+    "BLD-04",
+    "BLD-05",
+    "BLD-06"
+  ],
+  "method": "FBX export/reimport in fresh Blender scenes",
+  "modules": [
+    {
+      "id": "DK_VER_Window_2m",
+      "passed": true,
+      "triangles": 1248,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_VER_Door_2m",
+      "passed": true,
+      "triangles": 544,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_SCH_Window_2m",
+      "passed": true,
+      "triangles": 380,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_SCH_Door_2m",
+      "passed": true,
+      "triangles": 544,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_ELT_Window_2m",
+      "passed": true,
+      "triangles": 368,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_ELT_Door_2m",
+      "passed": true,
+      "triangles": 368,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_VER_OchreWall_2m",
+      "passed": true,
+      "triangles": 24,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_VER_FoldingFront_2m",
+      "passed": true,
+      "triangles": 500,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_VER_Balcony_2m",
+      "passed": true,
+      "triangles": 540,
+      "max_bounds_error_metres": 1.1920928955078125e-07
+    },
+    {
+      "id": "DK_VER_CornerChamfer_2m",
+      "passed": true,
+      "triangles": 188,
+      "max_bounds_error_metres": 4.76837158203125e-07
+    },
+    {
+      "id": "DK_VER_CornerParapet_2m",
+      "passed": true,
+      "triangles": 88,
+      "max_bounds_error_metres": 3.228110330155687e-07
+    },
+    {
+      "id": "DK_VER_CornerFloor_2m",
+      "passed": true,
+      "triangles": 8,
+      "max_bounds_error_metres": 3.2584136988589307e-07
+    },
+    {
+      "id": "DK_MKT_TrussFrame_4m",
+      "passed": true,
+      "triangles": 440,
+      "max_bounds_error_metres": 5.960464477539063e-08
+    },
+    {
+      "id": "DK_MKT_PatchedRoof_4x2m",
+      "passed": true,
+      "triangles": 1732,
+      "max_bounds_error_metres": 3.241002559661865e-07
+    },
+    {
+      "id": "DK_MKT_TiledCounter_2m",
+      "passed": true,
+      "triangles": 1288,
+      "max_bounds_error_metres": 1.7881393432617188e-07
+    },
+    {
+      "id": "DK_MKT_ProduceTable_2m",
+      "passed": true,
+      "triangles": 916,
+      "max_bounds_error_metres": 1.4901161193847656e-07
+    },
+    {
+      "id": "DK_MKT_Rack_2m",
+      "passed": true,
+      "triangles": 704,
+      "max_bounds_error_metres": 2.682209014892578e-07
+    },
+    {
+      "id": "DK_MKT_BlueAwning_2m",
+      "passed": true,
+      "triangles": 572,
+      "max_bounds_error_metres": 3.5762786865234375e-07
+    },
+    {
+      "id": "DK_MKT_Bench_2m",
+      "passed": true,
+      "triangles": 220,
+      "max_bounds_error_metres": 8.940696716308594e-08
+    },
+    {
+      "id": "DK_SCH_Corridor_2m",
+      "passed": true,
+      "triangles": 124,
+      "max_bounds_error_metres": 5.140900611877441e-07
+    },
+    {
+      "id": "DK_SCH_GateArch_6m",
+      "passed": true,
+      "triangles": 2024,
+      "max_bounds_error_metres": 5.960464477539062e-07
+    },
+    {
+      "id": "DK_SCH_Fence_2m",
+      "passed": true,
+      "triangles": 432,
+      "max_bounds_error_metres": 1.4156103134155273e-07
+    },
+    {
+      "id": "DK_SCH_NoticeBoard_2m",
+      "passed": true,
+      "triangles": 180,
+      "max_bounds_error_metres": 3.5390257835388184e-07
+    },
+    {
+      "id": "DK_SCH_FlagPole_5m",
+      "passed": true,
+      "triangles": 112,
+      "max_bounds_error_metres": 5.960464477539063e-08
+    },
+    {
+      "id": "DK_MOD_SolidWall_2m",
+      "passed": true,
+      "triangles": 12,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_MOD_CurtainGlass_2m",
+      "passed": true,
+      "triangles": 96,
+      "max_bounds_error_metres": 4.842877388000488e-07
+    },
+    {
+      "id": "DK_MOD_GlassDoor_2m",
+      "passed": true,
+      "triangles": 172,
+      "max_bounds_error_metres": 4.842877388000488e-07
+    },
+    {
+      "id": "DK_MOD_LouvreWindow_2m",
+      "passed": true,
+      "triangles": 764,
+      "max_bounds_error_metres": 4.917383193969727e-07
+    },
+    {
+      "id": "DK_MOD_TimberScreen_2m",
+      "passed": true,
+      "triangles": 572,
+      "max_bounds_error_metres": 4.842877388000488e-07
+    },
+    {
+      "id": "DK_MOD_GlassBalcony_2m",
+      "passed": true,
+      "triangles": 276,
+      "max_bounds_error_metres": 1.1920928955078125e-07
+    },
+    {
+      "id": "DK_MOD_EntryPortal_4m",
+      "passed": true,
+      "triangles": 180,
+      "max_bounds_error_metres": 5.289912223815918e-07
+    },
+    {
+      "id": "DK_MOD_Pergola_4x2m",
+      "passed": true,
+      "triangles": 748,
+      "max_bounds_error_metres": 5.066394805908203e-07
+    },
+    {
+      "id": "DK_MOD_Planter_2m",
+      "passed": true,
+      "triangles": 168,
+      "max_bounds_error_metres": 8.940696716308594e-08
+    },
+    {
+      "id": "DK_MOD_RooftopHVAC_2m",
+      "passed": true,
+      "triangles": 620,
+      "max_bounds_error_metres": 1.1920928955078125e-07
+    },
+    {
+      "id": "DK_MOD_Parapet_2m",
+      "passed": true,
+      "triangles": 24,
+      "max_bounds_error_metres": 3.725290298461914e-08
+    },
+    {
+      "id": "DK_MOD_RoofTile_2x2m",
+      "passed": true,
+      "triangles": 12,
+      "max_bounds_error_metres": 3.2584136988589307e-07
+    },
+    {
+      "id": "DK_MOD_SolarPanel_2m",
+      "passed": true,
+      "triangles": 220,
+      "max_bounds_error_metres": 1.4901161193847656e-07
+    },
+    {
+      "id": "DK_MOD_CafeSet_2m",
+      "passed": true,
+      "triangles": 484,
+      "max_bounds_error_metres": 1.0475800138465274e-07
+    },
+    {
+      "id": "DK_ELT_Corridor_2m",
+      "passed": true,
+      "triangles": 596,
+      "max_bounds_error_metres": 2.384185791015625e-07
+    },
+    {
+      "id": "DK_ELT_GatePortal_6m",
+      "passed": true,
+      "triangles": 352,
+      "max_bounds_error_metres": 6.556510925292969e-07
+    },
+    {
+      "id": "DK_ELT_MetalRoof_4x2m",
+      "passed": true,
+      "triangles": 1732,
+      "max_bounds_error_metres": 3.241002559661865e-07
+    },
+    {
+      "id": "DK_ELT_StairFlight_3m",
+      "passed": true,
+      "triangles": 744,
+      "max_bounds_error_metres": 9.5367431640625e-07
+    },
+    {
+      "id": "DK_ELT_ClockTower_2m",
+      "passed": true,
+      "triangles": 878,
+      "max_bounds_error_metres": 4.76837158203125e-07
+    }
+  ]
+}

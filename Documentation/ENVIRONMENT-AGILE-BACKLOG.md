@@ -16,8 +16,8 @@ kota atau fitur garasi selesai hanya karena modelnya tersedia.
 | Sprint | Hasil | Syarat selesai | Status |
 |---|---|---|---|
 | 1 — Dasar | BLD-01: 18 modul dasar rumah/warung/ruko/garasi; VEG-01: 12 variasi vegetasi; 4 contoh rakitan | Grid 2 m, pivot konsisten, UV, ekspor terpisah, validasi roundtrip, render ditinjau | Selesai; digunakan pada perakitan MasterMap v1 |
-| 2 — Distrik | BLD-02 bangunan sudut, BLD-03 kios/los/counter, BLD-05 kelas/koridor/gerbang | Pakai ulang grid/material sprint 1; satu rakitan pasar dan sekolah; bukaan akses benar | Backlog |
-| 3 — Modern | BLD-04 pertokoan modern, BLD-06 sekolah elit; varian fasad/atap/warna | Kit kaca opaque/stylized hemat, contoh rakitan, batas kompleksitas terukur | Backlog |
+| 2 — Distrik | BLD-02 bangunan sudut, BLD-03 kios/los/counter, BLD-05 kelas/koridor/gerbang | Pakai ulang grid/material sprint 1; satu rakitan pasar dan sekolah; bukaan akses benar | Arsitektur iterasi awal dibuat dan dipasang di MasterMap v2 |
+| 3 — Modern | BLD-04 pertokoan modern, BLD-06 sekolah elit; varian fasad/atap/warna | Kit kaca opaque/stylized hemat, contoh rakitan, batas kompleksitas terukur | Arsitektur iterasi awal dibuat dan dipasang di MasterMap v2 |
 | 4 — Unity dan browser | Prefab terpisah, material URP bersama, collider sederhana, LOD sesuai ukuran layar, area uji | Sambungan dan skala di Unity, kamera game, uji build/browser dengan kendaraan, frame/memory profiling | Backlog |
 
 ## Kontrak modul sprint 1
@@ -25,8 +25,10 @@ kota atau fitur garasi selesai hanya karena modelnya tersedia.
 Prioritas berikutnya diubah oleh permintaan pengguna menjadi perakitan MAP-01
 di Blender dengan model yang sudah tersedia. Increment map dicatat pada
 `MasterMap-v1/README.md`: 10 kompleks, 13 bay, source Blender dan ekspor statis.
-Kit distrik khusus pada sprint 2–3 tetap backlog; rakitan map memakai proxy
-dari kit dasar dan tidak otomatis menyelesaikan integrasi gameplay Unity.
+Permintaan lanjutan menghasilkan kit distrik BLD-02–06 dan penempatan pada
+`MasterMap-v2/README.md`: 43 modul baru, 47 penggantian bangunan, serta dua
+bangunan tambahan. Arsitektur awal sprint 2–3 tersedia; texture polish, interior
+dan integrasi gameplay Unity tetap pekerjaan berikutnya.
 
 - Meter; Blender +Z atas dan -Y depan; ekspor FBX -Z forward/+Y up.
 - Bay dinding 2 m, tinggi 3 m, tebal 0,18 m. Sudut origin berada di

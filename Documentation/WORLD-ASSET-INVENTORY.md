@@ -90,3 +90,16 @@ Kontrak kerja model: ukuran meter; orientasi akhir Unity +Z depan/+Y atas; trans
 Semua sumber disimpan di luar `Assets` dan dicatat melalui Git LFS. Setelah pemodelan/validasi, hanya hasil yang digunakan game disalin ke `Assets/_Mikrolet/Art/Environment`, `Art/Characters`, `Art/Vehicles` atau folder part yang sesuai. Prototipe Fase 1 tetap memakai placeholder.
 
 Nama file asli termasuk ejaan `Akssessoris`, `modificatiion`, `moduul`, `sekolahh` dan `tanamanan` sengaja dipertahankan agar asal-usul aset mudah ditelusuri.
+
+## Pembaruan produksi 2026-12-11
+
+Kit dasar BLD-01/VEG-01 sudah dibuat pada Environment Sprint 1. Lima sheet
+bangunan berikutnya, BLD-02–06, kini diturunkan menjadi 43 modul baru pada
+`SourceAssets/World/Prepared/District-Buildings/`; rincian provenance, UV,
+bounds dan triangle count ada di `Documentation/District-Buildings/`.
+
+Map aktif untuk review Blender adalah `MasterMap-v2`: 47 bangunan sementara
+diganti dan dua bangunan ditambahkan, total 52 bangunan. Jalan, 13 bay dan
+anchor sama dengan v1. Hotel/civic memakai adaptasi kit yang sudah ada karena
+tidak mempunyai sheet khusus. Ini hasil pemodelan/perakitan, bukan klaim bahwa
+integrasi Unity, gameplay fasilitas, interior atau optimasi Web sudah selesai.

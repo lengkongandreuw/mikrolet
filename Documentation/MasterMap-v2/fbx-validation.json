@@ -1,0 +1,52 @@
+{
+  "result": "passed",
+  "method": "Editable Blender placement inspection plus whole-map FBX reimport",
+  "new_modules": 43,
+  "reference_families": [
+    "BLD-02",
+    "BLD-03",
+    "BLD-04",
+    "BLD-05",
+    "BLD-06"
+  ],
+  "upgraded_existing_buildings": 47,
+  "new_buildings": 2,
+  "total_buildings": 52,
+  "placed_district_module_instances": 2375,
+  "exported_mesh_objects": 4863,
+  "placed_triangles": 1603634,
+  "world_dimensions_metres": [
+    400.0,
+    400.0,
+    13.70501160621643
+  ],
+  "vehicle_length_metres": 3.6000003814697266,
+  "roads_bays_anchors_preserved": true,
+  "placement_checks": {
+    "districts": 10,
+    "bays": 13,
+    "road_graph_nodes": 345,
+    "reachable_nodes": 345,
+    "road_graph_connected": true,
+    "all_bays_reachable": true,
+    "all_district_accesses_on_roads": true,
+    "asphalt_nonmanifold_edges": 0,
+    "buildings": 52,
+    "vegetation_instances": 123,
+    "building_road_conflicts": [],
+    "vehicle_triangles": 10057,
+    "vegetation_road_clearance_passed": true,
+    "vegetation_candidates_skipped_near_roads": 7,
+    "upgraded_existing_buildings": 47,
+    "new_buildings": 2,
+    "new_module_count": 43,
+    "building_pair_overlaps": [],
+    "removed_vegetation_for_architecture": 3,
+    "road_layout_unchanged": true,
+    "passenger_bay_positions_unchanged": true,
+    "gameplay_anchors_unchanged": true
+  },
+  "limitations": [
+    "Static model validation only; no Unity/browser or interior navigation test."
+  ]
+}
