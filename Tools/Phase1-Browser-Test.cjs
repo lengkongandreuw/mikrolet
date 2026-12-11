@@ -89,7 +89,7 @@ async function main() {
   await call('Emulation.setDeviceMetricsOverride', { width: 1440, height: 1000, deviceScaleFactor: 1, mobile: false });
   const version = await call('Browser.getVersion');
   const loadStart = Date.now();
-  await call('Page.navigate', { url: 'http://127.0.0.1:8080' });
+  await call('Page.navigate', { url: require('./preview-config.cjs').URL });
   const initial = await until(s => s.phase === testPhase, 'Phase ' + testPhase + ' Unity player loaded', 90000);
   if (testPhase === '2') {
     assert.equal(initial.vehicleAssetId, 'VEH-01', 'Imported vehicle must be active');

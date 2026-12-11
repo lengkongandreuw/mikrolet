@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "mikrolet-web",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["Tools/Serve-Web.cjs"],
+      "port": 3300,
+      "url": "http://127.0.0.1:3300"
+    }
+  ]
+}

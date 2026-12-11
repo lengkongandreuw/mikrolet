@@ -12,7 +12,7 @@ The editor version is recorded for reproducibility; its fit with the PRD's LTS r
 - Menu: `MIKROLET > Phase 2 > Build Web` (use this while the project is already open in Unity).
 - Command line: run `Tools/Build-Web.ps1 -Phase 2` with this project closed in Unity. Use `-Phase 1` or `-Phase 0` for earlier scenes.
 - Web output: sibling folder `MIKROLET-Web-Phase2`.
-- Preview: run `Tools/Start-Preview.ps1` or `node Tools/Serve-Web.cjs`, then open `http://127.0.0.1:8080`.
+- Preview: run `Tools/Start-Preview.ps1` or `node Tools/Serve-Web.cjs`, then open `http://127.0.0.1:3300`. The port is fixed in `Tools/preview-config.cjs`; do not use another port.
 - Serve that folder over HTTP; do not open `index.html` using `file://`.
 
 The user approved Phase 0 and requested three browser journeys for Phase 1, overriding the PRD's initial ten-journey test count for this phase. The original `WebSpike.unity` remains available as the technical validation scene.
