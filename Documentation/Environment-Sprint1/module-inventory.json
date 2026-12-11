@@ -1,0 +1,1101 @@
+{
+  "sprint": 1,
+  "grid_metres": 2,
+  "wall_height_metres": 3,
+  "wall_thickness_metres": 0.18,
+  "units": "metres",
+  "blender_axes": "Z up, front -Y",
+  "export_axes": "FBX -Z forward, Y up",
+  "finish": "matte opaque shared palette; no image textures needed in sprint 1",
+  "references": [
+    "BLD-01",
+    "VEG-01"
+  ],
+  "checks": {
+    "wall_chain_2m": true,
+    "roof_depth_chain_2m": true,
+    "hedge_straight_flush_ends": true,
+    "all_meshes_have_uvs": true,
+    "all_local_origins": true,
+    "building_count": 18,
+    "vegetation_count": 12
+  },
+  "modules": [
+    {
+      "id": "BLD_WallSolid_2m",
+      "category": "building",
+      "triangles": 12,
+      "materials": 1,
+      "bounds_min": [
+        0.0,
+        -0.09000000357627869,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "dimensions": [
+        2.0,
+        0.18000000715255737,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "collision_plan": "compound boxes, preserve opening",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_WallWindow_2m",
+      "category": "building",
+      "triangles": 1028,
+      "materials": 4,
+      "bounds_min": [
+        0.0,
+        -0.3100000023841858,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "dimensions": [
+        2.0,
+        0.4000000059604645,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "collision_plan": "compound boxes, preserve opening",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_WallDoorway_2m",
+      "category": "building",
+      "triangles": 168,
+      "materials": 2,
+      "bounds_min": [
+        0.0,
+        -0.17999999225139618,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "dimensions": [
+        2.0,
+        0.26999999582767487,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "collision_plan": "compound boxes, preserve opening",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_WallShopOpening_2m",
+      "category": "building",
+      "triangles": 224,
+      "materials": 3,
+      "bounds_min": [
+        0.0,
+        -0.4950000047683716,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.09000000357627869,
+        3.0
+      ],
+      "dimensions": [
+        2.0,
+        0.5850000083446503,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "collision_plan": "compound boxes, preserve opening",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_DoorTimber_1m",
+      "category": "building",
+      "triangles": 240,
+      "materials": 2,
+      "bounds_min": [
+        0.48000001907348633,
+        -0.1297723948955536,
+        0.009999990463256836
+      ],
+      "bounds_max": [
+        1.5199999809265137,
+        0.019999999552965164,
+        2.2899999618530273
+      ],
+      "dimensions": [
+        1.0399999618530273,
+        0.14977239444851875,
+        2.2799999713897705
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "collision_plan": "door box",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_Column_3m",
+      "category": "building",
+      "triangles": 132,
+      "materials": 2,
+      "bounds_min": [
+        -0.14000000059604645,
+        -0.14000000059604645,
+        0.0
+      ],
+      "bounds_max": [
+        0.14000000059604645,
+        0.14000000059604645,
+        3.0
+      ],
+      "dimensions": [
+        0.2800000011920929,
+        0.2800000011920929,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "top": [
+          0,
+          0,
+          3
+        ]
+      },
+      "collision_plan": "box",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_Floor_2x2m",
+      "category": "building",
+      "triangles": 12,
+      "materials": 1,
+      "bounds_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        2.0,
+        0.18000000715255737
+      ],
+      "dimensions": [
+        2.0,
+        2.0,
+        0.18000000715255737
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "opposite": [
+          2,
+          2,
+          0
+        ]
+      },
+      "collision_plan": "box",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_RoofGable_4x2m",
+      "category": "building",
+      "triangles": 1076,
+      "materials": 2,
+      "bounds_min": [
+        -0.19892039895057678,
+        0.0,
+        -0.041035234928131104
+      ],
+      "bounds_max": [
+        4.198919773101807,
+        2.0,
+        1.2050001621246338
+      ],
+      "dimensions": [
+        4.397840172052383,
+        2.0,
+        1.246035397052765
+      ],
+      "anchors_blender_xyz": {
+        "front": [
+          0,
+          0,
+          0
+        ],
+        "back": [
+          0,
+          2,
+          0
+        ]
+      },
+      "collision_plan": "none (decorative)",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_GableEnd_4m",
+      "category": "building",
+      "triangles": 8,
+      "materials": 1,
+      "bounds_min": [
+        0.0,
+        -0.09000000357627869,
+        0.0
+      ],
+      "bounds_max": [
+        4.0,
+        0.09000000357627869,
+        1.0099999904632568
+      ],
+      "dimensions": [
+        4.0,
+        0.18000000715255737,
+        1.0099999904632568
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          4,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "none",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_RoofFlat_2x2m",
+      "category": "building",
+      "triangles": 12,
+      "materials": 1,
+      "bounds_min": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        2.0,
+        0.20000000298023224
+      ],
+      "dimensions": [
+        2.0,
+        2.0,
+        0.20000000298023224
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "opposite": [
+          2,
+          2,
+          0
+        ]
+      },
+      "collision_plan": "box",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_Parapet_2m",
+      "category": "building",
+      "triangles": 24,
+      "materials": 2,
+      "bounds_min": [
+        0.0,
+        -0.125,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.125,
+        0.42000001668930054
+      ],
+      "dimensions": [
+        2.0,
+        0.25,
+        0.42000001668930054
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "none",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_Awning_2m",
+      "category": "building",
+      "triangles": 532,
+      "materials": 2,
+      "bounds_min": [
+        0.0,
+        -1.2699999809265137,
+        1.8287492990493774
+      ],
+      "bounds_max": [
+        2.0,
+        -0.010456651449203491,
+        2.4778659343719482
+      ],
+      "dimensions": [
+        2.0,
+        1.2595433294773102,
+        0.6491166353225708
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "collision_plan": "none",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_Railing_2m",
+      "category": "building",
+      "triangles": 484,
+      "materials": 2,
+      "bounds_min": [
+        -0.034999966621398926,
+        -0.05000000074505806,
+        0.06999999284744263
+      ],
+      "bounds_max": [
+        2.0349998474121094,
+        0.05000000074505806,
+        0.9700000286102295
+      ],
+      "dimensions": [
+        2.0699998140335083,
+        0.10000000149011612,
+        0.9000000357627869
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "box",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_GarageOpening_4m",
+      "category": "building",
+      "triangles": 220,
+      "materials": 2,
+      "bounds_min": [
+        0.0,
+        -0.1899999976158142,
+        0.0
+      ],
+      "bounds_max": [
+        4.0,
+        0.11999999731779099,
+        3.0
+      ],
+      "dimensions": [
+        4.0,
+        0.3099999949336052,
+        3.0
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          4,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "three boxes, open passage",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_ShutterClosed_4m",
+      "category": "building",
+      "triangles": 848,
+      "materials": 3,
+      "bounds_min": [
+        0.3999999761581421,
+        -0.14000000059604645,
+        0.0
+      ],
+      "bounds_max": [
+        3.5999999046325684,
+        0.03999999910593033,
+        2.5999999046325684
+      ],
+      "dimensions": [
+        3.1999999284744263,
+        0.17999999970197678,
+        2.5999999046325684
+      ],
+      "anchors_blender_xyz": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "box",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_ShutterRaised_4m",
+      "category": "building",
+      "triangles": 176,
+      "materials": 2,
+      "bounds_min": [
+        0.3999999761581421,
+        -0.1550000011920929,
+        2.4099998474121094
+      ],
+      "bounds_max": [
+        3.5999999046325684,
+        0.10999999940395355,
+        2.690000057220459
+      ],
+      "dimensions": [
+        3.1999999284744263,
+        0.26500000059604645,
+        0.2800002098083496
+      ],
+      "anchors_blender_xyz": {
+        "base": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "none",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_Step_2m",
+      "category": "building",
+      "triangles": 88,
+      "materials": 1,
+      "bounds_min": [
+        0.0,
+        -0.800000011920929,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.0,
+        0.17999999225139618
+      ],
+      "dimensions": [
+        2.0,
+        0.800000011920929,
+        0.17999999225139618
+      ],
+      "anchors_blender_xyz": {
+        "wall": [
+          0,
+          0,
+          0.18
+        ]
+      },
+      "collision_plan": "two boxes",
+      "uv_layers": 1
+    },
+    {
+      "id": "BLD_SignBlank_2m",
+      "category": "building",
+      "triangles": 88,
+      "materials": 2,
+      "bounds_min": [
+        0.10000002384185791,
+        -0.27799999713897705,
+        2.5299999713897705
+      ],
+      "bounds_max": [
+        1.899999976158142,
+        -0.14000000059604645,
+        2.930000066757202
+      ],
+      "dimensions": [
+        1.7999999523162842,
+        0.1379999965429306,
+        0.40000009536743164
+      ],
+      "anchors_blender_xyz": {
+        "left": [
+          0,
+          0,
+          0
+        ],
+        "right": [
+          2,
+          0,
+          0
+        ],
+        "top_left": [
+          0,
+          0,
+          3
+        ],
+        "top_right": [
+          2,
+          0,
+          3
+        ]
+      },
+      "collision_plan": "none",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_ShrubRound",
+      "category": "vegetation",
+      "triangles": 520,
+      "materials": 2,
+      "bounds_min": [
+        -0.5362300276756287,
+        -0.4999999701976776,
+        0.0
+      ],
+      "bounds_max": [
+        0.5505447387695312,
+        0.4999999701976776,
+        1.1399999856948853
+      ],
+      "dimensions": [
+        1.08677476644516,
+        0.9999999403953552,
+        1.1399999856948853
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "none (nonblocking shrub)",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_ShrubCluster",
+      "category": "vegetation",
+      "triangles": 840,
+      "materials": 2,
+      "bounds_min": [
+        -0.8955289125442505,
+        -0.5674999952316284,
+        0.0
+      ],
+      "bounds_max": [
+        0.9364196062088013,
+        0.5224999785423279,
+        0.9440000057220459
+      ],
+      "dimensions": [
+        1.8319485187530518,
+        1.0899999737739563,
+        0.9440000057220459
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "none (nonblocking shrub)",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_ShrubUpright",
+      "category": "vegetation",
+      "triangles": 520,
+      "materials": 2,
+      "bounds_min": [
+        -0.42739275097846985,
+        -0.4304996728897095,
+        0.0
+      ],
+      "bounds_max": [
+        0.43580272793769836,
+        0.429999977350235,
+        1.9600000381469727
+      ],
+      "dimensions": [
+        0.8631954789161682,
+        0.8604996502399445,
+        1.9600000381469727
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "none (nonblocking shrub)",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_ShrubFlowering",
+      "category": "vegetation",
+      "triangles": 1600,
+      "materials": 4,
+      "bounds_min": [
+        -0.5362300276756287,
+        -0.4999999701976776,
+        0.0
+      ],
+      "bounds_max": [
+        0.5648818016052246,
+        0.5105186104774475,
+        1.1399999856948853
+      ],
+      "dimensions": [
+        1.1011118292808533,
+        1.0105185806751251,
+        1.1399999856948853
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "none (nonblocking shrub)",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_HedgeStraight_2m",
+      "category": "vegetation",
+      "triangles": 448,
+      "materials": 2,
+      "bounds_min": [
+        0.0,
+        -0.34656471014022827,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        0.32499998807907104,
+        1.0649999380111694
+      ],
+      "dimensions": [
+        2.0,
+        0.6715646982192993,
+        1.0649999380111694
+      ],
+      "anchors_blender_xyz": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          2,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "box (optional garden boundary)",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_HedgeCorner_2m",
+      "category": "vegetation",
+      "triangles": 560,
+      "materials": 2,
+      "bounds_min": [
+        -0.32499998807907104,
+        -0.34656471014022827,
+        0.0
+      ],
+      "bounds_max": [
+        2.0,
+        2.0,
+        1.0649999380111694
+      ],
+      "dimensions": [
+        2.324999988079071,
+        2.3465647101402283,
+        1.0649999380111694
+      ],
+      "anchors_blender_xyz": {
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "end": [
+          2,
+          0,
+          0
+        ],
+        "return": [
+          0,
+          2,
+          0
+        ]
+      },
+      "collision_plan": "box (optional garden boundary)",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_TreeBroad",
+      "category": "vegetation",
+      "triangles": 2024,
+      "materials": 3,
+      "bounds_min": [
+        -1.5489435195922852,
+        -1.6477335691452026,
+        -0.025561615824699402
+      ],
+      "bounds_max": [
+        1.729854941368103,
+        1.6477335691452026,
+        4.000000476837158
+      ],
+      "dimensions": [
+        3.278798460960388,
+        3.2954671382904053,
+        4.025562092661858
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "trunk capsule only",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_TreeRound",
+      "category": "vegetation",
+      "triangles": 2024,
+      "materials": 3,
+      "bounds_min": [
+        -1.1771968603134155,
+        -1.2522776126861572,
+        -0.025561615824699402
+      ],
+      "bounds_max": [
+        1.3205803632736206,
+        1.2522776126861572,
+        4.000000476837158
+      ],
+      "dimensions": [
+        2.497777223587036,
+        2.5045552253723145,
+        4.025562092661858
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "trunk capsule only",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_TreeSlender",
+      "category": "vegetation",
+      "triangles": 1424,
+      "materials": 3,
+      "bounds_min": [
+        -0.7792609333992004,
+        -0.7587990760803223,
+        -0.0255613811314106
+      ],
+      "bounds_max": [
+        0.8284624814987183,
+        0.7599999904632568,
+        4.719999313354492
+      ],
+      "dimensions": [
+        1.6077234148979187,
+        1.518799066543579,
+        4.745560694485903
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "trunk capsule only",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_PalmShort",
+      "category": "vegetation",
+      "triangles": 1284,
+      "materials": 3,
+      "bounds_min": [
+        -1.2045971155166626,
+        -1.627016544342041,
+        -0.0023892109747976065
+      ],
+      "bounds_max": [
+        2.0,
+        1.627016544342041,
+        3.1363186836242676
+      ],
+      "dimensions": [
+        3.2045971155166626,
+        3.254033088684082,
+        3.138707894599065
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ],
+        "crown": [
+          0.35,
+          0,
+          2.6
+        ]
+      },
+      "collision_plan": "trunk capsule only",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_PalmTall",
+      "category": "vegetation",
+      "triangles": 1604,
+      "materials": 3,
+      "bounds_min": [
+        -1.5804741382598877,
+        -2.020939588546753,
+        -0.0008499295799992979
+      ],
+      "bounds_max": [
+        2.4000000953674316,
+        2.020939588546753,
+        5.206318378448486
+      ],
+      "dimensions": [
+        3.9804742336273193,
+        4.041879177093506,
+        5.207168308028486
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ],
+        "crown": [
+          0.35,
+          0,
+          4.7
+        ]
+      },
+      "collision_plan": "trunk capsule only",
+      "uv_layers": 1
+    },
+    {
+      "id": "VEG_BananaClump",
+      "category": "vegetation",
+      "triangles": 1160,
+      "materials": 4,
+      "bounds_min": [
+        -1.0699999332427979,
+        -1.0019291639328003,
+        -0.006391075439751148
+      ],
+      "bounds_max": [
+        1.2333636283874512,
+        1.1000465154647827,
+        3.1567087173461914
+      ],
+      "dimensions": [
+        2.303363561630249,
+        2.101975679397583,
+        3.1630997927859426
+      ],
+      "anchors_blender_xyz": {
+        "ground": [
+          0,
+          0,
+          0
+        ]
+      },
+      "collision_plan": "none (garden plant)",
+      "uv_layers": 1
+    }
+  ],
+  "assembly_ids": [
+    "ASM_Home_4x4m",
+    "ASM_Warung_4x4m",
+    "ASM_PrivateGarage_4x4m",
+    "ASM_Ruko_4x4m"
+  ]
+}

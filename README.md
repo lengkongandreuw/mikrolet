@@ -51,7 +51,7 @@ URP uses the template's lightweight Mobile pipeline, 2x MSAA, no depth/opaque ca
 
 User-supplied vehicle sources are archived in `SourceAssets/Vehicles/UserDrop-2026-12-10/`. See `Documentation/VEHICLE-ASSET-INVENTORY.md` and `vehicle-source-manifest.json` for the phase plan, source mapping and verified checksums. VEH-01 has completed import validation; the other source candidates remain archived.
 
-World references and the supplied base character are archived in `SourceAssets/World/UserDrop-2026-12-10/`. See `Documentation/WORLD-ASSET-INVENTORY.md` and `world-source-manifest.json` for the ten-complex/thirteen-stop masterplan mapping and Blender production plan. Most entries are reference images; they have not yet been modeled. The character FBX awaits validation.
+World references and the supplied base character are archived in `SourceAssets/World/UserDrop-2026-12-10/`. See `Documentation/WORLD-ASSET-INVENTORY.md` and `world-source-manifest.json` for the ten-complex/thirteen-stop masterplan mapping and Blender production plan. The first BLD-01/VEG-01 increment now contains 18 building modules and 12 vegetation variants modeled in Blender; see `Documentation/ENVIRONMENT-AGILE-BACKLOG.md`. Other building families remain references. The character FBX awaits validation.
 
 - Miniature diorama world, rounded toy-like vehicle forms, matte materials, tropical pastel colors.
 - Minimal, distinctive mechanic/workshop UI; English is the default language.

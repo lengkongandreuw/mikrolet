@@ -1,0 +1,262 @@
+{
+  "result": "passed",
+  "method": "Blender 4.2 FBX export/reimport in fresh scene per module",
+  "source_blend_validated": true,
+  "linked_assemblies_validated": 4,
+  "module_count": 30,
+  "total_triangles": 19380,
+  "snap_checks": {
+    "wall_chain_2m": true,
+    "roof_depth_chain_2m": true,
+    "hedge_straight_flush_ends": true,
+    "all_meshes_have_uvs": true,
+    "all_local_origins": true,
+    "building_count": 18,
+    "vegetation_count": 12
+  },
+  "modules": [
+    {
+      "id": "BLD_WallSolid_2m",
+      "triangles": 12,
+      "max_bounds_error_metres": 4.917383193969727e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_WallWindow_2m",
+      "triangles": 1028,
+      "max_bounds_error_metres": 4.917383193969727e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_WallDoorway_2m",
+      "triangles": 168,
+      "max_bounds_error_metres": 4.917383193969727e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_WallShopOpening_2m",
+      "triangles": 224,
+      "max_bounds_error_metres": 4.917383193969727e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_DoorTimber_1m",
+      "triangles": 240,
+      "max_bounds_error_metres": 3.7066638469696045e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_Column_3m",
+      "triangles": 132,
+      "max_bounds_error_metres": 4.917383193969727e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_Floor_2x2m",
+      "triangles": 12,
+      "max_bounds_error_metres": 3.2584136988589307e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_RoofGable_4x2m",
+      "triangles": 1076,
+      "max_bounds_error_metres": 3.241002559661865e-07,
+      "pivot_error_metres": 5.960464477539063e-08,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_GableEnd_4m",
+      "triangles": 8,
+      "max_bounds_error_metres": 1.6391277313232422e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_RoofFlat_2x2m",
+      "triangles": 12,
+      "max_bounds_error_metres": 3.2584136988589307e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_Parapet_2m",
+      "triangles": 24,
+      "max_bounds_error_metres": 2.9802322387695312e-08,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_Awning_2m",
+      "triangles": 532,
+      "max_bounds_error_metres": 3.948807716369629e-07,
+      "pivot_error_metres": 2.457562461863554e-07,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_Railing_2m",
+      "triangles": 484,
+      "max_bounds_error_metres": 1.564621925354004e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_GarageOpening_4m",
+      "triangles": 220,
+      "max_bounds_error_metres": 4.842877388000488e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_ShutterClosed_4m",
+      "triangles": 848,
+      "max_bounds_error_metres": 4.246830940246582e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_ShutterRaised_4m",
+      "triangles": 176,
+      "max_bounds_error_metres": 4.3213367462158203e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_Step_2m",
+      "triangles": 88,
+      "max_bounds_error_metres": 5.960464477539063e-08,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "BLD_SignBlank_2m",
+      "triangles": 88,
+      "max_bounds_error_metres": 4.76837158203125e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_ShrubRound",
+      "triangles": 520,
+      "max_bounds_error_metres": 8.940696716308594e-08,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_ShrubCluster",
+      "triangles": 840,
+      "max_bounds_error_metres": 5.960464477539063e-08,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_ShrubUpright",
+      "triangles": 520,
+      "max_bounds_error_metres": 1.7881393432617188e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_ShrubFlowering",
+      "triangles": 1600,
+      "max_bounds_error_metres": 1.1920928955078125e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_HedgeStraight_2m",
+      "triangles": 448,
+      "max_bounds_error_metres": 1.4901161193847656e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_HedgeCorner_2m",
+      "triangles": 560,
+      "max_bounds_error_metres": 3.2584136988589307e-07,
+      "pivot_error_metres": 0.0,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_TreeBroad",
+      "triangles": 2024,
+      "max_bounds_error_metres": 4.76837158203125e-07,
+      "pivot_error_metres": 9.313225746154785e-10,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_TreeRound",
+      "triangles": 2024,
+      "max_bounds_error_metres": 4.76837158203125e-07,
+      "pivot_error_metres": 9.313225746154785e-10,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_TreeSlender",
+      "triangles": 1424,
+      "max_bounds_error_metres": 6.556510925292969e-07,
+      "pivot_error_metres": 1.1927111915609665e-07,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_PalmShort",
+      "triangles": 1284,
+      "max_bounds_error_metres": 3.5762786865234375e-07,
+      "pivot_error_metres": 2.842170943040401e-14,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_PalmTall",
+      "triangles": 1604,
+      "max_bounds_error_metres": 7.152557373046875e-07,
+      "pivot_error_metres": 1.49012748802517e-08,
+      "uv_layers": 1,
+      "passed": true
+    },
+    {
+      "id": "VEG_BananaClump",
+      "triangles": 1160,
+      "max_bounds_error_metres": 3.5762786865234375e-07,
+      "pivot_error_metres": 1.1926748300777466e-07,
+      "uv_layers": 1,
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "No Unity prefab/collider/LOD or browser performance certification in sprint 1."
+  ]
+}
