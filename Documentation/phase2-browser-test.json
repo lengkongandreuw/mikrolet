@@ -9,9 +9,10 @@
     "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
     "jsVersion": "15.9.128.52"
   },
-  "loadMs": 5567,
+  "loadMs": 4233,
   "checks": {
     "importedVehicle": true,
+    "partSwap": true,
     "drivingSteeringAndSpeedGate": true,
     "capacityAndUniqueSeats": true,
     "wrongDestination": true,
@@ -33,7 +34,7 @@
       "balanceAfter": 34000,
       "position": {
         "x": 0,
-        "z": 24.34638023376465
+        "z": 24.56637954711914
       },
       "receipts": [
         {
@@ -82,7 +83,7 @@
       "balanceAfter": 38000,
       "position": {
         "x": 0,
-        "z": -23.339313507080078
+        "z": -23.419315338134766
       },
       "receipts": [
         {
@@ -103,7 +104,7 @@
       "balanceAfter": 43000,
       "position": {
         "x": 0,
-        "z": -0.09292206168174744
+        "z": 0.2670767307281494
       },
       "receipts": [
         {
@@ -116,16 +117,18 @@
   ],
   "final": {
     "phase": "2",
-    "sessionId": "f33b662bbf5f41edb135f133e591d56b",
+    "sessionId": "923ce757d1f54448b4ecfdc028c5b821",
     "zone": "terminal",
     "message": "DROPPED OFF 1  /  +Rp5,000",
     "vehicleAssetId": "VEH-01",
+    "wheelId": "wheel-sport",
+    "frontBumperId": "bumper-classic",
     "vehicleTriangleCount": 10057,
     "x": 0,
-    "z": -0.09292206168174744,
+    "z": 0.2670767307281494,
     "speed": 0,
     "heading": 0,
-    "fps": 59.988338470458984,
+    "fps": 59.99912643432617,
     "paused": false,
     "balance": 43000,
     "occupied": 0,
@@ -267,16 +270,18 @@
   },
   "reloaded": {
     "phase": "2",
-    "sessionId": "67dd112839f94ad4809842306417a672",
+    "sessionId": "3774b31de34d45fbbcaa2e3355de82af",
     "zone": "terminal",
     "message": "Welcome to the terminal. Stop and press E to board a passenger.",
     "vehicleAssetId": "VEH-01",
+    "wheelId": "wheel-stock",
+    "frontBumperId": "bumper-stock",
     "vehicleTriangleCount": 10057,
     "x": 0,
     "z": 0,
     "speed": 0,
     "heading": 0,
-    "fps": 9.984025001525879,
+    "fps": 10.170870780944824,
     "paused": false,
     "balance": 10000,
     "occupied": 0,
@@ -380,16 +385,18 @@
       "label": "moving pickup blocked",
       "state": {
         "phase": "2",
-        "sessionId": "f33b662bbf5f41edb135f133e591d56b",
+        "sessionId": "923ce757d1f54448b4ecfdc028c5b821",
         "zone": "terminal",
         "message": "Stop below 3 km/h to pick up or drop off.",
         "vehicleAssetId": "VEH-01",
+        "wheelId": "wheel-sport",
+        "frontBumperId": "bumper-classic",
         "vehicleTriangleCount": 10057,
-        "x": 0.7321738600730896,
-        "z": 1.69437837600708,
+        "x": 0.7296188473701477,
+        "z": 1.7080795764923096,
         "speed": 4.799996852874756,
-        "heading": 33.92997741699219,
-        "fps": 32.86830520629883,
+        "heading": 32.707984924316406,
+        "fps": 59.99612808227539,
         "paused": false,
         "balance": 10000,
         "occupied": 0,
@@ -493,16 +500,18 @@
       "label": "Journey 1",
       "state": {
         "phase": "2",
-        "sessionId": "f33b662bbf5f41edb135f133e591d56b",
+        "sessionId": "923ce757d1f54448b4ecfdc028c5b821",
         "zone": "school",
         "message": "All 8 seats are occupied.",
         "vehicleAssetId": "VEH-01",
+        "wheelId": "wheel-sport",
+        "frontBumperId": "bumper-classic",
         "vehicleTriangleCount": 10057,
         "x": 0,
-        "z": 24.34638023376465,
+        "z": 24.56637954711914,
         "speed": 0,
         "heading": 0,
-        "fps": 60.00739288330078,
+        "fps": 59.9758186340332,
         "paused": false,
         "balance": 34000,
         "occupied": 0,
@@ -639,16 +648,18 @@
       "label": "Journey 2",
       "state": {
         "phase": "2",
-        "sessionId": "f33b662bbf5f41edb135f133e591d56b",
+        "sessionId": "923ce757d1f54448b4ecfdc028c5b821",
         "zone": "market",
         "message": "DROPPED OFF 1  /  +Rp4,000",
         "vehicleAssetId": "VEH-01",
+        "wheelId": "wheel-sport",
+        "frontBumperId": "bumper-classic",
         "vehicleTriangleCount": 10057,
         "x": 0,
-        "z": -23.339313507080078,
+        "z": -23.419315338134766,
         "speed": 0,
         "heading": 0,
-        "fps": 60.048213958740234,
+        "fps": 59.96450424194336,
         "paused": false,
         "balance": 38000,
         "occupied": 0,
@@ -789,16 +800,18 @@
       "label": "Journey 3",
       "state": {
         "phase": "2",
-        "sessionId": "f33b662bbf5f41edb135f133e591d56b",
+        "sessionId": "923ce757d1f54448b4ecfdc028c5b821",
         "zone": "terminal",
         "message": "DROPPED OFF 1  /  +Rp5,000",
         "vehicleAssetId": "VEH-01",
+        "wheelId": "wheel-sport",
+        "frontBumperId": "bumper-classic",
         "vehicleTriangleCount": 10057,
         "x": 0,
-        "z": -0.09292206168174744,
+        "z": 0.2670767307281494,
         "speed": 0,
         "heading": 0,
-        "fps": 59.988338470458984,
+        "fps": 59.99912643432617,
         "paused": false,
         "balance": 43000,
         "occupied": 0,
@@ -942,19 +955,19 @@
   ],
   "fps": {
     "samples": [
-      59.98249435424805,
-      59.968589782714844,
-      59.971351623535156,
-      59.98252868652344,
-      59.991268157958984,
-      59.98994064331055,
-      59.99992370605469,
-      59.98507308959961,
-      59.9797477722168,
-      59.98994064331055
+      60.06673812866211,
+      60.07917785644531,
+      60.01303482055664,
+      60.053096771240234,
+      59.95305633544922,
+      60.05010986328125,
+      60.04966735839844,
+      60.003013610839844,
+      60.05097579956055,
+      59.95232009887695
     ],
-    "minimum": 59.968589782714844,
-    "average": 59.98408584594726
+    "minimum": 59.95232009887695,
+    "average": 60.02711906433105
   },
   "errors": [],
   "consoleErrors": [],

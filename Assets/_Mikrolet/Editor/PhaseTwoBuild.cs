@@ -107,6 +107,9 @@ namespace Mikrolet.Editor
             foreach (var filter in root.GetComponentsInChildren<MeshFilter>())
                 for (int i = 0; i < filter.sharedMesh.subMeshCount; i++) triangles += (int)filter.sharedMesh.GetIndexCount(i) / 3;
             if (triangles != 10057) throw new Exception("Unexpected imported triangle count: " + triangles);
+            // After the stock triangle count: spare parts are inactive and must not be counted.
+            VehiclePartsSetup.Attach(root, visual, animator);
+            game.parts = root.GetComponent<VehiclePartSwapper>();
             game.developmentPhase = "2";
             game.vehicleAssetId = "VEH-01";
             game.vehicleTriangleCount = triangles;

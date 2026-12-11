@@ -23,11 +23,15 @@ The selected source is `microlet_1.fbx` (VEH-01). Five FBX files were inspected 
 
 Prepared FBX, original atlas and URP material: `Assets/_Mikrolet/Art/Vehicles/VEH01/`. Connected vehicle prefab: `Assets/_Mikrolet/Prefabs/Vehicles/Mikrolet_VEH01.prefab`. Editable packed Blender source: `SourceAssets/Vehicles/Prepared/VEH-01/Mikrolet_VEH01.blend`. Preparation can be repeated with Blender using `Tools/Prepare-Vehicle-VEH01.py`.
 
-The model is normalized to 3.6 m long, ground-level placement and Unity +Z forward. The original chassis collider and driving rules remain in place. Four wheel pivots support steering and rolling; the rear bumper and roof are separate meshes. The front bumper is still part of the body. Two alternate wheel/bumper sets and their swap proof remain outstanding for the full Phase 2 modular-production gate; this task delivers model selection, import, replacement and gameplay regression verification.
+The model is normalized to 3.6 m long, ground-level placement and Unity +Z forward. The original chassis collider and driving rules remain in place. Four wheel pivots support steering and rolling; the rear bumper and roof are separate meshes. The stock front bumper is now separated. Two alternate wheel sets (sport/retro) and two front bumpers (classic/sport) are wired into the prefab. The recorded Phase 2 browser regression includes variant cycling and three passenger journeys.
 
 The 4096 px source atlas is retained; Unity limits its imported size to 1024 px. Material uses URP Lit. The source glass appearance is baked into the opaque atlas; it is not a separate transparent-window material.
 
 To test this build on a running local server, set `MIKROLET_TEST_PHASE=2` and run `node Tools/Phase1-Browser-Test.cjs`. Phase-specific artifacts are written without replacing the earlier Phase 1 evidence. The new test additionally requires VEH-01 and its expected triangle count in player telemetry.
+
+## Swappable parts
+
+Press **1** to cycle wheels (stock, sport, retro) and **2** to cycle the front bumper (stock, classic, sport). Parts are modeled in Blender by `Tools/Make-Parts-VEH01.py` (run after `Prepare-Vehicle-VEH01.py`); it also separates the stock front bumper from the body. Unity wiring is in `Assets/_Mikrolet/Editor/VehiclePartsSetup.cs`. Swapping only toggles visuals, so the collider and driving rules do not change.
 
 ## Driving and passenger prototype
 
@@ -45,7 +49,7 @@ URP uses the template's lightweight Mobile pipeline, 2x MSAA, no depth/opaque ca
 
 ## Approved direction
 
-User-supplied vehicle sources are archived in `SourceAssets/Vehicles/UserDrop-2026-12-10/`. See `Documentation/VEHICLE-ASSET-INVENTORY.md` and `vehicle-source-manifest.json` for the phase plan, source mapping and verified checksums. These sources await Phase 2 model validation.
+User-supplied vehicle sources are archived in `SourceAssets/Vehicles/UserDrop-2026-12-10/`. See `Documentation/VEHICLE-ASSET-INVENTORY.md` and `vehicle-source-manifest.json` for the phase plan, source mapping and verified checksums. VEH-01 has completed import validation; the other source candidates remain archived.
 
 World references and the supplied base character are archived in `SourceAssets/World/UserDrop-2026-12-10/`. See `Documentation/WORLD-ASSET-INVENTORY.md` and `world-source-manifest.json` for the ten-complex/thirteen-stop masterplan mapping and Blender production plan. Most entries are reference images; they have not yet been modeled. The character FBX awaits validation.
 

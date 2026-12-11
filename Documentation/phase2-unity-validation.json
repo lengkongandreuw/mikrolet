@@ -1,7 +1,7 @@
 {
     "vehicleId": "VEH-01",
     "triangles": 10057,
-    "meshRenderers": 7,
+    "meshRenderers": 8,
     "wheels": 4,
     "materials": 1,
     "textureMaxSize": 1024,

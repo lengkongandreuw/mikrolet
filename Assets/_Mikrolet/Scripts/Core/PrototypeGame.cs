@@ -24,6 +24,7 @@ namespace Mikrolet
         public string developmentPhase = "1";
         public string vehicleAssetId = "placeholder";
         public int vehicleTriangleCount;
+        public VehiclePartSwapper parts;
         private PassengerSession session;
         private string message = "Welcome to the terminal. Stop and press E to board a passenger.";
         private bool paused;
@@ -33,7 +34,7 @@ namespace Mikrolet
         [DllImport("__Internal")] private static extern void MikroletPhaseOneReport(string json);
         [Serializable] private sealed class State
         {
-            public string phase, sessionId, zone, message, vehicleAssetId;
+            public string phase, sessionId, zone, message, vehicleAssetId, wheelId, frontBumperId;
             public int vehicleTriangleCount;
             public float x, z, speed, heading, fps;
             public bool paused;
@@ -55,6 +56,7 @@ namespace Mikrolet
             session.Add(new PassengerTrip("school-market-1", "school", "market", 4000));
             session.Add(new PassengerTrip("market-terminal-1", "market", "terminal", 5000));
             controls.text = "W / S  Accelerate, brake & reverse     A / D  Steer     SPACE  Handbrake\nE  Pick up / drop off     R  Recover to terminal     P / ESC  Pause";
+            if (parts != null) controls.text += "     1  Wheels     2  Bumper";
             followCamera.transform.position = vehicle.transform.position + cameraOffset;
             followCamera.transform.LookAt(vehicle.transform.position + Vector3.forward * 3);
             Report();
@@ -144,7 +146,8 @@ namespace Mikrolet
                 x = vehicle.transform.position.x, z = vehicle.transform.position.z, speed = vehicle.Speed,
                 heading = vehicle.transform.eulerAngles.y, fps = 1 / Mathf.Max(0.001f, smoothDelta), paused = paused,
                 balance = session.Economy.Balance, occupied = session.OccupiedSeats, completed = session.CompletedCount,
-                resets = vehicle.ResetCount, collisionStops = vehicle.CollisionStops };
+                resets = vehicle.ResetCount, collisionStops = vehicle.CollisionStops,
+                wheelId = parts != null ? parts.WheelId : "", frontBumperId = parts != null ? parts.FrontBumperId : "" };
             foreach (var trip in session.Trips) state.passengers.Add(new TripView { id = trip.id, pickup = trip.pickup,
                 destination = trip.destination, state = trip.state.ToString(), fare = trip.fare, seat = trip.seat });
             foreach (var receipt in session.Economy.Receipts) state.receipts.Add(receipt);

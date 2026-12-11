@@ -1,9 +1,9 @@
 {
     "unity": "6000.6.3f1",
     "result": "Succeeded",
-    "outputPath": "C:\\Users\\lenovo\\Documents\\Codex\\2026-12-10\\bant\\outputs\\MIKROLET-Web-Phase2",
-    "sizeBytes": "82892782",
-    "seconds": 243.7242852,
+    "outputPath": "C:\\Users\\lenovo\\Documents\\gamedev\\MIKROLET-Web-Phase2",
+    "sizeBytes": "85034278",
+    "seconds": 28.0938774,
     "errors": 0,
-    "warnings": 0
+    "warnings": 633
 }

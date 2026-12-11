@@ -50,7 +50,7 @@ async function main() {
   };
   const state = () => evaluate('window.mikroletPhaseOne || null');
   const keyboard = async (key, down, repeat = false) => {
-    const codes = { w: 'KeyW', a: 'KeyA', s: 'KeyS', d: 'KeyD', e: 'KeyE', r: 'KeyR', p: 'KeyP', ' ': 'Space', ArrowUp: 'ArrowUp', Escape: 'Escape' };
+    const codes = { w: 'KeyW', a: 'KeyA', s: 'KeyS', d: 'KeyD', e: 'KeyE', r: 'KeyR', p: 'KeyP', ' ': 'Space', ArrowUp: 'ArrowUp', Escape: 'Escape', '1': 'Digit1', '2': 'Digit2' };
     const vk = key === ' ' ? 32 : key === 'Escape' ? 27 : key === 'ArrowUp' ? 38 : key.toUpperCase().charCodeAt(0);
     await call('Input.dispatchKeyEvent', { type: down ? 'keyDown' : 'keyUp', code: codes[key], key,
       windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, autoRepeat: repeat });
@@ -95,6 +95,8 @@ async function main() {
     assert.equal(initial.vehicleAssetId, 'VEH-01', 'Imported vehicle must be active');
     assert.equal(initial.vehicleTriangleCount, 10057, 'Expected real model instead of placeholder');
     checks.importedVehicle = true;
+    assert.equal(initial.wheelId, 'wheel-stock');
+    assert.equal(initial.frontBumperId, 'bumper-stock');
   }
   const loadMs = Date.now() - loadStart;
   const rect = await evaluate('(() => { const r = document.querySelector("canvas").getBoundingClientRect(); return {x:r.x,y:r.y,w:r.width,h:r.height}; })()');
@@ -102,6 +104,17 @@ async function main() {
   await call('Input.dispatchMouseEvent', { type: 'mouseReleased', x: rect.x + rect.w / 2, y: rect.y + rect.h / 2, button: 'left', clickCount: 1 });
   assert.equal(initial.balance, 10000);
   assert.equal(initial.occupied, 0);
+  if (testPhase === '2') {
+    // Cycle through every part and wrap around, then leave variants fitted for all journeys.
+    for (const [key, field, ids] of [['1', 'wheelId', ['wheel-sport', 'wheel-retro', 'wheel-stock', 'wheel-sport']],
+        ['2', 'frontBumperId', ['bumper-classic', 'bumper-sport', 'bumper-stock', 'bumper-classic']]]) {
+      for (const id of ids) {
+        await press(key, 60, 300);
+        assert.equal((await state())[field], id, 'Part swap via key ' + key);
+      }
+    }
+    checks.partSwap = true;
+  }
   // Real keyboard driving and steering, then recovery. No game-state mutation or teleport hook.
   await keyboard('w', true); await keyboard('d', true); await delay(650);
   await keyboard('d', false); await press('e');
