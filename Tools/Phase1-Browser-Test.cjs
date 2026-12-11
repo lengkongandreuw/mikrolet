@@ -4,6 +4,8 @@ const { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const output = path.join(root, 'Documentation');
+const testPhase = process.env.MIKROLET_TEST_PHASE || '1';
+const artifactPrefix = 'phase' + testPhase;
 fs.mkdirSync(output, { recursive: true });
 const browser = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', '--remote-debugging-port=9224', '--user-data-dir=' + path.join(root, 'Logs/chrome-phase1-profile'),
@@ -88,7 +90,12 @@ async function main() {
   const version = await call('Browser.getVersion');
   const loadStart = Date.now();
   await call('Page.navigate', { url: 'http://127.0.0.1:8080' });
-  const initial = await until(s => s.phase === '1', 'Phase 1 Unity player loaded', 90000);
+  const initial = await until(s => s.phase === testPhase, 'Phase ' + testPhase + ' Unity player loaded', 90000);
+  if (testPhase === '2') {
+    assert.equal(initial.vehicleAssetId, 'VEH-01', 'Imported vehicle must be active');
+    assert.equal(initial.vehicleTriangleCount, 10057, 'Expected real model instead of placeholder');
+    checks.importedVehicle = true;
+  }
   const loadMs = Date.now() - loadStart;
   const rect = await evaluate('(() => { const r = document.querySelector("canvas").getBoundingClientRect(); return {x:r.x,y:r.y,w:r.width,h:r.height}; })()');
   await call('Input.dispatchMouseEvent', { type: 'mousePressed', x: rect.x + rect.w / 2, y: rect.y + rect.h / 2, button: 'left', clickCount: 1 });
@@ -173,7 +180,7 @@ async function main() {
   assert.equal(final.completed, 10);
   assert.equal(final.balance, 10000 + final.receipts.reduce((sum, r) => sum + r.amount, 0));
   const screenshot = await call('Page.captureScreenshot', { format: 'png' });
-  fs.writeFileSync(path.join(output, 'phase1-three-journeys.png'), Buffer.from(screenshot.data, 'base64'));
+  fs.writeFileSync(path.join(output, artifactPrefix + '-three-journeys.png'), Buffer.from(screenshot.data, 'base64'));
   const fps = [];
   for (let i = 0; i < 10; i++) { await delay(300); fps.push((await state()).fps); }
   await call('Emulation.setDeviceMetricsOverride', { width: 1024, height: 768, deviceScaleFactor: 1, mobile: false });
@@ -188,21 +195,21 @@ async function main() {
   checks.reloadSession = true;
   assert.equal(errors.length, 0, 'No JavaScript runtime exceptions');
   assert.equal(consoleErrors.length, 0, 'No error console messages');
-  const report = { result: 'passed', mode: 'Chrome headless, isolated profile, real keyboard input; telemetry read only',
+  const report = { result: 'passed', phase: testPhase, mode: 'Chrome headless, isolated profile, real keyboard input; telemetry read only',
     version, loadMs, checks, journeys, final, reloaded, checkpoints,
     fps: { samples: fps, minimum: Math.min(...fps), average: fps.reduce((a,b) => a+b, 0) / fps.length },
     errors, consoleErrors, networkFailures };
-  fs.writeFileSync(path.join(output, 'phase1-browser-test.json'), JSON.stringify(report, null, 2));
+  fs.writeFileSync(path.join(output, artifactPrefix + '-browser-test.json'), JSON.stringify(report, null, 2));
   console.log(JSON.stringify({ result: report.result, checks, journeys, fps: report.fps, errors, consoleErrors }, null, 2));
   await call('Browser.close'); socket.close();
 }
 main().catch(async error => {
-  fs.writeFileSync(path.join(output, 'phase1-browser-failure.json'), JSON.stringify({ message: error.message, stack: error.stack,
+  fs.writeFileSync(path.join(output, artifactPrefix + '-browser-failure.json'), JSON.stringify({ message: error.message, stack: error.stack,
     errors, consoleErrors, networkFailures, checkpoints, journeys }, null, 2));
   if (call) {
     try {
       const screenshot = await call('Page.captureScreenshot', { format: 'png' });
-      fs.writeFileSync(path.join(output, 'phase1-failure.png'), Buffer.from(screenshot.data, 'base64'));
+      fs.writeFileSync(path.join(output, artifactPrefix + '-failure.png'), Buffer.from(screenshot.data, 'base64'));
       await call('Browser.close');
     } catch {}
   }

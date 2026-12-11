@@ -8,6 +8,7 @@ namespace Mikrolet
     {
         public float Speed { get; private set; }
         public float SpeedKmh => Mathf.Abs(Speed) * 3.6f;
+        public float SteeringInput => steering;
         public bool Paused { get; set; }
         public int ResetCount { get; private set; }
         public int CollisionStops { get; private set; }

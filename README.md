@@ -1,4 +1,4 @@
-# MIKROLET — Phase 1 prototype
+# MIKROLET — Phase 2 vehicle integration
 
 Unity project for the browser-first mikrolet driving game.
 
@@ -7,15 +7,27 @@ Unity project for the browser-first mikrolet driving game.
 Open this folder in Unity Hub using **6000.6.3f1** with **Web Build Support** installed.
 The editor version is recorded for reproducibility; its fit with the PRD's LTS requirement must be settled before production.
 
-- Active scene: `Assets/_Mikrolet/Scenes/CityPrototype.unity`.
-- Menu: `MIKROLET > Phase 1 > Create Prototype`.
-- Menu: `MIKROLET > Phase 1 > Build Web`.
-- Command line: run `Tools/Build-Web.ps1 -Phase 1` in PowerShell. Use `-Phase 0` for the original spike.
-- Web output: sibling folder `MIKROLET-Web-Phase1`.
+- Active scene: `Assets/_Mikrolet/Scenes/CityVehicle.unity`.
+- Menu: `MIKROLET > Phase 2 > Import Vehicle and Create Scene`.
+- Menu: `MIKROLET > Phase 2 > Build Web` (use this while the project is already open in Unity).
+- Command line: run `Tools/Build-Web.ps1 -Phase 2` with this project closed in Unity. Use `-Phase 1` or `-Phase 0` for earlier scenes.
+- Web output: sibling folder `MIKROLET-Web-Phase2`.
 - Preview: run `Tools/Start-Preview.ps1` or `node Tools/Serve-Web.cjs`, then open `http://127.0.0.1:8080`.
 - Serve that folder over HTTP; do not open `index.html` using `file://`.
 
 The user approved Phase 0 and requested three browser journeys for Phase 1, overriding the PRD's initial ten-journey test count for this phase. The original `WebSpike.unity` remains available as the technical validation scene.
+
+## Imported vehicle
+
+The selected source is `microlet_1.fbx` (VEH-01). Five FBX files were inspected and previewed in Blender. The selected asset has 10,057 triangles, UVs, one texture atlas and four separable wheel components. The untextured `microlet 1.fbx` has the same geometry statistics but no material image reference on import.
+
+Prepared FBX, original atlas and URP material: `Assets/_Mikrolet/Art/Vehicles/VEH01/`. Connected vehicle prefab: `Assets/_Mikrolet/Prefabs/Vehicles/Mikrolet_VEH01.prefab`. Editable packed Blender source: `SourceAssets/Vehicles/Prepared/VEH-01/Mikrolet_VEH01.blend`. Preparation can be repeated with Blender using `Tools/Prepare-Vehicle-VEH01.py`.
+
+The model is normalized to 3.6 m long, ground-level placement and Unity +Z forward. The original chassis collider and driving rules remain in place. Four wheel pivots support steering and rolling; the rear bumper and roof are separate meshes. The front bumper is still part of the body. Two alternate wheel/bumper sets and their swap proof remain outstanding for the full Phase 2 modular-production gate; this task delivers model selection, import, replacement and gameplay regression verification.
+
+The 4096 px source atlas is retained; Unity limits its imported size to 1024 px. Material uses URP Lit. The source glass appearance is baked into the opaque atlas; it is not a separate transparent-window material.
+
+To test this build on a running local server, set `MIKROLET_TEST_PHASE=2` and run `node Tools/Phase1-Browser-Test.cjs`. Phase-specific artifacts are written without replacing the earlier Phase 1 evidence. The new test additionally requires VEH-01 and its expected triangle count in player telemetry.
 
 ## Driving and passenger prototype
 

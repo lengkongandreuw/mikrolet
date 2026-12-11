@@ -2,7 +2,8 @@ const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 const phaseOneRoot = path.resolve(__dirname, '../../MIKROLET-Web-Phase1');
-const root = process.env.MIKROLET_PREVIEW_ROOT || (fs.existsSync(path.join(phaseOneRoot, 'index.html')) ? phaseOneRoot : path.resolve(__dirname, '../../MIKROLET-Web-Phase0'));
+const phaseTwoRoot = path.resolve(__dirname, '../../MIKROLET-Web-Phase2');
+const root = process.env.MIKROLET_PREVIEW_ROOT || (fs.existsSync(path.join(phaseTwoRoot, 'index.html')) ? phaseTwoRoot : fs.existsSync(path.join(phaseOneRoot, 'index.html')) ? phaseOneRoot : path.resolve(__dirname, '../../MIKROLET-Web-Phase0'));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.wasm': 'application/wasm', '.data': 'application/octet-stream', '.css': 'text/css', '.png': 'image/png', '.ico': 'image/x-icon' };
 http.createServer((req, res) => {
   let pathname;

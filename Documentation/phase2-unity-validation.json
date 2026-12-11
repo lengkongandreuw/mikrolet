@@ -1,0 +1,14 @@
+{
+    "vehicleId": "VEH-01",
+    "triangles": 10057,
+    "meshRenderers": 7,
+    "wheels": 4,
+    "materials": 1,
+    "textureMaxSize": 1024,
+    "colliderCount": 1,
+    "passengerSeats": 8,
+    "length": 3.5999999046325684,
+    "width": 2.0312650203704834,
+    "height": 2.1086463928222656,
+    "forwardDot": 1.0
+}

@@ -13,6 +13,11 @@ namespace Mikrolet.Editor
         [MenuItem("MIKROLET/Phase 1/Create Prototype")]
         public static void CreateScene()
         {
+            CreatePrototypeBase(true);
+        }
+
+        internal static void CreatePrototypeBase(bool savePhaseOne)
+        {
             PhaseZeroBuild.CreateBaseScene(false);
             UnityEngine.Object.DestroyImmediate(GameObject.Find("Web Spike Runtime"));
             UnityEngine.Object.DestroyImmediate(GameObject.Find("Keyboard test cube"));
@@ -21,7 +26,7 @@ namespace Mikrolet.Editor
             GameObject.Find("East west test road").transform.localScale = new Vector3(78, 0.03f, 9);
             GameObject.Find("North south test road").transform.localScale = new Vector3(9, 0.04f, 78);
             var obstacleMat = PhaseZeroBuild.Material("PrototypeObstacle", new Color(0.68f, 0.39f, 0.28f));
-            foreach (var obj in UnityEngine.Object.FindObjectsByType<GameObject>(FindObjectsSortMode.None))
+            foreach (var obj in UnityEngine.Object.FindObjectsByType<GameObject>())
                 if (obj.name == "Scale reference block")
                 {
                     obj.transform.position = new Vector3(Mathf.Sign(obj.transform.position.x) * 19, 2, Mathf.Sign(obj.transform.position.z) * 19);
@@ -127,8 +132,11 @@ namespace Mikrolet.Editor
             game.followCamera.transform.position = root.transform.position + new Vector3(12, 19, -20);
             game.followCamera.transform.LookAt(root.transform.position + Vector3.forward * 3);
             PlayerSettings.bundleVersion = "0.0.2";
-            EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), ScenePath);
-            EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            if (savePhaseOne)
+            {
+                EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene(), ScenePath);
+                EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
+            }
             AssetDatabase.SaveAssets();
             Debug.Log("MIKROLET_PHASE1_SCENE_READY");
         }

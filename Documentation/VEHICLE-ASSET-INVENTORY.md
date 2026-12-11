@@ -42,6 +42,8 @@ Keempat gambar memiliki bentuk membulat dengan bodi biru dan garis krem. Kecocok
 
 **Sudah dilakukan:** salin sumber, verifikasi 17 checksum, baca daftar isi ZIP, cocokkan checksum isi ZIP terhadap file terpisah, lihat empat gambar referensi, catat rencana fase, simpan sumber dengan Git LFS.
 
-**Belum divalidasi:** jumlah triangle/material, struktur mesh modular, skala, arah depan, pivot roda, UV, transparansi kaca, referensi tekstur pada FBX, collider, dan hasil impor/render Unity. Status aset saat ini adalah **diterima sebagai sumber untuk validasi Fase 2**, belum ditandai siap produksi.
+**Pembaruan Fase 2:** kelima FBX sudah diperiksa di Blender. VEH-01 (`microlet_1.fbx`) dipilih dan disiapkan untuk impor karena mempunyai 10.057 triangle, UV, satu atlas dengan tekstur ditemukan, empat komponen roda terpisah, serta bentuk mikrolet kompak. Sumber `.blend`, FBX kerja dan prefab disimpan terpisah dari arsip asli. Lihat `phase2-model-inspection.json`, `phase2-preparation.json` dan `phase2-unity-validation.json` untuk angka dan hasil validasi. Kendaraan lain tetap menjadi sumber alternatif, belum diintegrasikan.
+
+**Masih perlu diselesaikan untuk gate modular penuh:** bumper depan masih menyatu dengan bodi; dua varian roda/bumper dan pembuktian swap belum diproduksi. Kaca sumber memakai tampilan pada atlas opaque, bukan material kaca transparan terpisah.
 
 File disimpan di luar folder `Assets` agar tersedia sebagai sumber asli di proyek. Penerimaan aset ini tidak mengganti kendaraan placeholder atau mengubah gameplay Fase 1.

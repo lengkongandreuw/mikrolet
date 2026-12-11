@@ -2,7 +2,7 @@
 
 ## Lingkup dan gate
 
-Fase 0 disetujui pengguna. Pengguna meminta prototipe mengemudi, pickup/drop-off, pembayaran tanpa duplikasi, aset placeholder, dan **3 perjalanan browser**. Jumlah ini menggantikan target awal 10 perjalanan pada PRD untuk pekerjaan Fase 1 ini. Hasil Fase 1 siap ditinjau; persetujuan gate Fase 1 belum diberikan.
+Fase 0 disetujui pengguna. Pengguna meminta prototipe mengemudi, pickup/drop-off, pembayaran tanpa duplikasi, aset placeholder, dan **3 perjalanan browser**. Jumlah ini menggantikan target awal 10 perjalanan pada PRD untuk pekerjaan Fase 1 ini. Pengguna kemudian mengizinkan kelanjutan ke Fase 2 untuk memeriksa model, memilih kendaraan dan mengganti placeholder; prototipe Fase 1 menjadi dasar regresi integrasi tersebut.
 
 ## Implementasi
 

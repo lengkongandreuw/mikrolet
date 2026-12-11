@@ -21,6 +21,9 @@ namespace Mikrolet
         public PrototypeZone[] zones;
         public Transform[] passengerVisuals;
         public Transform[] passengerSeats;
+        public string developmentPhase = "1";
+        public string vehicleAssetId = "placeholder";
+        public int vehicleTriangleCount;
         private PassengerSession session;
         private string message = "Welcome to the terminal. Stop and press E to board a passenger.";
         private bool paused;
@@ -30,7 +33,8 @@ namespace Mikrolet
         [DllImport("__Internal")] private static extern void MikroletPhaseOneReport(string json);
         [Serializable] private sealed class State
         {
-            public string phase = "1", sessionId, zone, message;
+            public string phase, sessionId, zone, message, vehicleAssetId;
+            public int vehicleTriangleCount;
             public float x, z, speed, heading, fps;
             public bool paused;
             public int balance, occupied, completed, resets, collisionStops;
@@ -135,7 +139,8 @@ namespace Mikrolet
                 "\nCOMPLETED " + session.CompletedCount + "    " + (currentZone == "" ? "ON THE ROAD" : Zone(currentZone).title);
             objective.text = destination;
             feedback.text = message + "\n" + (currentZone != "" && vehicle.SpeedKmh < 3 ? "[ E ]  PICK UP / DROP OFF" : "Stop inside a marked zone below 3 km/h.");
-            var state = new State { sessionId = sessionId, zone = currentZone, message = message,
+            var state = new State { phase = developmentPhase, vehicleAssetId = vehicleAssetId, vehicleTriangleCount = vehicleTriangleCount,
+                sessionId = sessionId, zone = currentZone, message = message,
                 x = vehicle.transform.position.x, z = vehicle.transform.position.z, speed = vehicle.Speed,
                 heading = vehicle.transform.eulerAngles.y, fps = 1 / Mathf.Max(0.001f, smoothDelta), paused = paused,
                 balance = session.Economy.Balance, occupied = session.OccupiedSeats, completed = session.CompletedCount,

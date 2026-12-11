@@ -6,7 +6,7 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/_Mikrolet/Scenes/CityPrototype.unity
-    guid: ba4a3075707111a4a8ed4b3e8b7008fe
+    path: Assets/_Mikrolet/Scenes/CityVehicle.unity
+    guid: 7ed5f29b168c22041b36a17daf7562e7
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
