@@ -12,7 +12,7 @@ BLD-03, BLD-04, BLD-05 dan BLD-06. Ini perakitan Blender aktual, bukan gambar ko
 
 Folder yang sama berisi `MIKROLET_MasterMap_400m.fbx` dan atlas VEH-01 1024 px
 untuk ekspor statis. Map v1 masih disimpan sebagai versi sebelum penggantian.
-Scene gameplay Unity tidak diganti oleh increment pemodelan ini.
+Map ini sekarang menjadi scene utama Unity: `Assets/_Mikrolet/Scenes/MasterMap.unity`. Rincian integrasi dan bukti pengujian: `../MAIN-MAP-UNITY.md`.
 
 ## Pemasangan dan batas yang dijaga
 
@@ -46,9 +46,9 @@ nama bangunan baru. Custom properties pada setiap root memuat provenance kit.
 - `fbx-validation.json`: pemeriksaan module placement di `.blend` serta impor
   ulang FBX map lengkap, skala 400 m, VEH-01 3,6 m, distrik dan anchor
 
-Validasi ini belum membuktikan collider, jalur NPC/interior, radius belok kendaraan
+Validasi Blender ini belum membuktikan jalur NPC/interior, radius belok kendaraan
 atau performa browser. Map masih source statis yang mempertahankan shared mesh;
-prefab/instancing, shader/material conversion, LOD dan profiling Unity perlu
+Integrasi awal Unity sudah menambahkan material URP, render chunks dan collider; LOD dan profiling produksi perlu
 dikerjakan pada tahap integrasi. Papan nama masih polos, tanpa logo final.
 
 

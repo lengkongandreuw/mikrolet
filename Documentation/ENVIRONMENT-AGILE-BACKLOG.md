@@ -18,7 +18,7 @@ kota atau fitur garasi selesai hanya karena modelnya tersedia.
 | 1 — Dasar | BLD-01: 18 modul dasar rumah/warung/ruko/garasi; VEG-01: 12 variasi vegetasi; 4 contoh rakitan | Grid 2 m, pivot konsisten, UV, ekspor terpisah, validasi roundtrip, render ditinjau | Selesai; digunakan pada perakitan MasterMap v1 |
 | 2 — Distrik | BLD-02 bangunan sudut, BLD-03 kios/los/counter, BLD-05 kelas/koridor/gerbang | Pakai ulang grid/material sprint 1; satu rakitan pasar dan sekolah; bukaan akses benar | Arsitektur iterasi awal dibuat dan dipasang di MasterMap v2 |
 | 3 — Modern | BLD-04 pertokoan modern, BLD-06 sekolah elit; varian fasad/atap/warna | Kit kaca opaque/stylized hemat, contoh rakitan, batas kompleksitas terukur | Arsitektur iterasi awal dibuat dan dipasang di MasterMap v2 |
-| 4 — Unity dan browser | Prefab terpisah, material URP bersama, collider sederhana, LOD sesuai ukuran layar, area uji | Sambungan dan skala di Unity, kamera game, uji build/browser dengan kendaraan, frame/memory profiling | Backlog |
+| 4 — Unity dan browser | Prefab terpisah, material URP bersama, collider sederhana, LOD sesuai ukuran layar, area uji | Sambungan dan skala di Unity, kamera game, uji build/browser dengan kendaraan, frame/memory profiling | Integrasi awal MasterMap utama selesai; LOD dan profiling produksi tersisa |
 
 ## Kontrak modul sprint 1
 
@@ -28,7 +28,7 @@ di Blender dengan model yang sudah tersedia. Increment map dicatat pada
 Permintaan lanjutan menghasilkan kit distrik BLD-02–06 dan penempatan pada
 `MasterMap-v2/README.md`: 43 modul baru, 47 penggantian bangunan, serta dua
 bangunan tambahan. Arsitektur awal sprint 2–3 tersedia; texture polish, interior
-dan integrasi gameplay Unity tetap pekerjaan berikutnya.
+tetap pekerjaan berikutnya. Integrasi gameplay awal kini tersedia di `MasterMap.unity`; lihat `MAIN-MAP-UNITY.md`.
 
 - Meter; Blender +Z atas dan -Y depan; ekspor FBX -Z forward/+Y up.
 - Bay dinding 2 m, tinggi 3 m, tebal 0,18 m. Sudut origin berada di
@@ -75,4 +75,4 @@ Render dan laporan: `Documentation/Environment-Sprint1/`.
 Review menilai siluet dari kamera diorama, proporsi mikrolet terhadap bangunan,
 variasi tanaman dan keterbacaan detail. Detail weathering, interior lengkap,
 animasi tanaman, prefab Unity dan produksi seluruh 10 kompleks masih backlog.
-Referensi asli tidak diubah. Scene gameplay `CityVehicle` tidak diganti oleh increment ini.
+Referensi asli tidak diubah. `CityVehicle` disimpan sebagai scene lama; `MasterMap` kini menjadi scene utama.

@@ -13,3 +13,4 @@
 *.jpg filter=lfs diff=lfs merge=lfs -text
 *.jpeg filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
+Assets/_Mikrolet/Art/Environment/MasterMap/Generated/*.asset filter=lfs diff=lfs merge=lfs -text

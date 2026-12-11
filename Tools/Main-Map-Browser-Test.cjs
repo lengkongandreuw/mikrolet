@@ -1,0 +1,203 @@
+// Physical driving on the main map: Chrome keyboard input + read-only telemetry.
+// No runtime teleport, injected controller or economy mutation is used.
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const out = path.join(root, 'Documentation');
+const layout = JSON.parse(fs.readFileSync(path.join(out, 'MasterMap-v2/layout.json')));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const browser = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
+  '--headless=new', '--remote-debugging-port=9237', '--user-data-dir=' + path.join(root, 'Logs/chrome-main-map-profile'),
+  '--no-first-run', '--no-default-browser-check', '--window-size=1440,1000',
+  '--disable-background-timer-throttling', '--disable-renderer-backgrounding', 'about:blank'
+], { windowsHide: true, stdio: 'ignore' });
+let socket, call, evaluate;
+const pressed = new Set();
+const errors = [], journeys = [], checkpoints = [], fps = [];
+const checks = {};
+const dist = (a,b) => Math.hypot(a[0]-b[0],a[1]-b[1]);
+const sub = (a,b) => [a[0]-b[0],a[1]-b[1]];
+const cross = (a,b) => a[0]*b[1]-a[1]*b[0];
+function project(p,a,b) {
+  const d=sub(b,a), l=d[0]*d[0]+d[1]*d[1];
+  const t=Math.max(0,Math.min(1,((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1])/l));
+  const q=[a[0]+d[0]*t,a[1]+d[1]*t];
+  return { t, q, distance:dist(p,q) };
+}
+const segments=[];
+for (const r of layout.roads) {
+  const p=r.points.map(v=>[-v[0],-v[1]]);
+  for(let i=0;i<p.length-1;i++)segments.push([p[i],p[i+1]]);
+  if(r.closed)segments.push([p.at(-1),p[0]]);
+}
+function route(start,end) {
+  const splits=segments.map(()=>[0,1]);
+  for(let i=0;i<segments.length;i++) {
+    const [a,b]=segments[i],r=sub(b,a);
+    for(let j=i+1;j<segments.length;j++) {
+      const [c,d]=segments[j],s=sub(d,c),den=cross(r,s);
+      if(Math.abs(den)>1e-8) {
+        const ca=sub(c,a),t=cross(ca,s)/den,u=cross(ca,r)/den;
+        if(t>=-1e-7&&t<=1+1e-7&&u>=-1e-7&&u<=1+1e-7) {
+          splits[i].push(Math.max(0,Math.min(1,t)));splits[j].push(Math.max(0,Math.min(1,u)));
+        }
+      } else {
+        for(const p of [c,d]){const x=project(p,a,b);if(x.distance<.001)splits[i].push(x.t);}
+        for(const p of [a,b]){const x=project(p,c,d);if(x.distance<.001)splits[j].push(x.t);}
+      }
+    }
+  }
+  const nearest=p=>segments.map(([a,b],i)=>({...project(p,a,b),i})).sort((a,b)=>a.distance-b.distance)[0];
+  const first=nearest(start),last=nearest(end);
+  splits[first.i].push(first.t);splits[last.i].push(last.t);
+  const graph=new Map(),points=new Map();
+  const key=p=>p.map(v=>Math.round(v*1000)/1000).join(',');
+  function edge(a,b) {
+    const ka=key(a),kb=key(b);if(ka===kb)return;
+    points.set(ka,a);points.set(kb,b);
+    if(!graph.has(ka))graph.set(ka,new Map());if(!graph.has(kb))graph.set(kb,new Map());
+    graph.get(ka).set(kb,dist(a,b));graph.get(kb).set(ka,dist(a,b));
+  }
+  segments.forEach(([a,b],i)=>{
+    const ts=[...new Set(splits[i].map(t=>Math.round(t*1e8)/1e8))].sort((a,b)=>a-b);
+    for(let j=0;j<ts.length-1;j++)edge([a[0]+(b[0]-a[0])*ts[j],a[1]+(b[1]-a[1])*ts[j]],
+      [a[0]+(b[0]-a[0])*ts[j+1],a[1]+(b[1]-a[1])*ts[j+1]]);
+  });
+  const begin=key(first.q),finish=key(last.q),cost=new Map([[begin,0]]),prev=new Map(),seen=new Set();
+  while(true) {
+    let next=null,best=Infinity;
+    for(const [node,value] of cost)if(!seen.has(node)&&value<best){next=node;best=value;}
+    assert(next,'Disconnected route graph');if(next===finish)break;seen.add(next);
+    for(const [n,w] of graph.get(next))if(best+w<(cost.get(n)??Infinity)){cost.set(n,best+w);prev.set(n,next);}
+  }
+  const nodes=[finish];while(nodes[0]!==begin)nodes.unshift(prev.get(nodes[0]));
+  const pathPoints=[start,...nodes.map(n=>points.get(n)),end];
+  return pathPoints.filter((p,i)=>!i||dist(p,pathPoints[i-1])>.15);
+}
+
+async function main() {
+  let target;
+  for(let i=0;i<60;i++) {
+    try { const list=await(await fetch('http://127.0.0.1:9237/json')).json();target=list.find(t=>t.type==='page');if(target)break; }
+    catch{} await wait(500);
+  }
+  assert(target,'Headless Chrome did not start');
+  socket=new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((resolve,reject)=>{socket.onopen=resolve;socket.onerror=reject;});
+  let id=0;const pending=new Map();
+  socket.onmessage=e=>{
+    const m=JSON.parse(e.data);
+    if(m.id){const p=pending.get(m.id);pending.delete(m.id);if(p)m.error?p.reject(new Error(JSON.stringify(m.error))):p.resolve(m.result);}
+    if(m.method==='Runtime.exceptionThrown')errors.push(m.params.exceptionDetails);
+    if(m.method==='Runtime.consoleAPICalled'&&m.params.type==='error')errors.push(m.params.args.map(a=>a.value||a.description).join(' '));
+  };
+  call=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});socket.send(JSON.stringify({id:n,method,params}));});
+  evaluate=async expression=>{const r=await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});if(r.exceptionDetails)throw new Error(JSON.stringify(r.exceptionDetails));return r.result.value;};
+  const state=()=>evaluate('window.mikroletPhaseOne || null');
+  const keyboard=async(key,down)=>{
+    if(pressed.has(key)===down)return;
+    const code=key===' '?'Space':key>='0'&&key<='9'?'Digit'+key:'Key'+key.toUpperCase();
+    const vk=key===' '?32:key.toUpperCase().charCodeAt(0);
+    await call('Input.dispatchKeyEvent',{type:down?'keyDown':'keyUp',key,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
+    down?pressed.add(key):pressed.delete(key);
+  };
+  const keys=async list=>{for(const key of ['w','a','s','d',' '])await keyboard(key,list.includes(key));};
+  const press=async(key,settle=180)=>{await keyboard(key,true);await wait(60);await keyboard(key,false);await wait(settle);};
+  const until=async(predicate,label,timeout=20000)=>{
+    const start=Date.now();while(Date.now()-start<timeout){const s=await state();if(s&&predicate(s))return s;await wait(100);}
+    throw new Error('Timeout '+label+': '+JSON.stringify(await state()));
+  };
+  const stop=async()=>{await keys([' ']);await until(s=>Math.abs(s.speed)<.02,'handbrake');await keys([]);await wait(160);};
+  await call('Page.enable');await call('Runtime.enable');await call('Network.enable');
+  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+  const version=await call('Browser.getVersion');const startTime=Date.now();
+  await call('Page.navigate',{url:require('./preview-config.cjs').URL});
+  const initial=await until(s=>s.mapId==='MasterMap-v2'&&s.scene==='MasterMap','main map loaded',180000);
+  const loadMs=Date.now()-startTime;
+  assert.equal(initial.zoneCount,13);assert.equal(initial.vehicleAssetId,'VEH-01');assert.equal(initial.balance,10000);
+  assert.equal(initial.passengers.length,21);assert(Math.abs(initial.x-103)<.1&&Math.abs(initial.z-10)<.1);
+  checks.mainSceneAnd13Bays=true;
+  await evaluate('document.querySelector("canvas").focus()');
+  await call('Input.dispatchMouseEvent',{type:'mousePressed',x:720,y:500,button:'left',clickCount:1});
+  await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:720,y:500,button:'left',clickCount:1});
+  await press('1');assert.equal((await state()).wheelId,'wheel-sport');
+  await press('2');assert.equal((await state()).frontBumperId,'bumper-classic');checks.partSwap=true;
+  await keyboard('w',true);await wait(600);await stop();
+  const moved=await state();assert(dist([initial.x,initial.z],[moved.x,moved.z])>.3,'Vehicle must move beyond the legacy ±37m bounds');
+  checks.drivingBeyondLegacyBounds=true;
+
+  async function driveTo(id) {
+    let s=await state();const zone=s.zones.find(z=>z.id===id);assert(zone,id);
+    const end=[zone.x,zone.z],p=route([s.x,s.z],end);let segment=0;
+    const begun=Date.now(),beforeCollisions=s.collisionStops;
+    console.log('DRIVE',id,'waypoints',p.length,'from',s.x.toFixed(1),s.z.toFixed(1));
+    while(Date.now()-begun<180000) {
+      s=await state();const here=[s.x,s.z],distance=dist(here,end);fps.push(s.fps);
+      if(distance<2.8&&Math.abs(s.speed)<6){await stop();s=await state();if(s.zone===id){checkpoints.push({id,x:s.x,z:s.z,seconds:(Date.now()-begun)/1000,collisionStops:s.collisionStops-beforeCollisions});return s;}}
+      let best={distance:Infinity};
+      for(let i=Math.max(0,segment-1);i<Math.min(p.length-1,segment+7);i++){
+        const q=project(here,p[i],p[i+1]);if(q.distance<best.distance)best={...q,index:i};
+      }
+      if(best.index>=segment)segment=best.index;
+      let target=best.q,remaining=Math.max(4,Math.min(9,Math.abs(s.speed)*.7+3));
+      for(let i=segment;i<p.length-1;i++){
+        const a=i===segment?best.q:p[i],b=p[i+1],length=dist(a,b);
+        if(length>=remaining){target=[a[0]+(b[0]-a[0])*remaining/length,a[1]+(b[1]-a[1])*remaining/length];break;}
+        remaining-=length;target=b;
+      }
+      const heading=Math.atan2(target[0]-here[0],target[1]-here[1])*180/Math.PI;
+      const error=((heading-s.heading+540)%360)-180;
+      const desired=distance<9?3.5:Math.abs(error)>65?3:Math.abs(error)>25?4.5:8;
+      const control=[];
+      if(s.speed>desired+.7)control.push(' ');else if(s.speed<desired-.25)control.push('w');
+      if(error>4)control.push('d');else if(error< -4)control.push('a');
+      await keys(control);await wait(95);
+      if(s.collisionStops>beforeCollisions+25)throw new Error('Route blocked near '+id+': '+JSON.stringify(s));
+    }
+    throw new Error('Driving timeout '+id+': '+JSON.stringify(await state()));
+  }
+
+  await driveTo('terminal');
+  await keys(['w']);await until(s=>s.speed*3.6>3.5,'moving pickup speed gate');await press('e');await stop();
+  assert.equal((await state()).occupied,0);checks.movingPickupRejected=true;
+  if((await state()).zone!=='terminal')await driveTo('terminal');
+  for(let i=0;i<8;i++){await press('e',550);assert.equal((await state()).occupied,i+1);}
+  await press('e',250);assert.equal((await state()).occupied,8);checks.capacity=true;
+  await press('p');const paused=await state();await keys(['w']);await wait(400);await keys([]);
+  assert.equal((await state()).paused,true);assert(dist([paused.x,paused.z],[(await state()).x,(await state()).z])<.05);await press('p');checks.pause=true;
+
+  async function deliver(destination,balance,completed) {
+    await driveTo(destination);const before=await state();await press('e',700);const after=await state();
+    assert.equal(after.balance,balance);assert.equal(after.completed,completed);
+    journeys.push({pickup:before.passengers.find(t=>t.state==='Onboard')?.pickup,destination,earned:after.balance-before.balance,balance:after.balance,receipts:after.receipts});
+  }
+  await deliver('school',34000,8);
+  await press('e',650);assert.equal((await state()).occupied,1);
+  await press('e',150);assert.equal((await state()).balance,34000);checks.repeatedInteraction=true;
+  await deliver('market',38000,9);
+  await press('e',650);assert.equal((await state()).occupied,1);
+  await deliver('terminal',43000,10);
+  let final=await state();assert.equal(new Set(final.receipts.map(r=>r.tripId)).size,10);checks.threeJourneysAndUniquePayouts=true;
+  await press('r',1000);final=await state();assert(dist([final.x,final.z],[58,10])<.2);assert.equal(final.balance,43000);assert.equal(final.completed,10);checks.recoveryPreservesEconomy=true;
+  const screenshot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+  fs.writeFileSync(path.join(out,'main-map-browser.png'),Buffer.from(screenshot.data,'base64'));
+  await call('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});await wait(500);
+  assert.equal((await state()).mapId,'MasterMap-v2');checks.resize=true;
+  const sessionId=final.sessionId;await call('Page.reload',{ignoreCache:true});
+  const fresh=await until(s=>s.sessionId!==sessionId&&s.mapId==='MasterMap-v2','fresh main session',120000);
+  assert.equal(fresh.balance,10000);assert.equal(fresh.completed,0);assert.equal(fresh.zoneCount,13);checks.reload=true;
+  assert.equal(errors.length,0,'Browser runtime errors: '+JSON.stringify(errors));
+  const sorted=fps.filter(Number.isFinite).sort((a,b)=>a-b);
+  const report={result:'passed',mode:'Chrome headless, real keyboard input, graph-routed physical driving; telemetry read only',
+    browser:version.product,loadMs,checks,checkpoints,journeys,final,
+    fps:{samples:sorted.length,p10:sorted[Math.floor(sorted.length*.1)],median:sorted[Math.floor(sorted.length*.5)]},errors};
+  fs.writeFileSync(path.join(out,'main-map-browser-test.json'),JSON.stringify(report,null,2));
+  console.log('MAIN_MAP_BROWSER_TEST_PASSED',JSON.stringify({loadMs,checks,fps:report.fps}));
+}
+main().catch(async error=>{
+  try{if(call){const shot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'main-map-browser-failure.png'),Buffer.from(shot.data,'base64'));}}catch{}
+  fs.writeFileSync(path.join(out,'main-map-browser-test.json'),JSON.stringify({result:'failed',error:error.stack,checks,checkpoints,journeys,errors},null,2));
+  console.error(error);process.exitCode=1;
+}).finally(()=>{if(socket)socket.close();browser.kill();});

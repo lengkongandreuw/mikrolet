@@ -1,0 +1,336 @@
+fileFormatVersion: 2
+guid: 7ced64b05773fd44e90275464cd197ef
+ModelImporter:
+  serializedVersion: 24600
+  internalIDToNameTable: []
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_BlueRoof
+    second: {fileID: 2100000, guid: 87d2763e947ae214993f79fd638a9d44, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Canvas
+    second: {fileID: 2100000, guid: 41d1f72ce0e82e54790d9086c812fc8b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Glass
+    second: {fileID: 2100000, guid: f730aa50a44129b409661df1a522ad52, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Leaf
+    second: {fileID: 2100000, guid: cda639abc4d891943829a8c4130c90dc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Mint
+    second: {fileID: 2100000, guid: 7eeec34762c99f140b7d030a320113ad, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Navy
+    second: {fileID: 2100000, guid: 86adc3ebe40fc6b428bc6a1bd3e71656, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Ochre
+    second: {fileID: 2100000, guid: 870494e2fde4c9e4d90d829c243482e8, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Plaster
+    second: {fileID: 2100000, guid: fea3f563a3271ff4e9c22cd6d8f06dfb, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_ProduceRed
+    second: {fileID: 2100000, guid: 380d69c3f9a5ed441bc45dbed9f2b574, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Red
+    second: {fileID: 2100000, guid: 6e996731a222edc44bd43680fc25a517, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Rust
+    second: {fileID: 2100000, guid: 9364a8ff4d6aabb49bb81142e033af92, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Steel
+    second: {fileID: 2100000, guid: 661228fceaa593143a2440bb329d580f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Stone
+    second: {fileID: 2100000, guid: a1be130ec9ec22546b562e6ae5d01656, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_White
+    second: {fileID: 2100000, guid: 9fc43dac3176601419f2915e1dd62dd2, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: DK_Wood
+    second: {fileID: 2100000, guid: 292b897f5a73cb94b8870e255b6a1c6f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Bark
+    second: {fileID: 2100000, guid: 7eecd855b5141744c96e9211d48b2858, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Canvas
+    second: {fileID: 2100000, guid: af1cbae3b1c339141a6491660d79dc96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Flower
+    second: {fileID: 2100000, guid: 63841854fb9b6fa4f94348f95a332d96, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Glass
+    second: {fileID: 2100000, guid: 86b2c0a2fb82122488b3fbacdd71c0a5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_LeafDark
+    second: {fileID: 2100000, guid: e4124b03510adec42b5046822241794d, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_LeafLight
+    second: {fileID: 2100000, guid: 34332df2c6621514a9868b007b03dfcc, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_LeafMid
+    second: {fileID: 2100000, guid: 93b76ecd8175e6d42a9fb962950c34ea, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Metal
+    second: {fileID: 2100000, guid: 2996adcd98aa9c342b3b541f341aba00, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Mint
+    second: {fileID: 2100000, guid: 244a612f9f7fc654288da1cbfa106c58, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Plaster
+    second: {fileID: 2100000, guid: e55eea7ed459e1542a78a28e7c8a529a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Pollen
+    second: {fileID: 2100000, guid: 74c512b33af66644d8d729c52ad29ee3, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_RoofBlue
+    second: {fileID: 2100000, guid: 6a5f07b7aa3806346859802c04997312, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Stone
+    second: {fileID: 2100000, guid: 4ec90941ea04b8440aff92a64b47ce3b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ENV_Timber
+    second: {fileID: 2100000, guid: de748d6d2447fce4f86a1656d29a4f8c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_Asphalt
+    second: {fileID: 2100000, guid: 4cb4d3cf1f5af6940b52ff819d8f87b5, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_BayBlue
+    second: {fileID: 2100000, guid: 41f44c46e801e294383d0d5e710866fa, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_Court
+    second: {fileID: 2100000, guid: 787d18b2434c3ce4f932ae8f59f6aeca, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_Garden
+    second: {fileID: 2100000, guid: 7580006ec1d70e944942d0fb6428d61f, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_Grass
+    second: {fileID: 2100000, guid: c8e177ec72c42eb4a9b06222c45b101a, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_HomeLilac
+    second: {fileID: 2100000, guid: cff36b3b1cbeb7a4c8208a381bd9dfb4, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_Ink
+    second: {fileID: 2100000, guid: 5c484b38101da6249bd97101cfb7d216, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_LanePaint
+    second: {fileID: 2100000, guid: 1ce3af780aacb7a479a2f6d52daf41cd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_Paving
+    second: {fileID: 2100000, guid: ee08d344505daa14e9d303466bef1993, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_Pitch
+    second: {fileID: 2100000, guid: d756207c7aac7bf4c9fe517c48265f55, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_Sidewalk
+    second: {fileID: 2100000, guid: d9a5df8aa9af289489252707e54a6c0e, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_Water
+    second: {fileID: 2100000, guid: 314a343b05525e445a9299f43f40bc99, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_White
+    second: {fileID: 2100000, guid: 035c6dfd86eee3e48893f51b0b36c164, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: MAP_WorkshopAmber
+    second: {fileID: 2100000, guid: f8d7734c62e34024bb9711c0ede13c3c, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: tripo_7630ad35_a752_4bfe_91d5_e5aa0d65b732
+    second: {fileID: 2100000, guid: c6434c532b530f645a53f5990bdbc036, type: 2}
+  materials:
+    materialImportMode: 1
+    materialName: 0
+    materialSearch: 1
+    materialLocation: 1
+    searchTexturesGlobally: 0
+  animations:
+    legacyGenerateAnimations: 4
+    bakeSimulation: 0
+    resampleCurves: 1
+    optimizeGameObjects: 0
+    removeConstantScaleCurves: 0
+    motionNodeName: 
+    animationImportErrors: 
+    animationImportWarnings: 
+    animationRetargetingWarnings: 
+    animationDoRetargetingWarnings: 0
+    importAnimatedCustomProperties: 0
+    importConstraints: 0
+    animationCompression: 1
+    animationRotationError: 0.5
+    animationPositionError: 0.5
+    animationScaleError: 0.5
+    animationWrapMode: 0
+    extraExposedTransformPaths: []
+    extraUserProperties: []
+    clipAnimations: []
+    isReadable: 1
+  meshes:
+    lODScreenPercentages: []
+    globalScale: 1
+    meshCompression: 0
+    addColliders: 0
+    useSRGBMaterialColor: 1
+    sortHierarchyByName: 1
+    preBakeConvexCollisionMesh: 0
+    preBakeTriangleCollisionMesh: 0
+    importPhysicalCameras: 1
+    importVisibility: 1
+    importBlendShapes: 0
+    importCameras: 0
+    importLights: 0
+    nodeNameCollisionStrategy: 1
+    fileIdsGeneration: 2
+    swapUVChannels: 0
+    generateSecondaryUV: 0
+    useFileUnits: 1
+    keepQuads: 0
+    weldVertices: 1
+    bakeAxisConversion: 0
+    preserveHierarchy: 1
+    skinWeightsMode: 0
+    maxBonesPerVertex: 4
+    minBoneWeight: 0.001
+    optimizeBones: 1
+    generateMeshLods: 0
+    meshLodGenerationFlags: 0
+    maximumMeshLod: -1
+    importUVs: -1
+    importVertexColors: 1
+    meshOptimizationFlags: -1
+    indexFormat: 0
+    secondaryUVAngleDistortion: 8
+    secondaryUVAreaDistortion: 15.000001
+    secondaryUVHardAngle: 88
+    secondaryUVMarginMethod: 1
+    secondaryUVMinLightmapResolution: 40
+    secondaryUVMinObjectScale: 1
+    secondaryUVPackMargin: 4
+    useFileScale: 1
+    strictVertexDataChecks: 0
+  tangentSpace:
+    normalSmoothAngle: 60
+    normalImportMode: 0
+    tangentImportMode: 3
+    normalCalculationMode: 4
+    legacyComputeAllNormalsFromSmoothingGroupsWhenMeshHasBlendShapes: 0
+    blendShapeNormalImportMode: 1
+    normalSmoothingSource: 0
+    calculateBlendshapeNormalsDeltaFromImportedNormals: 0
+  referencedClips: []
+  importAnimation: 0
+  humanDescription:
+    serializedVersion: 3
+    human: []
+    skeleton: []
+    armTwist: 0.5
+    foreArmTwist: 0.5
+    upperLegTwist: 0.5
+    legTwist: 0.5
+    armStretch: 0.05
+    legStretch: 0.05
+    feetSpacing: 0
+    globalScale: 1
+    rootMotionBoneName: 
+    hasTranslationDoF: 0
+    hasExtraRoot: 0
+    skeletonHasParents: 1
+  lastHumanDescriptionAvatarSource: {instanceID: 0}
+  autoGenerateAvatarMappingIfUnspecified: 1
+  animationType: 2
+  humanoidOversampling: 1
+  avatarSetup: 0
+  addHumanoidExtraRootOnlyWhenUsingAvatar: 1
+  importBlendShapeDeformPercent: 1
+  remapMaterialsIfMaterialImportModeIsNone: 0
+  additionalBone: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

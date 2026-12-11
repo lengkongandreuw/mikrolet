@@ -1,0 +1,505 @@
+{
+  "result": "passed",
+  "mode": "Chrome headless, real keyboard input, graph-routed physical driving; telemetry read only",
+  "browser": "Chrome/159.0.8154.58",
+  "loadMs": 6304,
+  "checks": {
+    "mainSceneAnd13Bays": true,
+    "partSwap": true,
+    "drivingBeyondLegacyBounds": true,
+    "movingPickupRejected": true,
+    "capacity": true,
+    "pause": true,
+    "repeatedInteraction": true,
+    "threeJourneysAndUniquePayouts": true,
+    "recoveryPreservesEconomy": true,
+    "resize": true,
+    "reload": true
+  },
+  "checkpoints": [
+    {
+      "id": "terminal",
+      "x": 80.71649932861328,
+      "z": -33.53644943237305,
+      "seconds": 9.756,
+      "collisionStops": 0
+    },
+    {
+      "id": "school",
+      "x": 139.8892059326172,
+      "z": -61.090126037597656,
+      "seconds": 20.122,
+      "collisionStops": 0
+    },
+    {
+      "id": "market",
+      "x": 100.06169128417969,
+      "z": 172.69107055664062,
+      "seconds": 48.147,
+      "collisionStops": 0
+    },
+    {
+      "id": "terminal",
+      "x": 79.38152313232422,
+      "z": -32.8294677734375,
+      "seconds": 46.669,
+      "collisionStops": 0
+    }
+  ],
+  "journeys": [
+    {
+      "pickup": "terminal",
+      "destination": "school",
+      "earned": 24000,
+      "balance": 34000,
+      "receipts": [
+        {
+          "tripId": "terminal-school-1",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-2",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-3",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-4",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-5",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-6",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-7",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-8",
+          "amount": 3000
+        }
+      ]
+    },
+    {
+      "pickup": "school",
+      "destination": "market",
+      "earned": 4000,
+      "balance": 38000,
+      "receipts": [
+        {
+          "tripId": "terminal-school-1",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-2",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-3",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-4",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-5",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-6",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-7",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-8",
+          "amount": 3000
+        },
+        {
+          "tripId": "school-market-1",
+          "amount": 4000
+        }
+      ]
+    },
+    {
+      "pickup": "market",
+      "destination": "terminal",
+      "earned": 5000,
+      "balance": 43000,
+      "receipts": [
+        {
+          "tripId": "terminal-school-1",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-2",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-3",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-4",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-5",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-6",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-7",
+          "amount": 3000
+        },
+        {
+          "tripId": "terminal-school-8",
+          "amount": 3000
+        },
+        {
+          "tripId": "school-market-1",
+          "amount": 4000
+        },
+        {
+          "tripId": "market-terminal-1",
+          "amount": 5000
+        }
+      ]
+    }
+  ],
+  "final": {
+    "phase": "world",
+    "sessionId": "77c4df4a14d94147a757b9f2a9dad908",
+    "zone": "",
+    "message": "DROPPED OFF 1  /  +Rp5,000",
+    "vehicleAssetId": "VEH-01",
+    "wheelId": "wheel-sport",
+    "frontBumperId": "bumper-classic",
+    "scene": "MasterMap",
+    "mapId": "MasterMap-v2",
+    "zoneCount": 13,
+    "vehicleTriangleCount": 10057,
+    "x": 58,
+    "z": 10,
+    "speed": 0,
+    "heading": 180,
+    "fps": 40.068077087402344,
+    "paused": false,
+    "balance": 43000,
+    "occupied": 0,
+    "completed": 10,
+    "resets": 1,
+    "collisionStops": 0,
+    "passengers": [
+      {
+        "id": "terminal-school-1",
+        "pickup": "terminal",
+        "destination": "school",
+        "state": "Despawned",
+        "fare": 3000,
+        "seat": -1
+      },
+      {
+        "id": "terminal-school-2",
+        "pickup": "terminal",
+        "destination": "school",
+        "state": "Despawned",
+        "fare": 3000,
+        "seat": -1
+      },
+      {
+        "id": "terminal-school-3",
+        "pickup": "terminal",
+        "destination": "school",
+        "state": "Despawned",
+        "fare": 3000,
+        "seat": -1
+      },
+      {
+        "id": "terminal-school-4",
+        "pickup": "terminal",
+        "destination": "school",
+        "state": "Despawned",
+        "fare": 3000,
+        "seat": -1
+      },
+      {
+        "id": "terminal-school-5",
+        "pickup": "terminal",
+        "destination": "school",
+        "state": "Despawned",
+        "fare": 3000,
+        "seat": -1
+      },
+      {
+        "id": "terminal-school-6",
+        "pickup": "terminal",
+        "destination": "school",
+        "state": "Despawned",
+        "fare": 3000,
+        "seat": -1
+      },
+      {
+        "id": "terminal-school-7",
+        "pickup": "terminal",
+        "destination": "school",
+        "state": "Despawned",
+        "fare": 3000,
+        "seat": -1
+      },
+      {
+        "id": "terminal-school-8",
+        "pickup": "terminal",
+        "destination": "school",
+        "state": "Despawned",
+        "fare": 3000,
+        "seat": -1
+      },
+      {
+        "id": "terminal-school-9",
+        "pickup": "terminal",
+        "destination": "school",
+        "state": "Waiting",
+        "fare": 3000,
+        "seat": -1
+      },
+      {
+        "id": "school-market-1",
+        "pickup": "school",
+        "destination": "market",
+        "state": "Despawned",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "market-terminal-1",
+        "pickup": "market",
+        "destination": "terminal",
+        "state": "Despawned",
+        "fare": 5000,
+        "seat": -1
+      },
+      {
+        "id": "terminal-b-terminal-1",
+        "pickup": "terminal-b",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "residential-north-terminal-1",
+        "pickup": "residential-north",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "kampung-terminal-1",
+        "pickup": "kampung",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "civic-terminal-1",
+        "pickup": "civic",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "shopping-terminal-1",
+        "pickup": "shopping",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "hotel-terminal-1",
+        "pickup": "hotel",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "waterfront-terminal-1",
+        "pickup": "waterfront",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "workshop-terminal-1",
+        "pickup": "workshop",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "home-terminal-1",
+        "pickup": "home",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      },
+      {
+        "id": "community-terminal-1",
+        "pickup": "community",
+        "destination": "terminal",
+        "state": "Waiting",
+        "fare": 4000,
+        "seat": -1
+      }
+    ],
+    "receipts": [
+      {
+        "tripId": "terminal-school-1",
+        "amount": 3000
+      },
+      {
+        "tripId": "terminal-school-2",
+        "amount": 3000
+      },
+      {
+        "tripId": "terminal-school-3",
+        "amount": 3000
+      },
+      {
+        "tripId": "terminal-school-4",
+        "amount": 3000
+      },
+      {
+        "tripId": "terminal-school-5",
+        "amount": 3000
+      },
+      {
+        "tripId": "terminal-school-6",
+        "amount": 3000
+      },
+      {
+        "tripId": "terminal-school-7",
+        "amount": 3000
+      },
+      {
+        "tripId": "terminal-school-8",
+        "amount": 3000
+      },
+      {
+        "tripId": "school-market-1",
+        "amount": 4000
+      },
+      {
+        "tripId": "market-terminal-1",
+        "amount": 5000
+      }
+    ],
+    "zones": [
+      {
+        "id": "terminal",
+        "title": "TERMINAL BAY A",
+        "x": 80,
+        "z": -35
+      },
+      {
+        "id": "terminal-b",
+        "title": "TERMINAL BAY B",
+        "x": 80,
+        "z": 30
+      },
+      {
+        "id": "market",
+        "title": "MARKET PASSENGER BAY",
+        "x": 100,
+        "z": 170.5
+      },
+      {
+        "id": "school",
+        "title": "SCHOOL DROP-OFF BAY",
+        "x": 140,
+        "z": -63.5
+      },
+      {
+        "id": "residential-north",
+        "title": "NORTH RESIDENTIAL STOP",
+        "x": -30,
+        "z": -149
+      },
+      {
+        "id": "kampung",
+        "title": "KAMPUNG COMMUNITY STOP",
+        "x": -40,
+        "z": -89
+      },
+      {
+        "id": "civic",
+        "title": "CIVIC & OFFICE PASSENGER BAY",
+        "x": -147,
+        "z": -63.5
+      },
+      {
+        "id": "shopping",
+        "title": "SHOPPING CENTER DROP-OFF",
+        "x": -132,
+        "z": 36.5
+      },
+      {
+        "id": "hotel",
+        "title": "HOTEL ENTRANCE STOP",
+        "x": -122,
+        "z": 97
+      },
+      {
+        "id": "waterfront",
+        "title": "WATERFRONT PASSENGER BAY",
+        "x": -107.95382690429688,
+        "z": 131.73318481445312
+      },
+      {
+        "id": "workshop",
+        "title": "WORKSHOP ROADSIDE BAY",
+        "x": -19.822587966918945,
+        "z": 170.47921752929688
+      },
+      {
+        "id": "home",
+        "title": "NEIGHBORHOOD STOP — PLAYER HOME",
+        "x": 141,
+        "z": -48.5
+      },
+      {
+        "id": "community",
+        "title": "TOWN CENTER / ALUN-ALUN STOP",
+        "x": -32,
+        "z": 36.5
+      }
+    ]
+  },
+  "fps": {
+    "samples": 1093,
+    "p10": 30.232343673706055,
+    "median": 59.9490852355957
+  },
+  "errors": []
+}

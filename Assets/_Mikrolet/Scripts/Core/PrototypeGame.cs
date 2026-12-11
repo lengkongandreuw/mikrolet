@@ -12,6 +12,13 @@ namespace Mikrolet
         public string id, title;
         public Vector3 position;
         public Renderer marker;
+        public bool customQueue;
+        public Vector3 waitingPoint, queueDirection, queueNormal;
+    }
+    [Serializable] public sealed class PassengerSeed
+    {
+        public string id, pickup, destination;
+        public int fare;
     }
     public sealed class PrototypeGame : MonoBehaviour
     {
@@ -25,6 +32,8 @@ namespace Mikrolet
         public string vehicleAssetId = "placeholder";
         public int vehicleTriangleCount;
         public VehiclePartSwapper parts;
+        public PassengerSeed[] tripSeeds;
+        public string mapId = "prototype";
         private PassengerSession session;
         private string message = "Welcome to the terminal. Stop and press E to board a passenger.";
         private bool paused;
@@ -34,14 +43,17 @@ namespace Mikrolet
         [DllImport("__Internal")] private static extern void MikroletPhaseOneReport(string json);
         [Serializable] private sealed class State
         {
-            public string phase, sessionId, zone, message, vehicleAssetId, wheelId, frontBumperId;
+            public string phase, sessionId, zone, message, vehicleAssetId, wheelId, frontBumperId, scene, mapId;
+            public int zoneCount;
             public int vehicleTriangleCount;
             public float x, z, speed, heading, fps;
             public bool paused;
             public int balance, occupied, completed, resets, collisionStops;
             public List<TripView> passengers = new List<TripView>();
             public List<FareReceipt> receipts = new List<FareReceipt>();
+            public List<ZoneView> zones = new List<ZoneView>();
         }
+        [Serializable] private sealed class ZoneView { public string id, title; public float x, z; }
         [Serializable] private sealed class TripView
         {
             public string id, pickup, destination, state;
@@ -52,9 +64,15 @@ namespace Mikrolet
             Application.targetFrameRate = 60;
             sessionId = Guid.NewGuid().ToString("N");
             session = new PassengerSession();
-            for (int i = 0; i < 9; i++) session.Add(new PassengerTrip("terminal-school-" + (i + 1), "terminal", "school", 3000));
-            session.Add(new PassengerTrip("school-market-1", "school", "market", 4000));
-            session.Add(new PassengerTrip("market-terminal-1", "market", "terminal", 5000));
+            if (tripSeeds != null && tripSeeds.Length > 0)
+                foreach (var seed in tripSeeds) session.Add(new PassengerTrip(seed.id, seed.pickup, seed.destination, seed.fare));
+            else
+            {
+                for (int i = 0; i < 9; i++) session.Add(new PassengerTrip("terminal-school-" + (i + 1), "terminal", "school", 3000));
+                session.Add(new PassengerTrip("school-market-1", "school", "market", 4000));
+                session.Add(new PassengerTrip("market-terminal-1", "market", "terminal", 5000));
+            }
+            if (passengerVisuals.Length != session.Trips.Count) throw new InvalidOperationException("Passenger visual count does not match trip seeds.");
             controls.text = "W / S  Accelerate, brake & reverse     A / D  Steer     SPACE  Handbrake\nE  Pick up / drop off     R  Recover to terminal     P / ESC  Pause";
             if (parts != null) controls.text += "     1  Wheels     2  Bumper";
             followCamera.transform.position = vehicle.transform.position + cameraOffset;
@@ -100,13 +118,18 @@ namespace Mikrolet
             {
                 var trip = session.Trips[i];
                 var visual = passengerVisuals[i];
-                var spawn = Zone(trip.pickup).position + new Vector3(5.2f + (i % 3) * 0.8f, 0.9f, (i % 9 / 3 - 1) * 1.2f);
+                var pickup = Zone(trip.pickup);
+                int rank = 0;
+                for (int j = 0; j < i; j++) if (session.Trips[j].pickup == trip.pickup) rank++;
+                var spawn = pickup.customQueue ? pickup.waitingPoint + pickup.queueDirection * ((rank % 5 - 2) * 1.25f) + pickup.queueNormal * (rank / 5 * .55f) :
+                    pickup.position + new Vector3(5.2f + (i % 3) * 0.8f, 0.9f, (i % 9 / 3 - 1) * 1.2f);
                 var door = vehicle.transform.position + vehicle.transform.right * 1.5f + Vector3.up * 0.9f;
                 if (trip.state == PassengerState.Waiting) visual.position = spawn;
                 else if (trip.state == PassengerState.Boarding) visual.position = Vector3.Lerp(spawn, door, trip.timer / 0.45f);
                 else if (trip.state == PassengerState.Onboard) visual.position = passengerSeats[trip.seat].position;
                 else if (trip.state == PassengerState.Exiting)
-                    visual.position = Vector3.Lerp(door, Zone(trip.destination).position + new Vector3(5.2f, 0.9f, -2), trip.timer / 0.45f);
+                    visual.position = Vector3.Lerp(door, Zone(trip.destination).customQueue ? Zone(trip.destination).waitingPoint :
+                        Zone(trip.destination).position + new Vector3(5.2f, 0.9f, -2), trip.timer / 0.45f);
                 visual.gameObject.SetActive(trip.state != PassengerState.Despawned);
                 visual.localScale = trip.state == PassengerState.Onboard ? new Vector3(0.24f, 0.3f, 0.24f) : new Vector3(0.5f, 0.8f, 0.5f);
             }
@@ -136,7 +159,7 @@ namespace Mikrolet
                 bool active = targets.ContainsKey(zone.id);
                 zone.marker.material.SetColor("_BaseColor", active ? new Color(1, 0.77f, 0.22f) : new Color(0.45f, 0.73f, 0.63f));
             }
-            status.text = "MIKROLET / DRIVING PROTOTYPE\nRp" + session.Economy.Balance.ToString("N0") + "    SEATS " + session.OccupiedSeats + "/8\n" +
+            status.text = "MIKROLET / " + (mapId == "prototype" ? "DRIVING PROTOTYPE" : "MASTER MAP V2") + "\nRp" + session.Economy.Balance.ToString("N0") + "    SEATS " + session.OccupiedSeats + "/8\n" +
                 Mathf.RoundToInt(vehicle.SpeedKmh) + " km/h    " + (paused ? "PAUSED" : Mathf.RoundToInt(1 / Mathf.Max(0.001f, smoothDelta)) + " FPS") +
                 "\nCOMPLETED " + session.CompletedCount + "    " + (currentZone == "" ? "ON THE ROAD" : Zone(currentZone).title);
             objective.text = destination;
@@ -147,10 +170,12 @@ namespace Mikrolet
                 heading = vehicle.transform.eulerAngles.y, fps = 1 / Mathf.Max(0.001f, smoothDelta), paused = paused,
                 balance = session.Economy.Balance, occupied = session.OccupiedSeats, completed = session.CompletedCount,
                 resets = vehicle.ResetCount, collisionStops = vehicle.CollisionStops,
+                mapId = mapId, scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, zoneCount = zones.Length,
                 wheelId = parts != null ? parts.WheelId : "", frontBumperId = parts != null ? parts.FrontBumperId : "" };
             foreach (var trip in session.Trips) state.passengers.Add(new TripView { id = trip.id, pickup = trip.pickup,
                 destination = trip.destination, state = trip.state.ToString(), fare = trip.fare, seat = trip.seat });
             foreach (var receipt in session.Economy.Receipts) state.receipts.Add(receipt);
+            foreach (var zone in zones) state.zones.Add(new ZoneView { id = zone.id, title = zone.title, x = zone.position.x, z = zone.position.z });
 #if UNITY_WEBGL && !UNITY_EDITOR
             MikroletPhaseOneReport(JsonUtility.ToJson(state));
 #endif

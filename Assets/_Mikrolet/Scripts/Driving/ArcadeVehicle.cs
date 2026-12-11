@@ -13,6 +13,12 @@ namespace Mikrolet
         public int ResetCount { get; private set; }
         public int CollisionStops { get; private set; }
         public Transform[] wheels;
+        public Vector2 movementLimits = new Vector2(37, 37);
+        public Vector3 respawnPosition = new Vector3(0, .05f, 0);
+        public Vector3 respawnEulerAngles;
+        public VehicleWorldBoundary worldBoundary;
+        public LayerMask groundMask;
+        public float rideHeight = .015f;
         private Rigidbody body;
         private float throttle, steering;
         private bool handbrake;
@@ -58,7 +64,16 @@ namespace Mikrolet
                 CollisionStops++;
             }
             var target = body.position + delta;
-            if (Mathf.Abs(target.x) > 37 || Mathf.Abs(target.z) > 37) { target = body.position; Speed = 0; }
+            if (Mathf.Abs(target.x) > movementLimits.x || Mathf.Abs(target.z) > movementLimits.y ||
+                (worldBoundary != null && !worldBoundary.Allows(target, rotation, halfExtents)))
+            { target = body.position; Speed = 0; }
+            if (groundMask.value != 0)
+            {
+                if (Physics.Raycast(target + Vector3.up * 8, Vector3.down, out var ground, 16,
+                        groundMask, QueryTriggerInteraction.Ignore) && Mathf.Abs(ground.point.y + rideHeight - body.position.y) < .4f)
+                    target.y = ground.point.y + rideHeight;
+                else { target = body.position; Speed = 0; }
+            }
             body.MovePosition(target);
             body.MoveRotation(rotation);
             wheelAngle += Speed * dt * 180;
@@ -71,8 +86,8 @@ namespace Mikrolet
         {
             Speed = 0;
             throttle = steering = 0;
-            body.position = new Vector3(0, 0.05f, 0);
-            body.rotation = Quaternion.identity;
+            body.position = respawnPosition;
+            body.rotation = Quaternion.Euler(respawnEulerAngles);
             ResetCount++;
         }
     }

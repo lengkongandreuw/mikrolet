@@ -4,7 +4,8 @@ const path = require('node:path');
 const { PORT, HOST, URL: PREVIEW_URL } = require('./preview-config.cjs');
 const phaseOneRoot = path.resolve(__dirname, '../../MIKROLET-Web-Phase1');
 const phaseTwoRoot = path.resolve(__dirname, '../../MIKROLET-Web-Phase2');
-const root = process.env.MIKROLET_PREVIEW_ROOT || (fs.existsSync(path.join(phaseTwoRoot, 'index.html')) ? phaseTwoRoot : fs.existsSync(path.join(phaseOneRoot, 'index.html')) ? phaseOneRoot : path.resolve(__dirname, '../../MIKROLET-Web-Phase0'));
+const mainRoot = path.resolve(__dirname, '../../MIKROLET-Web-Main');
+const root = process.env.MIKROLET_PREVIEW_ROOT || (fs.existsSync(path.join(mainRoot, 'index.html')) ? mainRoot : fs.existsSync(path.join(phaseTwoRoot, 'index.html')) ? phaseTwoRoot : fs.existsSync(path.join(phaseOneRoot, 'index.html')) ? phaseOneRoot : path.resolve(__dirname, '../../MIKROLET-Web-Phase0'));
 const types = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.wasm': 'application/wasm', '.data': 'application/octet-stream', '.css': 'text/css', '.png': 'image/png', '.ico': 'image/x-icon' };
 const server = http.createServer((req, res) => {
   let pathname;

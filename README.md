@@ -1,4 +1,4 @@
-# MIKROLET — Phase 2 vehicle integration
+# MIKROLET — main diorama map
 
 Unity project for the browser-first mikrolet driving game.
 
@@ -7,11 +7,11 @@ Unity project for the browser-first mikrolet driving game.
 Open this folder in Unity Hub using **6000.6.3f1** with **Web Build Support** installed.
 The editor version is recorded for reproducibility; its fit with the PRD's LTS requirement must be settled before production.
 
-- Active scene: `Assets/_Mikrolet/Scenes/CityVehicle.unity`.
-- Menu: `MIKROLET > Phase 2 > Import Vehicle and Create Scene`.
-- Menu: `MIKROLET > Phase 2 > Build Web` (use this while the project is already open in Unity).
-- Command line: run `Tools/Build-Web.ps1 -Phase 2` with this project closed in Unity. Use `-Phase 1` or `-Phase 0` for earlier scenes.
-- Web output: sibling folder `MIKROLET-Web-Phase2`.
+- Main scene and build index 0: `Assets/_Mikrolet/Scenes/MasterMap.unity`.
+- Menu: `MIKROLET > Main Map > Import and Set as Main Scene` rebuilds the scene from the prepared Blender export.
+- Menu: `MIKROLET > Main Map > Build Main Web` (use this while the project is already open in Unity).
+- Command line: run `Tools/Build-Web.ps1` with this project closed in Unity. Main is the default; explicit `-Phase 2`, `-Phase 1` and `-Phase 0` retain the earlier scenes.
+- Web output: sibling folder `MIKROLET-Web-Main`.
 - Preview: run `Tools/Start-Preview.ps1` or `node Tools/Serve-Web.cjs`, then open `http://127.0.0.1:3300`. The port is fixed in `Tools/preview-config.cjs`; do not use another port.
 - Serve that folder over HTTP; do not open `index.html` using `file://`.
 
@@ -37,7 +37,7 @@ Press **1** to cycle wheels (stock, sport, retro) and **2** to cycle the front b
 
 W / Up accelerates. S / Down brakes and then reverses. A / D (or Left / Right) steers. Space is the handbrake. E interacts with a stop below 3 km/h, R recovers to the terminal, P / Esc pauses. Click the canvas to focus keyboard input.
 
-The greybox has Terminal (z=0), School (z=24) and Market (z=-24), with marked 4.5 m interaction radii. Waiting capsule passengers have locked fares and unique trip IDs. The terminal has nine passengers for the school to exercise the eight-seat capacity; School has one for Market; Market has one for Terminal. Press E once for each boarding passenger. At a correct destination, one E drops off all matching onboard passengers. Target stops turn yellow while a matching passenger is onboard.
+The main map has 10 districts, 52 buildings, 13 passenger bays and 21 passenger trips. Waiting capsule passengers have locked fares and unique trip IDs. The terminal has nine passengers for the school to exercise the eight-seat capacity; School has one for Market; Market has one for Terminal. Additional districts each have a terminal-bound trip. Press E once for each boarding passenger. At a correct destination, one E drops off all matching onboard passengers. Target stops turn yellow while a matching passenger is onboard. See `Documentation/MAIN-MAP-UNITY.md` for integration and validation details.
 
 The placeholder minivan uses a kinematic Rigidbody, swept box checks against obstacle blocks, fixed upright orientation, and bounded movement. These are prototype arcade controls, not production wheel physics. Recovery preserves passengers, balance and receipts. Every valid completed passenger trip credits its fare once; an independent ledger also rejects duplicate trip IDs. Passengers transition through Waiting → Boarding → Onboard → Exiting → Despawned.
 
@@ -51,7 +51,7 @@ URP uses the template's lightweight Mobile pipeline, 2x MSAA, no depth/opaque ca
 
 User-supplied vehicle sources are archived in `SourceAssets/Vehicles/UserDrop-2026-12-10/`. See `Documentation/VEHICLE-ASSET-INVENTORY.md` and `vehicle-source-manifest.json` for the phase plan, source mapping and verified checksums. VEH-01 has completed import validation; the other source candidates remain archived.
 
-World references and the supplied base character are archived in `SourceAssets/World/UserDrop-2026-12-10/`. See `Documentation/WORLD-ASSET-INVENTORY.md` and `world-source-manifest.json` for the ten-complex/thirteen-stop masterplan mapping and Blender production plan. The first BLD-01/VEG-01 increment now contains 18 building modules and 12 vegetation variants modeled in Blender; see `Documentation/ENVIRONMENT-AGILE-BACKLOG.md`. Additional district architecture now models BLD-02 through BLD-06. The character FBX awaits validation. The latest 400 m Blender master map is v2: 47 former proxy buildings replaced with reference-based architecture plus two new buildings (52 total), using 43 new district modules from BLD-02 through BLD-06. Roads, thirteen bays and gameplay anchors retain their v1 layout. Open `SourceAssets/World/Prepared/MasterMap-v2/MIKROLET_MasterMap_400m.blend`; see `Documentation/MasterMap-v2/README.md` and `Documentation/District-Buildings/README.md`. This static map has not replaced the Unity gameplay scene.
+World references and the supplied base character are archived in `SourceAssets/World/UserDrop-2026-12-10/`. See `Documentation/WORLD-ASSET-INVENTORY.md` and `world-source-manifest.json` for the ten-complex/thirteen-stop masterplan mapping and Blender production plan. The first BLD-01/VEG-01 increment now contains 18 building modules and 12 vegetation variants modeled in Blender; see `Documentation/ENVIRONMENT-AGILE-BACKLOG.md`. Additional district architecture now models BLD-02 through BLD-06. The character FBX awaits validation. The latest 400 m Blender master map is v2: 47 former proxy buildings replaced with reference-based architecture plus two new buildings (52 total), using 43 new district modules from BLD-02 through BLD-06. Roads, thirteen bays and gameplay anchors retain their v1 layout. Open `SourceAssets/World/Prepared/MasterMap-v2/MIKROLET_MasterMap_400m.blend`; see `Documentation/MasterMap-v2/README.md` and `Documentation/District-Buildings/README.md`. This map is now the main Unity gameplay scene; see `Documentation/MAIN-MAP-UNITY.md`.
 
 - Miniature diorama world, rounded toy-like vehicle forms, matte materials, tropical pastel colors.
 - Minimal, distinctive mechanic/workshop UI; English is the default language.
