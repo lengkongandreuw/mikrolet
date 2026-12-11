@@ -1,0 +1,122 @@
+{
+  "source": "C:\\Users\\lenovo\\Documents\\mikrolet\\World",
+  "destination": "SourceAssets/World/UserDrop-2026-12-10",
+  "receivedDate": "2026-12-10",
+  "status": "archived-and-byte-verified; reference sheets and character model awaiting phase validation",
+  "fileCount": 16,
+  "totalBytes": 27867720.0,
+  "files": [
+    {
+      "path": "Akssessoris/Gemini_Generated_Image_gkp3gxgkp3gxgkp3.jpeg",
+      "bytes": 2002966,
+      "sha256": "C090CF3DEA80AB74979C2668A5703943259D6F950782BC04B9DFAD743EFEF925",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "Akssessoris/Gemini_Generated_Image_nznqclnznqclnznq.jpeg",
+      "bytes": 1944521,
+      "sha256": "385DA40F6843094F58317B12A72642ED4CCCCB2F41FE81F044471E7B46D1C63D",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "Akssessoris/Gemini_Generated_Image_y5n9j9y5n9j9y5n9.jpeg",
+      "bytes": 1808994,
+      "sha256": "289A56094DE1724E69696E0200660A8F3E781B69BC1B57BC43F2E4467C684035",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "Akssessoris/model 1 modificatiion standard.jpeg",
+      "bytes": 1878142,
+      "sha256": "D92DD85D3D013DE80254A023FA9E2C143FE2A5F989CA36E0F26B492FC9A9BD60",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "aset lain/Gemini_Generated_Image_b73yhab73yhab73y.jpeg",
+      "bytes": 1824923,
+      "sha256": "971977B29359FFA0478307308295F456F7BC53F9DDC72942621E9841463E34AF",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "bangunan/modul bangunan biasa 2.jpeg",
+      "bytes": 1614627,
+      "sha256": "71119EF8F4FEBA97589CDD6A2C108D607DEA7B4CC6A3C0C99432D48EBA86AE21",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "bangunan/modul bangunan biasa.jpeg",
+      "bytes": 1498731,
+      "sha256": "A40FB816B201EE0682D9A6C546B23D2F18D61362560E557C2758A16082491105",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "bangunan/modul bangunan pasar tradisional.jpeg",
+      "bytes": 2076198,
+      "sha256": "CEEBD54D1BBFFBE8ED8A98EC200FF16EE4877F7C3BE558C61EFB67C74772FFDE",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "bangunan/modul bangunan perbelanjaan modern.jpeg",
+      "bytes": 1885578,
+      "sha256": "10362A26AF5668957CF630A6AC4074606E64208A136A0405A6AECF6A246ABD7D",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "bangunan/modul bangunan sekolah elit.jpeg",
+      "bytes": 2008101,
+      "sha256": "47CA8B0570BA4706BB907285E663F8A197F269DE370DE1612E6986F041A36A84",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "bangunan/moduul bangunan sekolahh.jpeg",
+      "bytes": 2023832,
+      "sha256": "C37C6DE92DC7A4C989326174DB51043D218AFCD50C595B97B38545F9ED51264F",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "karakter/karakter_dasar.fbm/karakter_dasar_basecolor.jpg",
+      "bytes": 615921,
+      "sha256": "E48915511CC5D613566CAA9EC17C86C39C5F7721FBB41ECA5D3C0C654AE17BB0",
+      "verified": true,
+      "type": ".jpg"
+    },
+    {
+      "path": "karakter/karakter_dasar.fbx",
+      "bytes": 554608,
+      "sha256": "C6AD90CE7272E9F657F67149A0106DD11BD6ECA3E876F89FCD546406260A8743",
+      "verified": true,
+      "type": ".fbx"
+    },
+    {
+      "path": "kendaraan umum/Gemini_Generated_Image_r8jxmnr8jxmnr8jx.jpeg",
+      "bytes": 1893576,
+      "sha256": "C4EF74597BC3A5F1E78A6ACE8F7F28085E541942AE0B943E8937889ACBA2FA97",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "map keseluruhan mikrolet versi 1.jpeg",
+      "bytes": 2439632,
+      "sha256": "EC176F7A92C1722CCC75F7BB8ED98DD7779F9DE2D6D39D2B393BD0C71C07711B",
+      "verified": true,
+      "type": ".jpeg"
+    },
+    {
+      "path": "tanaman/tanamanan.jpeg",
+      "bytes": 1797370,
+      "sha256": "D385377B0EDDFF288B99536737CA25C6599ED5EE213525A0C23782F278740BBD",
+      "verified": true,
+      "type": ".jpeg"
+    }
+  ]
+}
