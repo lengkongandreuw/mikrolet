@@ -7,6 +7,18 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const out = path.join(root, 'Documentation');
 const layout = JSON.parse(fs.readFileSync(path.join(out, 'MasterMap-v2/layout.json')));
+const economy = JSON.parse(fs.readFileSync(path.join(root, 'Assets/_Mikrolet/Resources/MikroletEconomy.json')));
+const roundHalfEven = v => { const f = Math.floor(v), d = v - f; return d > .5 ? f + 1 : d < .5 ? f : (f % 2 === 0 ? f : f + 1); };
+// Independent copy of the PRD formula, used to check the fares the game locks at boarding.
+function expectedFare(zones, pickup, destination, condition = 80, comfort = 0) {
+  const a = zones.find(z => z.id === pickup), b = zones.find(z => z.id === destination);
+  const meters = Math.hypot(a.x - b.x, a.z - b.z), d = economy.distance;
+  const factor = meters <= d.nearMaxMeters ? d.near : meters >= d.farMinMeters ? d.far : d.medium;
+  const category = economy.stops.find(s => s.stop === destination).category;
+  const base = economy.categories.find(c => c.id === category).baseFare;
+  return Math.max(100, roundHalfEven(base * factor * (.75 + condition / 400) * (1 + Math.min(comfort, economy.maxComfortBonus)) / 100) * 100);
+}
+const SAVE_KEY = 'mikrolet.save.v1';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const browser = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
   '--headless=new', '--remote-debugging-port=9237', '--user-data-dir=' + path.join(root, 'Logs/chrome-main-map-profile'),
@@ -98,8 +110,9 @@ async function main() {
   const state=()=>evaluate('window.mikroletPhaseOne || null');
   const keyboard=async(key,down)=>{
     if(pressed.has(key)===down)return;
-    const code=key===' '?'Space':key>='0'&&key<='9'?'Digit'+key:'Key'+key.toUpperCase();
-    const vk=key===' '?32:key.toUpperCase().charCodeAt(0);
+    const named={Enter:['Enter',13],Escape:['Escape',27]};
+    const code=named[key]?named[key][0]:key===' '?'Space':key>='0'&&key<='9'?'Digit'+key:'Key'+key.toUpperCase();
+    const vk=named[key]?named[key][1]:key===' '?32:key.toUpperCase().charCodeAt(0);
     await call('Input.dispatchKeyEvent',{type:down?'keyDown':'keyUp',key,code,windowsVirtualKeyCode:vk,nativeVirtualKeyCode:vk});
     down?pressed.add(key):pressed.delete(key);
   };
@@ -114,28 +127,33 @@ async function main() {
   await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
   const version=await call('Browser.getVersion');const startTime=Date.now();
   await call('Page.navigate',{url:require('./preview-config.cjs').URL});
-  const initial=await until(s=>s.mapId==='MasterMap-v2'&&s.scene==='MasterMap','main map loaded',180000);
+  const first=await until(s=>s.mapId==='MasterMap-v2'&&s.scene==='MasterMap','main map loaded',180000);
   const loadMs=Date.now()-startTime;
+  // Start from empty browser storage so the run is repeatable.
+  await evaluate('localStorage.clear()');await call('Page.reload',{ignoreCache:false});
+  const initial=await until(s=>s.sessionId!==first.sessionId&&s.mapId==='MasterMap-v2','clean session',120000);
+  assert.equal(initial.saveStatus,'New');assert.equal(initial.garages.length,2);assert.equal(initial.paintId,'paint-stock');
   assert.equal(initial.zoneCount,13);assert.equal(initial.vehicleAssetId,'VEH-01');assert.equal(initial.balance,10000);
   assert.equal(initial.passengers.length,21);assert(Math.abs(initial.x-103)<.1&&Math.abs(initial.z-10)<.1);
   checks.mainSceneAnd13Bays=true;
   await evaluate('document.querySelector("canvas").focus()');
   await call('Input.dispatchMouseEvent',{type:'mousePressed',x:720,y:500,button:'left',clickCount:1});
   await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:720,y:500,button:'left',clickCount:1});
-  await press('1');assert.equal((await state()).wheelId,'wheel-sport');
-  await press('2');assert.equal((await state()).frontBumperId,'bumper-classic');checks.partSwap=true;
+  await press('1');await press('2');
+  assert.equal((await state()).wheelId,'wheel-stock');assert.equal((await state()).frontBumperId,'bumper-stock');checks.noFreePartsOutsideGarage=true;
   await keyboard('w',true);await wait(600);await stop();
   const moved=await state();assert(dist([initial.x,initial.z],[moved.x,moved.z])>.3,'Vehicle must move beyond the legacy ±37m bounds');
   checks.drivingBeyondLegacyBounds=true;
 
   async function driveTo(id) {
-    let s=await state();const zone=s.zones.find(z=>z.id===id);assert(zone,id);
+    let s=await state();const zone=s.zones.find(z=>z.id===id)||s.garages.find(g=>g.id===id);assert(zone,id);
+    const arrived=v=>v.zone===id||v.nearGarage===id;
     const end=[zone.x,zone.z],p=route([s.x,s.z],end);let segment=0;
     const begun=Date.now(),beforeCollisions=s.collisionStops;
     console.log('DRIVE',id,'waypoints',p.length,'from',s.x.toFixed(1),s.z.toFixed(1));
     while(Date.now()-begun<180000) {
       s=await state();const here=[s.x,s.z],distance=dist(here,end);fps.push(s.fps);
-      if(distance<2.8&&Math.abs(s.speed)<6){await stop();s=await state();if(s.zone===id){checkpoints.push({id,x:s.x,z:s.z,seconds:(Date.now()-begun)/1000,collisionStops:s.collisionStops-beforeCollisions});return s;}}
+      if(distance<2.8&&Math.abs(s.speed)<6){await stop();s=await state();if(arrived(s)){checkpoints.push({id,x:s.x,z:s.z,seconds:(Date.now()-begun)/1000,collisionStops:s.collisionStops-beforeCollisions});return s;}}
       let best={distance:Infinity};
       for(let i=Math.max(0,segment-1);i<Math.min(p.length-1,segment+7);i++){
         const q=project(here,p[i],p[i+1]);if(q.distance<best.distance)best={...q,index:i};
@@ -165,29 +183,80 @@ async function main() {
   if((await state()).zone!=='terminal')await driveTo('terminal');
   for(let i=0;i<8;i++){await press('e',550);assert.equal((await state()).occupied,i+1);}
   await press('e',250);assert.equal((await state()).occupied,8);checks.capacity=true;
+  const fareCheck=s=>{for(const t of s.passengers.filter(t=>t.state==='Onboard'||t.state==='Boarding'))
+    assert.equal(t.fare,expectedFare(s.zones,t.pickup,t.destination),'fare for '+t.id);};
+  fareCheck(await state());checks.faresFollowConfigFormula=true;
   await press('p');const paused=await state();await keys(['w']);await wait(400);await keys([]);
   assert.equal((await state()).paused,true);assert(dist([paused.x,paused.z],[(await state()).x,(await state()).z])<.05);await press('p');checks.pause=true;
 
-  async function deliver(destination,balance,completed) {
-    await driveTo(destination);const before=await state();await press('e',700);const after=await state();
-    assert.equal(after.balance,balance);assert.equal(after.completed,completed);
+  const lockedFares=new Map();
+  async function deliver(destination,completed) {
+    const boarded=await state();boarded.passengers.filter(t=>t.state==='Onboard').forEach(t=>lockedFares.set(t.id,t.fare));
+    await driveTo(destination);const before=await state();
+    const due=before.passengers.filter(t=>t.state==='Onboard'&&t.destination===destination);
+    for(const t of due)assert.equal(t.fare,lockedFares.get(t.id),'fare stays locked until drop-off: '+t.id);
+    await press('e',700);const after=await state();
+    assert.equal(after.balance,before.balance+due.reduce((sum,t)=>sum+t.fare,0));assert.equal(after.completed,completed);
     journeys.push({pickup:before.passengers.find(t=>t.state==='Onboard')?.pickup,destination,earned:after.balance-before.balance,balance:after.balance,receipts:after.receipts});
   }
-  await deliver('school',34000,8);
-  await press('e',650);assert.equal((await state()).occupied,1);
-  await press('e',150);assert.equal((await state()).balance,34000);checks.repeatedInteraction=true;
-  await deliver('market',38000,9);
-  await press('e',650);assert.equal((await state()).occupied,1);
-  await deliver('terminal',43000,10);
+  await deliver('school',8);const afterSchool=(await state()).balance;
+  await press('e',650);assert.equal((await state()).occupied,1);fareCheck(await state());
+  await press('e',150);assert.equal((await state()).balance,afterSchool);checks.repeatedInteraction=true;
+  await deliver('market',9);
+  await press('e',650);assert.equal((await state()).occupied,1);fareCheck(await state());
+  await deliver('terminal',10);checks.faresLockedAtBoarding=true;
   let final=await state();assert.equal(new Set(final.receipts.map(r=>r.tripId)).size,10);checks.threeJourneysAndUniquePayouts=true;
-  await press('r',1000);final=await state();assert(dist([final.x,final.z],[58,10])<.2);assert.equal(final.balance,43000);assert.equal(final.completed,10);checks.recoveryPreservesEconomy=true;
+  assert(final.saveWrites>=3&&final.lastSaveOk,'drop-offs must save');assert.equal(final.completedTotal,10);checks.savesOnDropOff=true;
+  const earned=final.balance;
+  await press('r',1000);final=await state();assert(dist([final.x,final.z],[58,10])<.2);assert.equal(final.balance,earned);assert.equal(final.completed,10);checks.recoveryPreservesEconomy=true;
   const screenshot=await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
   fs.writeFileSync(path.join(out,'main-map-browser.png'),Buffer.from(screenshot.data,'base64'));
+
+  // Garage: preview is free, a purchase charges once, unaffordable items are refused, previews revert on exit.
+  await driveTo('private-garage');
+  await press('g',400);let g=await state();assert.equal(g.garageOpen,true);assert.equal(g.garageSlot,'paint');
+  const beforeGarage=g.balance;const parked=[g.x,g.z];
+  await keyboard('w',true);await wait(500);await keyboard('w',false);
+  g=await state();assert(dist(parked,[g.x,g.z])<.05,'vehicle must not drive while the garage is open');
+  await press('s',300);g=await state();
+  assert.equal(g.garageSelection,'paint-mint');assert.equal(g.paintId,'paint-mint');assert.equal(g.balance,beforeGarage);checks.garagePreviewIsFree=true;
+  await press('Enter',400);g=await state();
+  const mint=economy.items.find(i=>i.id==='paint-mint').price;
+  assert.equal(g.balance,beforeGarage-mint);assert(g.owned.includes('paint-mint'));
+  await press('Enter',300);await press('Enter',300);assert.equal((await state()).balance,beforeGarage-mint);checks.garagePurchaseChargesOnce=true;
+  const garageShot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'phase3-garage.png'),Buffer.from(garageShot.data,'base64'));
+  await press('e',300);await press('s',300);g=await state();assert.equal(g.garageSlot,'wheels');assert.equal(g.wheelId,'wheel-sport');
+  const sport=economy.items.find(i=>i.id==='wheel-sport').price;assert(g.balance<sport,'test expects Kilat 5 to be unaffordable here');
+  await press('Enter',400);g=await state();assert.equal(g.balance,beforeGarage-mint);assert(!g.owned.includes('wheel-sport'));
+  assert.match(g.garageMessage,/Not enough money/);checks.garageRefusesUnaffordable=true;
+  const wheelShot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'phase3-garage-wheels.png'),Buffer.from(wheelShot.data,'base64'));
+  await press('Escape',500);g=await state();
+  assert.equal(g.garageOpen,false);assert.equal(g.wheelId,'wheel-stock');assert.equal(g.paintId,'paint-mint');checks.garageExitRevertsPreview=true;
+  await keyboard('w',true);await wait(500);await stop();assert(dist(parked,[(await state()).x,(await state()).z])>.2,'driving resumes after the garage');
+  final=await state();
   await call('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});await wait(500);
   assert.equal((await state()).mapId,'MasterMap-v2');checks.resize=true;
-  const sessionId=final.sessionId;await call('Page.reload',{ignoreCache:true});
-  const fresh=await until(s=>s.sessionId!==sessionId&&s.mapId==='MasterMap-v2','fresh main session',120000);
-  assert.equal(fresh.balance,10000);assert.equal(fresh.completed,0);assert.equal(fresh.zoneCount,13);checks.reload=true;
+  const reloadInto=async label=>{const id=(await state()).sessionId;await call('Page.reload',{ignoreCache:false});
+    return until(s=>s.sessionId!==id&&s.mapId==='MasterMap-v2',label,120000);};
+  const fresh=await reloadInto('reloaded session');
+  assert.equal(fresh.saveStatus,'Loaded');assert.equal(fresh.balance,final.balance);assert.equal(fresh.paintId,'paint-mint');
+  assert(fresh.owned.includes('paint-mint'));assert.equal(fresh.completedTotal,10);assert.equal(fresh.completed,0);assert.equal(fresh.zoneCount,13);
+  checks.saveSurvivesReload=true;checks.reload=true;
+
+  // Damaged save: the game offers recovery instead of crashing.
+  await evaluate(`localStorage.setItem('${SAVE_KEY}','{broken save')`);
+  let broken=await reloadInto('corrupt save session');broken=await until(s=>s.recoveryPrompt,'recovery prompt');
+  assert.equal(broken.saveStatus,'Corrupt');
+  const promptShot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'phase3-recovery.png'),Buffer.from(promptShot.data,'base64'));
+  await evaluate('document.querySelector("canvas").focus()');
+  await press('b',500);const restored=await until(s=>!s.recoveryPrompt,'restore backup');
+  assert.equal(restored.saveStatus,'Restored');assert.equal(restored.balance,final.balance);assert.equal(restored.paintId,'paint-mint');checks.corruptSaveRestoresBackup=true;
+  await evaluate(`localStorage.setItem('${SAVE_KEY}','not even json')`);
+  await reloadInto('second corrupt session');await until(s=>s.recoveryPrompt,'second recovery prompt');
+  await evaluate('document.querySelector("canvas").focus()');
+  await press('n',500);const reset=await until(s=>!s.recoveryPrompt,'new game');
+  assert.equal(reset.saveStatus,'Reset');assert.equal(reset.balance,economy.startBalance);assert.equal(reset.paintId,'paint-stock');checks.corruptSaveNewGameOption=true;
+  await evaluate('localStorage.clear()');
   assert.equal(errors.length,0,'Browser runtime errors: '+JSON.stringify(errors));
   const sorted=fps.filter(Number.isFinite).sort((a,b)=>a-b);
   const report={result:'passed',mode:'Chrome headless, real keyboard input, graph-routed physical driving; telemetry read only',

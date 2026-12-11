@@ -1477,6 +1477,7 @@ GameObject:
   - component: {fileID: 789190519080807799}
   - component: {fileID: 7561702630237722408}
   - component: {fileID: 3779503767004020499}
+  - component: {fileID: 6142161777856011457}
   m_Layer: 0
   m_Name: Mikrolet_VEH01
   m_TagString: Untagged
@@ -1647,6 +1648,44 @@ MonoBehaviour:
   - id: bumper-sport
     objects:
     - {fileID: 6707253832112272561}
+  debugKeys: 1
+--- !u!114 &6142161777856011457
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4413612052668497337}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b11b9ab0ccc8c7647bc6d79730de4ad3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Mikrolet.VehiclePaint
+  atlasRenderers:
+  - {fileID: 7455259807531730504}
+  - {fileID: 6852462660387721751}
+  - {fileID: 272688031380045095}
+  - {fileID: 8091503993412886631}
+  - {fileID: 3600305046741114837}
+  - {fileID: 7442175700195847348}
+  - {fileID: 1732213788361783409}
+  - {fileID: 473024115726740118}
+  accents:
+  - renderer: {fileID: 313015525688180113}
+    materialIndex: 0
+  variants:
+  - id: paint-stock
+    atlas: {fileID: 2100000, guid: 1c589e074cd6f3f4f80ac1708f29de6d, type: 2}
+    accent: {fileID: 2100000, guid: 6acb07f90a7a1e94c946f060baa278da, type: 2}
+  - id: paint-mint
+    atlas: {fileID: 2100000, guid: 6e50f2b8607398d45a8bc3da9a869d48, type: 2}
+    accent: {fileID: 2100000, guid: 8c316efba689a1e4994111c2e4481e3c, type: 2}
+  - id: paint-tomato
+    atlas: {fileID: 2100000, guid: 038c162f208029d42b379c5fe1a77697, type: 2}
+    accent: {fileID: 2100000, guid: 3e540f12ca0c5af4c94f0463bf8fd491, type: 2}
+  - id: paint-mustard
+    atlas: {fileID: 2100000, guid: c31afc73240696346ab4478a896942fb, type: 2}
+    accent: {fileID: 2100000, guid: 9f4266e052074bb4a8ffdde770137cd1, type: 2}
 --- !u!1 &4726279479846023441
 GameObject:
   m_ObjectHideFlags: 0

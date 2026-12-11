@@ -34,6 +34,8 @@ namespace Mikrolet
         public VehiclePartSwapper parts;
         public PassengerSeed[] tripSeeds;
         public string mapId = "prototype";
+        [Tooltip("Phase 3 career layer: config fares, garage and save. Empty in the phase scenes.")]
+        public CareerController career;
         private PassengerSession session;
         private string message = "Welcome to the terminal. Stop and press E to board a passenger.";
         private bool paused;
@@ -44,6 +46,11 @@ namespace Mikrolet
         [Serializable] private sealed class State
         {
             public string phase, sessionId, zone, message, vehicleAssetId, wheelId, frontBumperId, scene, mapId;
+            public string paintId, saveStatus, nearGarage, garageSlot, garageSelection, garageMessage, notice;
+            public bool garageOpen, recoveryPrompt, lastSaveOk;
+            public int condition, fuel, saveWrites, completedTotal;
+            public List<string> owned = new List<string>();
+            public List<GarageView> garages = new List<GarageView>();
             public int zoneCount;
             public int vehicleTriangleCount;
             public float x, z, speed, heading, fps;
@@ -54,6 +61,7 @@ namespace Mikrolet
             public List<ZoneView> zones = new List<ZoneView>();
         }
         [Serializable] private sealed class ZoneView { public string id, title; public float x, z; }
+        [Serializable] private sealed class GarageView { public string id, title; public float x, z; }
         [Serializable] private sealed class TripView
         {
             public string id, pickup, destination, state;
@@ -74,7 +82,9 @@ namespace Mikrolet
             }
             if (passengerVisuals.Length != session.Trips.Count) throw new InvalidOperationException("Passenger visual count does not match trip seeds.");
             controls.text = "W / S  Accelerate, brake & reverse     A / D  Steer     SPACE  Handbrake\nE  Pick up / drop off     R  Recover to terminal     P / ESC  Pause";
-            if (parts != null) controls.text += "     1  Wheels     2  Bumper";
+            if (career != null) career.Bind(this, session);
+            if (career != null) controls.text += "     G  Garage";
+            else if (parts != null) controls.text += "     1  Wheels     2  Bumper";
             followCamera.transform.position = vehicle.transform.position + cameraOffset;
             followCamera.transform.LookAt(vehicle.transform.position + Vector3.forward * 3);
             Report();
@@ -83,16 +93,14 @@ namespace Mikrolet
         {
             if (session == null) return;
             var key = Keyboard.current;
-            if (key != null && (key.pKey.wasPressedThisFrame || key.escapeKey.wasPressedThisFrame))
-            {
-                paused = !paused;
-                vehicle.Paused = paused;
-            }
+            bool blocked = career != null && career.BlocksInput;
+            if (!blocked && key != null && (key.pKey.wasPressedThisFrame || key.escapeKey.wasPressedThisFrame)) paused = !paused;
+            vehicle.Paused = paused || blocked;
             if (!paused)
             {
                 clock += Time.deltaTime;
                 session.Tick(Time.deltaTime);
-                if (key != null && key.eKey.wasPressedThisFrame)
+                if (!blocked && key != null && key.eKey.wasPressedThisFrame)
                     message = session.Interact(CurrentZone(), vehicle.SpeedKmh);
             }
             UpdateVisuals();
@@ -106,6 +114,19 @@ namespace Mikrolet
                 if (Vector2.Distance(new Vector2(vehicle.transform.position.x, vehicle.transform.position.z),
                         new Vector2(zone.position.x, zone.position.z)) <= 4.5f) return zone.id;
             return "";
+        }
+        public bool Paused => paused;
+        public void ShowMessage(string text) { message = text; }
+        public Vector3 ZonePosition(string id) => Zone(id).position;
+        public List<string> ZoneIds()
+        {
+            var ids = new List<string>();
+            foreach (var zone in zones) ids.Add(zone.id);
+            return ids;
+        }
+        public void SetHudVisible(bool visible)
+        {
+            foreach (var text in new[] { status, controls, objective, feedback }) if (text != null) text.enabled = visible;
         }
         private PrototypeZone Zone(string id)
         {
@@ -159,11 +180,14 @@ namespace Mikrolet
                 bool active = targets.ContainsKey(zone.id);
                 zone.marker.material.SetColor("_BaseColor", active ? new Color(1, 0.77f, 0.22f) : new Color(0.45f, 0.73f, 0.63f));
             }
-            status.text = "MIKROLET / " + (mapId == "prototype" ? "DRIVING PROTOTYPE" : "MASTER MAP V2") + "\nRp" + session.Economy.Balance.ToString("N0") + "    SEATS " + session.OccupiedSeats + "/8\n" +
+            status.text = "MIKROLET / " + (mapId == "prototype" ? "DRIVING PROTOTYPE" : "MASTER MAP V2") + "\nRp" + session.Economy.Balance.ToString("N0") + "    SEATS " + session.OccupiedSeats + "/8" +
+                (career != null ? "    CONDITION " + career.Condition + "%" : "") + "\n" +
                 Mathf.RoundToInt(vehicle.SpeedKmh) + " km/h    " + (paused ? "PAUSED" : Mathf.RoundToInt(1 / Mathf.Max(0.001f, smoothDelta)) + " FPS") +
                 "\nCOMPLETED " + session.CompletedCount + "    " + (currentZone == "" ? "ON THE ROAD" : Zone(currentZone).title);
             objective.text = destination;
-            feedback.text = message + "\n" + (currentZone != "" && vehicle.SpeedKmh < 3 ? "[ E ]  PICK UP / DROP OFF" : "Stop inside a marked zone below 3 km/h.");
+            string hint = currentZone != "" && vehicle.SpeedKmh < 3 ? "[ E ]  PICK UP / DROP OFF" : "Stop inside a marked zone below 3 km/h.";
+            if (career != null && career.NearGarage != "" && !career.GarageOpen) hint = vehicle.SpeedKmh < 3 ? "[ G ]  OPEN GARAGE" : "Stop at the garage marker to customise.";
+            feedback.text = message + "\n" + hint + (career != null && career.Notice != "" ? "\n" + career.Notice : "");
             var state = new State { phase = developmentPhase, vehicleAssetId = vehicleAssetId, vehicleTriangleCount = vehicleTriangleCount,
                 sessionId = sessionId, zone = currentZone, message = message,
                 x = vehicle.transform.position.x, z = vehicle.transform.position.z, speed = vehicle.Speed,
@@ -172,6 +196,15 @@ namespace Mikrolet
                 resets = vehicle.ResetCount, collisionStops = vehicle.CollisionStops,
                 mapId = mapId, scene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, zoneCount = zones.Length,
                 wheelId = parts != null ? parts.WheelId : "", frontBumperId = parts != null ? parts.FrontBumperId : "" };
+            if (career != null && career.Save != null)
+            {
+                state.paintId = career.PaintId; state.saveStatus = career.Save.Status.ToString(); state.saveWrites = career.Save.Writes;
+                state.lastSaveOk = career.Save.LastWriteOk; state.nearGarage = career.NearGarage; state.garageOpen = career.GarageOpen;
+                state.garageSlot = career.GarageSlot; state.garageSelection = career.GarageSelection; state.garageMessage = career.GarageMessage;
+                state.recoveryPrompt = career.RecoveryPromptOpen; state.condition = career.Condition; state.fuel = career.Fuel;
+                state.completedTotal = career.CompletedTotal; state.notice = career.Notice; state.owned = career.Customization.Owned();
+                foreach (var spot in career.garages) state.garages.Add(new GarageView { id = spot.id, title = spot.title, x = spot.position.x, z = spot.position.z });
+            }
             foreach (var trip in session.Trips) state.passengers.Add(new TripView { id = trip.id, pickup = trip.pickup,
                 destination = trip.destination, state = trip.state.ToString(), fare = trip.fare, seat = trip.seat });
             foreach (var receipt in session.Economy.Receipts) state.receipts.Add(receipt);
@@ -182,6 +215,7 @@ namespace Mikrolet
         }
         private void LateUpdate()
         {
+            if (career != null && career.GarageOpen) return;
             followCamera.transform.position = Vector3.Lerp(followCamera.transform.position, vehicle.transform.position + cameraOffset,
                 1 - Mathf.Exp(-5 * Time.deltaTime));
             followCamera.transform.LookAt(vehicle.transform.position + Vector3.forward * 3);

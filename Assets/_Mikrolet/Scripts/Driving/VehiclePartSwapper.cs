@@ -17,6 +17,8 @@ namespace Mikrolet
         }
         public Variant[] wheels;
         public Variant[] frontBumpers;
+        [Tooltip("Free part cycling with keys 1/2. Off in the main map, where parts are bought in the garage.")]
+        public bool debugKeys = true;
         public int WheelIndex { get; private set; }
         public int FrontBumperIndex { get; private set; }
         public string WheelId => IdOf(wheels, WheelIndex);
@@ -30,12 +32,19 @@ namespace Mikrolet
         private void Update()
         {
             var key = Keyboard.current;
-            if (key == null) return;
+            if (key == null || !debugKeys) return;
             if (key.digit1Key.wasPressedThisFrame) SetWheels(WheelIndex + 1);
             if (key.digit2Key.wasPressedThisFrame) SetFrontBumper(FrontBumperIndex + 1);
         }
         public void SetWheels(int index) { WheelIndex = Show(wheels, index); }
         public void SetFrontBumper(int index) { FrontBumperIndex = Show(frontBumpers, index); }
+        public bool SetWheelsById(string id) { int i = IndexOf(wheels, id); if (i >= 0) SetWheels(i); return i >= 0; }
+        public bool SetFrontBumperById(string id) { int i = IndexOf(frontBumpers, id); if (i >= 0) SetFrontBumper(i); return i >= 0; }
+        private static int IndexOf(Variant[] slot, string id)
+        {
+            if (slot != null) for (int i = 0; i < slot.Length; i++) if (slot[i].id == id) return i;
+            return -1;
+        }
 
         private static int Show(Variant[] slot, int index)
         {

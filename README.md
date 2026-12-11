@@ -29,6 +29,11 @@ The 4096 px source atlas is retained; Unity limits its imported size to 1024 px.
 
 To test this build on a running local server, set `MIKROLET_TEST_PHASE=2` and run `node Tools/Phase1-Browser-Test.cjs`. Phase-specific artifacts are written without replacing the earlier Phase 1 evidence. The new test additionally requires VEH-01 and its expected triangle count in player telemetry.
 
+## Garage, economy and save (Phase 3)
+- Fares follow the PRD formula and are locked when a passenger boards. All prices and fares live in `Assets/_Mikrolet/Resources/MikroletEconomy.json`.
+- Stop at a yellow garage marker (Player Home or Upgrade Workshop) and press **G**. Q/E switch tabs, W/S choose, Enter buys or fits, A/D or mouse drag rotates, Esc returns to the road. Previews are free.
+- Progress saves in browser storage on drop-off, purchase and garage exit. A damaged save shows a recovery screen: **B** restores the backup, **N** starts a new game.
+
 ## Swappable parts
 
 Press **1** to cycle wheels (stock, sport, retro) and **2** to cycle the front bumper (stock, classic, sport). Parts are modeled in Blender by `Tools/Make-Parts-VEH01.py` (run after `Prepare-Vehicle-VEH01.py`); it also separates the stock front bumper from the body. Unity wiring is in `Assets/_Mikrolet/Editor/VehiclePartsSetup.cs`. Swapping only toggles visuals, so the collider and driving rules do not change.

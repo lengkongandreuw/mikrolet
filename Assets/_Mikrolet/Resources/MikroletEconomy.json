@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "currency": "Rp",
+  "startBalance": 10000,
+  "startCondition": 80,
+  "startFuel": 100,
+  "maxComfortBonus": 0.30,
+  "respawnSeconds": 90,
+  "distance": { "nearMaxMeters": 100, "farMinMeters": 220, "near": 0.8, "medium": 1.0, "far": 1.5 },
+  "categories": [
+    { "id": "school", "title": "School", "baseFare": 3000 },
+    { "id": "market", "title": "Market", "baseFare": 4000 },
+    { "id": "terminal", "title": "Terminal", "baseFare": 4000 },
+    { "id": "residential", "title": "Residential", "baseFare": 5000 },
+    { "id": "office", "title": "Office & civic", "baseFare": 8000 },
+    { "id": "mall", "title": "Shopping", "baseFare": 12000 },
+    { "id": "hotel", "title": "Hotel & waterfront", "baseFare": 15000 }
+  ],
+  "stops": [
+    { "stop": "terminal", "category": "terminal" },
+    { "stop": "terminal-b", "category": "terminal" },
+    { "stop": "market", "category": "market" },
+    { "stop": "school", "category": "school" },
+    { "stop": "residential-north", "category": "residential" },
+    { "stop": "kampung", "category": "residential" },
+    { "stop": "home", "category": "residential" },
+    { "stop": "community", "category": "residential" },
+    { "stop": "workshop", "category": "residential" },
+    { "stop": "civic", "category": "office" },
+    { "stop": "shopping", "category": "mall" },
+    { "stop": "hotel", "category": "hotel" },
+    { "stop": "waterfront", "category": "hotel" }
+  ],
+  "items": [
+    { "id": "paint-stock", "slot": "paint", "name": "Terminal Blue", "brand": "SUZOOKI", "price": 0, "comfortBonus": 0, "description": "Factory paint." },
+    { "id": "paint-mint", "slot": "paint", "name": "Pandan Mint", "brand": "SUZOOKI", "price": 10000, "comfortBonus": 0, "description": "Cool pastel green." },
+    { "id": "paint-tomato", "slot": "paint", "name": "Rica Red", "brand": "SUZOOKI", "price": 12000, "comfortBonus": 0, "description": "Warm tomato red." },
+    { "id": "paint-mustard", "slot": "paint", "name": "Pisang Gold", "brand": "SUZOOKI", "price": 15000, "comfortBonus": 0, "description": "Sunny mustard yellow." },
+    { "id": "wheel-stock", "slot": "wheels", "name": "Factory Steel", "brand": "SUZOOKI", "price": 0, "comfortBonus": 0, "description": "Plain steel wheels." },
+    { "id": "wheel-sport", "slot": "wheels", "name": "Kilat 5", "brand": "ENKAY", "price": 35000, "comfortBonus": 0, "description": "Five-spoke alloy. Looks only." },
+    { "id": "wheel-retro", "slot": "wheels", "name": "Klasik Whitewall", "brand": "ENKAY", "price": 45000, "comfortBonus": 0, "description": "Chrome cap, white sidewall. Looks only." },
+    { "id": "bumper-stock", "slot": "bumper", "name": "Factory Bumper", "brand": "SUZOOKI", "price": 0, "comfortBonus": 0, "description": "Original front bumper." },
+    { "id": "bumper-classic", "slot": "bumper", "name": "Chrome Bar", "brand": "MUGENG", "price": 75000, "comfortBonus": 0, "description": "Polished chrome bar bumper." },
+    { "id": "bumper-sport", "slot": "bumper", "name": "Street Lip", "brand": "MUGENG", "price": 90000, "comfortBonus": 0, "description": "Body-colour lip with fog lamps." }
+  ]
+}

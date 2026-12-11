@@ -400,8 +400,10 @@ namespace Mikrolet.Editor
             try
             {
                 PhaseOneChecks.Run();
+                PhaseThreeChecks.Run();
                 if (!File.Exists(ScenePath)) CreateMainScene();
                 EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+                PhaseThreeSetup.Apply();
                 EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
                 EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
                 File.WriteAllText("Documentation/main-map-build-result.json", "{\"result\":\"building\"}");
