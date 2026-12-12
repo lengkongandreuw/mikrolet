@@ -1,0 +1,62 @@
+{
+  "result": "passed",
+  "variants": [
+    {
+      "style": "Mint",
+      "passed": true,
+      "triangles": 2288,
+      "meshCount": 5,
+      "wheels": 4,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "dimensionsXYZ": [
+        1.635,
+        1.39896274,
+        3.4
+      ],
+      "groundHeight": -1.78813934E-07,
+      "driverRightX": 0.32
+    },
+    {
+      "style": "Sand",
+      "passed": true,
+      "triangles": 2288,
+      "meshCount": 5,
+      "wheels": 4,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "dimensionsXYZ": [
+        1.635,
+        1.39896274,
+        3.4
+      ],
+      "groundHeight": -1.78813934E-07,
+      "driverRightX": 0.32
+    },
+    {
+      "style": "Coral",
+      "passed": true,
+      "triangles": 2288,
+      "meshCount": 5,
+      "wheels": 4,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "dimensionsXYZ": [
+        1.635,
+        1.39896274,
+        3.4
+      ],
+      "groundHeight": -1.78813934E-07,
+      "driverRightX": 0.32
+    }
+  ],
+  "sharedMaterialCount": 1,
+  "paletteResolution": [
+    512,
+    512
+  ],
+  "front": "+Z",
+  "activeScene": "Assets/_Mikrolet/Scenes/MasterMap.unity",
+  "sceneDirty": false,
+  "comparison": "hatchback-unity-comparison.png uses actual player prefab in temporary preview scene"
+}

@@ -1,0 +1,303 @@
+{
+  "asset": "TRF_Hatchback",
+  "status": "Blender and Unity validated; awaiting hatchback review",
+  "triangles": 2288,
+  "dimensions_blender_xyz": [
+    1.6349999904632568,
+    3.399999976158142,
+    1.398962378501892
+  ],
+  "variants": [
+    "Mint",
+    "Sand",
+    "Coral"
+  ],
+  "material_count": 1,
+  "palette_size": [
+    512,
+    512
+  ],
+  "forward_blender": "-Y",
+  "up_blender": "+Z",
+  "origin": [
+    0,
+    0,
+    0
+  ],
+  "wheel_spin_axis": "local X",
+  "opaque_glass": true,
+  "interior": false,
+  "blender_right": "-X",
+  "expected_unity_forward": "+Z",
+  "expected_unity_right": "+X",
+  "steering": "RHD: right-side driver/steering anchors and right-side parked wiper; no interior steering geometry",
+  "meshes": [
+    {
+      "name": "TRF_Hatchback_Body_Mint",
+      "triangles": 1360,
+      "pivot": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "TRF_Hatchback_Wheel_FL",
+      "triangles": 232,
+      "pivot": [
+        0.6899999976158142,
+        -1.0227802991867065,
+        0.27000001072883606
+      ]
+    },
+    {
+      "name": "TRF_Hatchback_Wheel_FR",
+      "triangles": 232,
+      "pivot": [
+        -0.6899999976158142,
+        -1.0227802991867065,
+        0.27000001072883606
+      ]
+    },
+    {
+      "name": "TRF_Hatchback_Wheel_RL",
+      "triangles": 232,
+      "pivot": [
+        0.6899999976158142,
+        1.0128504037857056,
+        0.27000001072883606
+      ]
+    },
+    {
+      "name": "TRF_Hatchback_Wheel_RR",
+      "triangles": 232,
+      "pivot": [
+        -0.6899999976158142,
+        1.0128504037857056,
+        0.27000001072883606
+      ]
+    }
+  ],
+  "palette": {
+    "Paint_Mint": {
+      "rgb": [
+        163,
+        193,
+        163
+      ],
+      "uv": [
+        0.0625,
+        0.0625
+      ]
+    },
+    "Paint_Sand": {
+      "rgb": [
+        215,
+        188,
+        143
+      ],
+      "uv": [
+        0.1875,
+        0.0625
+      ]
+    },
+    "Paint_Coral": {
+      "rgb": [
+        211,
+        148,
+        131
+      ],
+      "uv": [
+        0.3125,
+        0.0625
+      ]
+    },
+    "Glass": {
+      "rgb": [
+        47,
+        66,
+        72
+      ],
+      "uv": [
+        0.4375,
+        0.0625
+      ]
+    },
+    "Rubber": {
+      "rgb": [
+        43,
+        47,
+        48
+      ],
+      "uv": [
+        0.5625,
+        0.0625
+      ]
+    },
+    "Rim": {
+      "rgb": [
+        176,
+        182,
+        174
+      ],
+      "uv": [
+        0.6875,
+        0.0625
+      ]
+    },
+    "Ink": {
+      "rgb": [
+        57,
+        67,
+        69
+      ],
+      "uv": [
+        0.8125,
+        0.0625
+      ]
+    },
+    "Cream": {
+      "rgb": [
+        239,
+        229,
+        204
+      ],
+      "uv": [
+        0.9375,
+        0.0625
+      ]
+    },
+    "Headlamp": {
+      "rgb": [
+        247,
+        229,
+        174
+      ],
+      "uv": [
+        0.0625,
+        0.1875
+      ]
+    },
+    "Tail": {
+      "rgb": [
+        184,
+        73,
+        65
+      ],
+      "uv": [
+        0.1875,
+        0.1875
+      ]
+    },
+    "Amber": {
+      "rgb": [
+        225,
+        161,
+        73
+      ],
+      "uv": [
+        0.3125,
+        0.1875
+      ]
+    },
+    "Reserved_SUV_Mint": {
+      "rgb": [
+        161,
+        183,
+        153
+      ],
+      "uv": [
+        0.4375,
+        0.1875
+      ]
+    },
+    "Reserved_SUV_Sand": {
+      "rgb": [
+        197,
+        180,
+        154
+      ],
+      "uv": [
+        0.5625,
+        0.1875
+      ]
+    },
+    "Reserved_SUV_Rose": {
+      "rgb": [
+        192,
+        147,
+        142
+      ],
+      "uv": [
+        0.6875,
+        0.1875
+      ]
+    },
+    "Reserved_Truck_Mint": {
+      "rgb": [
+        165,
+        197,
+        179
+      ],
+      "uv": [
+        0.8125,
+        0.1875
+      ]
+    },
+    "Reserved_Truck_Sand": {
+      "rgb": [
+        216,
+        203,
+        164
+      ],
+      "uv": [
+        0.9375,
+        0.1875
+      ]
+    },
+    "Reserved_Truck_Coral": {
+      "rgb": [
+        205,
+        153,
+        128
+      ],
+      "uv": [
+        0.0625,
+        0.3125
+      ]
+    },
+    "Reserved_Bus_Mint": {
+      "rgb": [
+        166,
+        193,
+        167
+      ],
+      "uv": [
+        0.1875,
+        0.3125
+      ]
+    },
+    "Reserved_Bus_Cream": {
+      "rgb": [
+        230,
+        211,
+        166
+      ],
+      "uv": [
+        0.3125,
+        0.3125
+      ]
+    },
+    "Reserved_Bus_Rose": {
+      "rgb": [
+        202,
+        156,
+        158
+      ],
+      "uv": [
+        0.4375,
+        0.3125
+      ]
+    }
+  }
+}

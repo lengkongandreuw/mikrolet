@@ -1,0 +1,81 @@
+{
+  "result": "passed",
+  "variants": [
+    {
+      "style": "Mint",
+      "triangles": 2288,
+      "meshes": 5,
+      "wheels": 4,
+      "ground_height": 0.0,
+      "dimensions": [
+        1.6349999904632568,
+        3.399999976158142,
+        1.398962378501892
+      ],
+      "outward_window_faces": 6
+    },
+    {
+      "style": "Sand",
+      "triangles": 2288,
+      "meshes": 5,
+      "wheels": 4,
+      "ground_height": 0.0,
+      "dimensions": [
+        1.6349999904632568,
+        3.399999976158142,
+        1.398962378501892
+      ],
+      "outward_window_faces": 6
+    },
+    {
+      "style": "Coral",
+      "triangles": 2288,
+      "meshes": 5,
+      "wheels": 4,
+      "ground_height": 0.0,
+      "dimensions": [
+        1.6349999904632568,
+        3.399999976158142,
+        1.398962378501892
+      ],
+      "outward_window_faces": 6
+    }
+  ],
+  "shared_material_count": 1,
+  "palette": [
+    512,
+    512
+  ],
+  "fbx_roundtrip": [
+    {
+      "style": "Mint",
+      "mesh_count": 5,
+      "triangles": 2288
+    },
+    {
+      "style": "Sand",
+      "mesh_count": 5,
+      "triangles": 2288
+    },
+    {
+      "style": "Coral",
+      "mesh_count": 5,
+      "triangles": 2288
+    }
+  ],
+  "checks": [
+    "five meshes",
+    "one shared material",
+    "2500 triangle budget",
+    "unit scale",
+    "UV",
+    "finite vertices",
+    "positive face area",
+    "circular wheels",
+    "axles centered",
+    "ground contact",
+    "3.4 m length",
+    "RHD authoring anchors",
+    "outward window normals"
+  ]
+}

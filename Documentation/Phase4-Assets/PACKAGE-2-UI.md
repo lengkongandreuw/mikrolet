@@ -82,4 +82,6 @@ Console diperiksa melalui MCP: **0 error**.
 - Tidak mengubah Scripts, Editor, Scenes, Resources, prefab pemain, UserDrop
   atau References. Tidak ada prefab 3D baru pada Paket 2.
 
-Paket 2 berhenti untuk review pengguna. Paket 3 (TRF_Hatchback) belum dimulai.
+Paket 2 telah diserahkan melalui push atas izin pengguna. Increment Paket 3
+berikutnya tersedia pada [laporan hatchback](Traffic/README.md), menunggu review
+sebelum kendaraan lain dibuat.
