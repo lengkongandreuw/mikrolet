@@ -85,10 +85,13 @@ for the setup, build and acceptance evidence. Other Phase 4 systems remain separ
 The driving HUD, minimap and city map (4A, **M** opens the map) are described in
 [`Documentation/PHASE-4A-REPORT.md`](Documentation/PHASE-4A-REPORT.md).
 
-MasterMap v3 completes all ten districts with 108 buildings/facilities, 1,083
+MasterMap v3 completes all ten districts with 109 buildings/facilities, 1,083
 plants across all twelve vegetation variants, three fuel-station grades and
 street furnishings. Blender sources, Unity integration and validation are in
 [`Documentation/MasterMap-v3/README.md`](Documentation/MasterMap-v3/README.md).
+All twelve traffic prefabs are now parked in their districts; the eleven
+previously unused building/fuel module types are also placed. See
+[`Documentation/RemainingAssets/README.md`](Documentation/RemainingAssets/README.md).
 
 Complete and review one phase before proceeding. Phase 0 does not demonstrate final visual quality, production performance or a completed game.
 

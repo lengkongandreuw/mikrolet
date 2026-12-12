@@ -281,6 +281,7 @@ namespace Mikrolet.Editor
             Debug.Log("MIKROLET_MAIN_MAP_READY " + groups.Count + " render chunks / 13 passenger bays");
             PassengerGameplaySetup.Apply();
             WorldCompletionSetup.Apply();
+            RemainingAssetPlacement.Apply();
         }
 
         private static bool InSpawnDisplay(Transform t)
@@ -412,6 +413,8 @@ namespace Mikrolet.Editor
                 PassengerGameplaySetup.Apply();
                 PhaseFourPassengerChecks.Run();
                 WorldCompletionSetup.Apply();
+                RemainingAssetPlacement.Apply();
+                RemainingAssetChecks.Run();
                 PhaseFourHudSetup.Apply();
                 PhaseFourHudChecks.Run();
                 EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };

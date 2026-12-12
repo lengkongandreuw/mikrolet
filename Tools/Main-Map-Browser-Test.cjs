@@ -7,9 +7,10 @@ const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const characterTest = process.env.MIKROLET_CHARACTER_TEST === '1';
 const worldCompletionTest = process.env.MIKROLET_WORLD_COMPLETION_TEST === '1';
+const remainingAssetsTest = process.env.MIKROLET_REMAINING_ASSETS_TEST === '1';
 const expectedMapId = worldCompletionTest ? 'MasterMap-v3' : process.env.MIKROLET_EXPECTED_MAP_ID ||
   (fs.existsSync(path.join(root, 'Assets/_Mikrolet/Art/Environment/WorldCompletion/WorldCompletion.json')) ? 'MasterMap-v3' : 'MasterMap-v2');
-const out = worldCompletionTest ? path.join(root, 'Documentation/MasterMap-v3/Browser') : characterTest ? path.join(root, 'Documentation/Passengers-Gameplay') : path.join(root, 'Documentation');
+const out = remainingAssetsTest ? path.join(root, 'Documentation/RemainingAssets/Browser') : worldCompletionTest ? path.join(root, 'Documentation/MasterMap-v3/Browser') : characterTest ? path.join(root, 'Documentation/Passengers-Gameplay') : path.join(root, 'Documentation');
 fs.mkdirSync(out, { recursive: true });
 const layout = JSON.parse(fs.readFileSync(path.join(root, 'Documentation/MasterMap-v2/layout.json')));
 const economy = JSON.parse(fs.readFileSync(path.join(root, 'Assets/_Mikrolet/Resources/MikroletEconomy.json')));
@@ -84,7 +85,15 @@ function route(start,end) {
     for(let j=0;j<ts.length-1;j++)edge([a[0]+(b[0]-a[0])*ts[j],a[1]+(b[1]-a[1])*ts[j]],
       [a[0]+(b[0]-a[0])*ts[j+1],a[1]+(b[1]-a[1])*ts[j+1]]);
   });
-  const begin=key(first.q),finish=key(last.q),cost=new Map([[begin,0]]),prev=new Map(),seen=new Set();
+  // Split parameters are quantized before edges are built. At half-millimetre
+  // boundaries the unquantized projection may round to a neighbouring key.
+  const anchor=q=>{
+    const exact=key(q);if(points.has(exact))return exact;
+    const nearest=[...points].sort((a,b)=>dist(a[1],q)-dist(b[1],q))[0];
+    assert(nearest&&dist(nearest[1],q)<.002,'Projected route anchor must remain within 2 mm');
+    return nearest[0];
+  };
+  const begin=anchor(first.q),finish=anchor(last.q),cost=new Map([[begin,0]]),prev=new Map(),seen=new Set();
   while(true) {
     let next=null,best=Infinity;
     for(const [node,value] of cost)if(!seen.has(node)&&value<best){next=node;best=value;}

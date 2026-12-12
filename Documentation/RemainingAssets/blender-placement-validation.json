@@ -1,0 +1,61 @@
+{
+  "result": "passed",
+  "placements": [
+    {
+      "asset": "TRF_Bus_Mint",
+      "max_bounds_error_metres": 7.748603820800781e-07
+    },
+    {
+      "asset": "TRF_Bus_Cream",
+      "max_bounds_error_metres": 7.748603820800781e-07
+    },
+    {
+      "asset": "TRF_Bus_Rose",
+      "max_bounds_error_metres": 7.748603820800781e-07
+    },
+    {
+      "asset": "TRF_BoxTruck_Mint",
+      "max_bounds_error_metres": 1.7881393432617188e-07
+    },
+    {
+      "asset": "TRF_BoxTruck_Sand",
+      "max_bounds_error_metres": 1.7881393432617188e-07
+    },
+    {
+      "asset": "TRF_BoxTruck_Coral",
+      "max_bounds_error_metres": 1.7881393432617188e-07
+    },
+    {
+      "asset": "TRF_SUV_Mint",
+      "max_bounds_error_metres": 2.682209014892578e-07
+    },
+    {
+      "asset": "TRF_SUV_Sand",
+      "max_bounds_error_metres": 1.043081283569336e-07
+    },
+    {
+      "asset": "TRF_SUV_Rose",
+      "max_bounds_error_metres": 8.940696716308594e-08
+    },
+    {
+      "asset": "TRF_Hatchback_Mint",
+      "max_bounds_error_metres": 2.288818359375e-05
+    },
+    {
+      "asset": "TRF_Hatchback_Sand",
+      "max_bounds_error_metres": 2.288818359375e-05
+    },
+    {
+      "asset": "TRF_Hatchback_Coral",
+      "max_bounds_error_metres": 2.288818359375e-05
+    },
+    {
+      "asset": "ASM_WorkshopSupplyKiosk",
+      "max_bounds_error_metres": 1.52587890625e-05
+    },
+    {
+      "asset": "ASM_FuelCurbCorner",
+      "max_bounds_error_metres": 2.205371856689453e-06
+    }
+  ]
+}

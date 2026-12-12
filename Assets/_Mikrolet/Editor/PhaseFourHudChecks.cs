@@ -26,6 +26,8 @@ namespace Mikrolet.Editor
             Check(map.mapId == game.mapId, "map data belongs to the main map");
             int buildings = map.mapId == "MasterMap-v3" ? JsonUtility.FromJson<CompletionManifest>(
                 File.ReadAllText("Assets/_Mikrolet/Art/Environment/WorldCompletion/WorldCompletion.json")).checks.total_buildings : 52;
+            if(map.mapId=="MasterMap-v3" && File.Exists("Documentation/RemainingAssets/placements.json"))
+                buildings+=JsonUtility.FromJson<RemainingAssetPlacement.Report>(File.ReadAllText("Documentation/RemainingAssets/placements.json")).structures;
             Check(map.roads.Length == 30 && map.districts.Length == 10 && map.buildings.Length == buildings,
                 "30 roads, 10 districts and building count matching the authoring manifest");
             foreach (var zone in game.zones)

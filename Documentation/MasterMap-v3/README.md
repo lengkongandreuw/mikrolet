@@ -1,5 +1,10 @@
 # MasterMap v3 — pelengkapan bangunan dan vegetasi
 
+Pembaruan 13 Desember 2026: map aktif kini berisi 109 bangunan/fasilitas,
+12 kendaraan parkir dan seluruh modul yang sebelumnya belum digunakan.
+Lihat [laporan penempatan lanjutan](../RemainingAssets/README.md).
+Angka 108 dan hasil pengujian di bawah mencatat snapshot v3 sebelum tambahan tersebut.
+
 Peningkatan map utama berdasarkan masterplan pengguna: 10 kawasan tetap,
 jalan 400 × 400 m, 13 halte, serta akses bengkel dan garasi dipertahankan.
 

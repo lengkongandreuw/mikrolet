@@ -1,0 +1,9 @@
+{
+  "result": "passed",
+  "cases": 25,
+  "start": [
+    140.25650024414062,
+    -61.33869171142578
+  ],
+  "description": "Sub-millimetre projection perturbations remain attached to route graph"
+}

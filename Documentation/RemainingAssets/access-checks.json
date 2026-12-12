@@ -1,0 +1,14 @@
+{
+    "result": "passed",
+    "parkedVehicles": 12,
+    "uniqueVehiclePrefabs": 12,
+    "roadCorridorSamples": 8235,
+    "violations": 0,
+    "actors": 21,
+    "sourceTriangles": 34772,
+    "combinedTriangles": 34772,
+    "roadCorridorsClear": true,
+    "passengerRoutesClear": true,
+    "garageApproachesClear": true,
+    "allModulesPlaced": true
+}
