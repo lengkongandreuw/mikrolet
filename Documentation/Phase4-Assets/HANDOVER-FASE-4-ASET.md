@@ -12,7 +12,7 @@ Dokumen ini menyerahkan hasil aset kepada programmer gameplay.
 | 1 — Pilihan gaya UI | Dua mockup GPT Images tersedia; pengguna memilih B |
 | 2 — UI final B | 22 PNG RGBA selesai, diimpor ke Unity sebagai Sprite, beserta `.meta`, manifest dan bukti review |
 | 3 — Kendaraan lalu lintas | Hatchback dan armada SUV/truk/bus tersedia; pengguna meminta lanjut ke Paket 4. Lihat `Traffic/FLEET-REVIEW.md` |
-| 4 — Penumpang | Satu warga santai selesai untuk review: 2.968 segitiga, 18 tulang, atlas 512 px, Idle/Walk/Sit. Tiga lainnya menunggu persetujuan. Lihat `Characters/CHARACTER-01-REVIEW.md` |
+| 4 — Penumpang | Empat arketipe tersedia. Warga santai disetujui; pelajar (2.874 tri), pekerja kantor (2.828 tri) dan ibu ke pasar (2.965 tri) siap review. Semua berbagi 18 tulang, Avatar dan Idle/Walk/Sit. Lihat `Characters/Variants/VARIANTS-REVIEW.md` |
 | 5 — Lampu lalu lintas / zebra cross | Belum dimulai; menunggu paket sebelumnya disetujui |
 
 Commit aset utama:
@@ -139,14 +139,15 @@ menggambar desain UI. Sumber AI dipertahankan.
 5. Jika memakai kit pom bensin, impor model secara terpisah, buat prefab dan
    collider yang mempertahankan jalur masuk, lalu tempatkan lewat pekerjaan
    scene/gameplay yang memang diizinkan untuk programmer.
-6. Review karakter pertama pada `Characters/CHARACTER-01-REVIEW.md` sebelum
-   membuat tiga penumpang lainnya. Prefab karakter dan controller review ada di
-   `Assets/_Mikrolet/Art/Characters/`; belum terhubung ke pickup/drop-off.
+6. Review tiga variasi pada `Characters/Variants/VARIANTS-REVIEW.md`. Empat
+   arketipe sekarang tersedia. Semua prefab mengacu ke Avatar dan controller
+   karakter pertama di `Assets/_Mikrolet/Art/Characters/`; jangan memindahkan
+   atau menghapus dependensi bersama ini. Belum terhubung ke pickup/drop-off.
    Walk berjalan di tempat: cocokkan perpindahan 0,20 m/detik pada animasi 1×.
    Sit belum memiliki transisi berdiri/duduk atau penyesuaian terhadap kursi
    mobil pemain. Sumber Blender menyertakan tekstur packed.
 
-Paket 3 dan karakter pertama Paket 4 disimpan sebagai commit lokal setelah
+Paket 3 dan seluruh empat karakter Paket 4 disimpan sebagai commit lokal setelah
 push penyerahan sebelumnya (`76c825d`). Belum dilakukan push baru untuk hasil
 lanjutan ini. Perubahan lokal yang sudah ada pada
 `SourceAssets/Vehicles/Prepared/VEH-01/Mikrolet_VEH01.blend` dipertahankan dan

@@ -1,0 +1,44 @@
+{
+  "asset": "CHR_Market_01",
+  "boundsCoverAllPoses": true,
+  "sharedAvatar": true,
+  "sharedController": true,
+  "skeletonPathsMatch": true,
+  "maxWalkSwingLiftMetres": 0.0699999,
+  "passed": true,
+  "triangles": 2965,
+  "bones": 18,
+  "materials": 1,
+  "texture": [
+    512,
+    512
+  ],
+  "avatarValid": true,
+  "maxStanceSoleErrorMetres": 9.23872E-07,
+  "soleVertices": {
+    "L": 31,
+    "R": 23
+  },
+  "clips": [
+    {
+      "name": "Idle",
+      "length": 2.0,
+      "frameRate": 30.0,
+      "loop": true
+    },
+    {
+      "name": "Sit",
+      "length": 2.0,
+      "frameRate": 30.0,
+      "loop": false
+    },
+    {
+      "name": "Walk",
+      "length": 2.0,
+      "frameRate": 30.0,
+      "loop": true
+    }
+  ],
+  "scene": "Assets/_Mikrolet/Scenes/MasterMap.unity",
+  "sceneDirty": false
+}

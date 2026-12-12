@@ -8,7 +8,7 @@
     512
   ],
   "avatarValid": true,
-  "maxStanceSoleErrorMetres": 9.346008E-05,
+  "maxStanceSoleErrorMetres": 9.536743E-07,
   "soleVertices": {
     "L": 31,
     "R": 23

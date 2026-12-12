@@ -1,0 +1,41 @@
+[
+  {
+    "name": "CHR_Student_01",
+    "role": "Pelajar",
+    "triangles": 2874,
+    "bones": 18,
+    "texture": [
+      512,
+      512
+    ],
+    "materials": 1,
+    "removed_original_hair_faces": 357,
+    "skeleton_signature": "5a5f8f2bce4e06eefd3a9609d2d06922c46bba18df4f7d87a9649762fbf2a5d9"
+  },
+  {
+    "name": "CHR_Office_01",
+    "role": "Pekerja kantor",
+    "triangles": 2828,
+    "bones": 18,
+    "texture": [
+      512,
+      512
+    ],
+    "materials": 1,
+    "removed_original_hair_faces": 357,
+    "skeleton_signature": "5a5f8f2bce4e06eefd3a9609d2d06922c46bba18df4f7d87a9649762fbf2a5d9"
+  },
+  {
+    "name": "CHR_Market_01",
+    "role": "Ibu ke pasar",
+    "triangles": 2965,
+    "bones": 18,
+    "texture": [
+      512,
+      512
+    ],
+    "materials": 1,
+    "removed_original_hair_faces": 357,
+    "skeleton_signature": "5a5f8f2bce4e06eefd3a9609d2d06922c46bba18df4f7d87a9649762fbf2a5d9"
+  }
+]

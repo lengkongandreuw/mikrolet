@@ -43,7 +43,7 @@ Unity. `Walk` menapak pada fase 0–0,6 per kaki; kaki kanan berselisih setengah
   antar bagian kaki di bawah pangkal paha sekitar **10 mm**.
 - [CSV per frame Blender](foot-frames.csv): 366 sampel kaki untuk tiga klip.
 - [Unity](unity-validation.json): lulus; deviasi vertikal maksimum telapak saat
-  menapak sekitar **0,094 mm**, di bawah batas 10 mm. Mengukur vertex hasil BakeMesh,
+  menapak **kurang dari 0,001 mm**, di bawah batas 10 mm. Mengukur vertex hasil BakeMesh,
   bukan hanya posisi tulang.
 - [Sampel per frame Unity](unity-foot-frames.json): 366 sampel.
 - Console Unity: **0 error** pada pemeriksaan akhir.
@@ -76,5 +76,8 @@ menguji navigasi/IK di medan miring, atau menguji WebGL untuk aset ini.
 Scene utama `MasterMap.unity` tetap aktif dan tidak dirty setelah preview Unity.
 Perbandingan memakai scene preview sementara; prefab pemain tidak diubah.
 
-Hasil siap untuk review karakter pertama. Commit lokal saja; belum ada push
-baru untuk paket ini.
+Karakter pertama telah disetujui. Tiga arketipe lainnya kini tersedia pada
+[laporan variasi](Variants/VARIANTS-REVIEW.md), memakai Avatar dan controller
+yang sama. Utilitas pengukuran Unity dikoreksi agar skala FBX tidak dihitung
+dua kali; bukti JSON diperbarui tanpa mengubah mesh, rig atau klip karakter ini.
+Commit lokal saja; belum ada push baru untuk paket ini.

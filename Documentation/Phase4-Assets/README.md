@@ -58,5 +58,6 @@ dan [review komponen](ui-components-review.png). Paket 2 telah diserahkan melalu
 Paket 3 kini berisi hatchback yang sudah disetujui serta [SUV, truk dan bus](Traffic/FLEET-REVIEW.md),
 masing-masing tiga warna, prefab dan bukti validasi/perbandingan. Pengguna
 meminta lanjut ke Paket 4: [karakter pertama](Characters/CHARACTER-01-REVIEW.md)
-kini siap review, lengkap dengan rig, tiga animasi dan pengukuran kaki. Tiga
-karakter lainnya serta Paket 5 menunggu persetujuan tahap sebelumnya.
+telah disetujui. [Pelajar, pekerja kantor dan ibu ke pasar](Characters/Variants/VARIANTS-REVIEW.md)
+kini tersedia dengan rangka, Avatar dan tiga animasi bersama, prefab serta
+pengukuran kaki. Paket 5 belum dikerjakan.

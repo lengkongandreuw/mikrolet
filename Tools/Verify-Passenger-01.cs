@@ -14,7 +14,7 @@ try{
  var body=character.GetComponentsInChildren<UnityEngine.SkinnedMeshRenderer>().First(r=>r.name=="Passenger_Body");
  var clips=UnityEditor.AssetDatabase.LoadAllAssetsAtPath(folder+"CHR_Casual_01.fbx").OfType<UnityEngine.AnimationClip>().Where(c=>!c.name.StartsWith("__preview__")).ToArray();
  var idle=clips.First(c=>c.name=="Idle");idle.SampleAnimation(visual,0);
- var baked=new UnityEngine.Mesh();body.BakeMesh(baked);
+ var baked=new UnityEngine.Mesh();body.BakeMesh(baked,true);
  var initial=baked.vertices;var sole=new System.Collections.Generic.Dictionary<string,int[]>();
  var weights=body.sharedMesh.boneWeights;
  foreach(var side in new[]{"L","R"}){
@@ -25,7 +25,7 @@ try{
  float maxError=0;var rows=new Newtonsoft.Json.Linq.JArray();
  foreach(var clip in clips){
   for(int frame=0;frame<=60;frame++){
-   clip.SampleAnimation(visual,frame/30f);body.BakeMesh(baked);var vertices=baked.vertices;
+   clip.SampleAnimation(visual,frame/30f);body.BakeMesh(baked,true);var vertices=baked.vertices;
    foreach(var side in new[]{"L","R"}){
     float phase=(frame/60f+(side=="L"?0:.5f))%1;bool stance=clip.name!="Walk"||phase<.6f;
     var heights=sole[side].Select(i=>body.transform.TransformPoint(vertices[i]).y).ToArray();var err=heights.Max(v=>UnityEngine.Mathf.Abs(v));if(stance)maxError=UnityEngine.Mathf.Max(maxError,err);
