@@ -295,7 +295,7 @@ async function main() {
   await evaluate('localStorage.clear()');
   assert.equal(errors.length,0,'Browser runtime errors: '+JSON.stringify(errors));
   const sorted=fps.filter(Number.isFinite).sort((a,b)=>a-b);
-  if(characterTest){assert(sorted[Math.floor(sorted.length*.1)]>=30,'1280x720 driving FPS p10 must reach 30');checks.characterPerformance30Fps=true;}
+  if(characterTest){assert(sorted[Math.floor(sorted.length*.1)]>=30,`1280x720 driving FPS p10 must reach 30 (p10 ${sorted[Math.floor(sorted.length*.1)].toFixed(1)}, median ${sorted[Math.floor(sorted.length*.5)].toFixed(1)}, ${sorted.length} samples)`);checks.characterPerformance30Fps=true;}
   const report={result:'passed',viewport:characterTest?'1280x720 (resize also tested at 1024x768)':'1440x1000',mode:'Chrome headless, real keyboard input, graph-routed physical driving; telemetry read only',
     browser:version.product,loadMs,checks,checkpoints,journeys,final,
     fps:{samples:sorted.length,p10:sorted[Math.floor(sorted.length*.1)],median:sorted[Math.floor(sorted.length*.5)]},errors};
