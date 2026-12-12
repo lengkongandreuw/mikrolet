@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "triangles": 2968,
+  "bones": 18,
+  "materials": 1,
+  "texture": [
+    512,
+    512
+  ],
+  "avatarValid": true,
+  "maxStanceSoleErrorMetres": 9.346008E-05,
+  "soleVertices": {
+    "L": 31,
+    "R": 23
+  },
+  "clips": [
+    {
+      "name": "Idle",
+      "length": 2.0,
+      "frameRate": 30.0,
+      "loop": true
+    },
+    {
+      "name": "Sit",
+      "length": 2.0,
+      "frameRate": 30.0,
+      "loop": false
+    },
+    {
+      "name": "Walk",
+      "length": 2.0,
+      "frameRate": 30.0,
+      "loop": true
+    }
+  ],
+  "scene": "Assets/_Mikrolet/Scenes/MasterMap.unity",
+  "sceneDirty": false
+}

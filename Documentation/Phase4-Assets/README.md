@@ -56,5 +56,7 @@ Pengguna sudah memilih B. Paket 2 disiapkan berdasarkan pilihan tersebut:
 lihat [laporan UI final](PACKAGE-2-UI.md), [perbandingan ikon 24 px](icons-24px-comparison.png),
 dan [review komponen](ui-components-review.png). Paket 2 telah diserahkan melalui push atas izin pengguna.
 Paket 3 kini berisi hatchback yang sudah disetujui serta [SUV, truk dan bus](Traffic/FLEET-REVIEW.md),
-masing-masing tiga warna, prefab dan bukti validasi/perbandingan. Armada lengkap
-menunggu review; Paket 4–5 belum dimulai.
+masing-masing tiga warna, prefab dan bukti validasi/perbandingan. Pengguna
+meminta lanjut ke Paket 4: [karakter pertama](Characters/CHARACTER-01-REVIEW.md)
+kini siap review, lengkap dengan rig, tiga animasi dan pengukuran kaki. Tiga
+karakter lainnya serta Paket 5 menunggu persetujuan tahap sebelumnya.
