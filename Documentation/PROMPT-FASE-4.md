@@ -14,7 +14,7 @@
 | Git + **Git LFS** | Tanpa LFS, map dan model hanya berupa file pointer kecil |
 | Node.js versi 22 ke atas | Untuk server preview dan tes browser |
 | Google Chrome | Tes memakai Chrome headless |
-| Blender 4.2 | Untuk model kendaraan dan karakter (4C dan 4D) |
+| Blender 4.2 | Opsional, untuk memeriksa aset yang datang |
 | Python 3 | Untuk script pembantu |
 
 ```powershell
@@ -114,7 +114,7 @@ Kerjakan **satu sprint sampai lulus**, laporkan, lalu tunggu persetujuan sebelum
 - Menjaga jarak, berhenti di belakang mobil pemain, dan bergantian di persimpangan.
 - Kendaraan tidak muncul atau hilang di depan mata pemain.
 - Kendaraan tidak menutup halte, garasi, SPBU, titik spawn, atau titik recovery.
-- Model dibuat di Blender. Acuan: bus, truk boks, hatchback, dan SUV di `SourceAssets/World/UserDrop-2026-12-10/kendaraan umum/`. Target maksimal 3.000 triangle per kendaraan.
+- Model datang dari Codex (lihat "Pembagian kerja aset"). Acuan: bus, truk boks, hatchback, dan SUV di `SourceAssets/World/UserDrop-2026-12-10/kendaraan umum/`. Target maksimal 3.000 triangle per kendaraan.
 
 **Lulus jika:** simulasi berjalan 10 menit tanpa kemacetan permanen, mobil pemain tidak terjebak di dalam kendaraan lain, dan FPS p10 minimal 30.
 
@@ -123,10 +123,22 @@ Kerjakan **satu sprint sampai lulus**, laporkan, lalu tunggu persetujuan sebelum
 - Ganti kapsul dengan orang bergaya diorama. Buat minimal 4 variasi warna atau pakaian.
 - Animasi: diam, berjalan, dan duduk.
 - Sumber: `SourceAssets/World/UserDrop-2026-12-10/karakter/karakter_dasar.fbx`.
-- Model itu sudah diperiksa: satu mesh, **19.122 triangle, tanpa rig, tanpa animasi**, tekstur 2048 px. Jadi perlu diringankan ke 1.000–3.000 triangle dan diberi rig. Simpan hasilnya sebagai file baru dan jangan ubah file sumber.
+- Model itu sudah diperiksa: satu mesh, **19.122 triangle, tanpa rig, tanpa animasi**, tekstur 2048 px. Codex membuat versi ringan (maksimal 3.000 triangle) dengan rig dan animasi. Jangan ubah file sumber.
 - Periksa kaki setiap karakter lewat render: telapak menapak tanah, menghadap ke depan, dan tidak terpelintir.
 
 **Lulus jika:** 21 penumpang tampil tanpa menembus lantai atau bodi mobil, dan FPS p10 minimal 30.
+
+---
+
+### Pembagian kerja aset
+
+Model 3D dan gambar UI dibuat terpisah oleh Codex milik pemilik proyek, sesuai `Documentation/PROMPT-CODEX-ASET-FASE-4.md`. Anda mengerjakan kode dan scene.
+
+- **Jangan membuat model kendaraan, karakter, atau gambar UI final.** Pakai kotak, kapsul, dan UI kode sebagai pengganti sampai asetnya datang.
+- Buat referensi aset mudah diganti, misalnya lewat field prefab.
+- Aset masuk lewat branch `fase-4-aset`, ke `Assets/_Mikrolet/Art/Vehicles/Traffic/`, `Art/Characters/`, dan `Art/UI/Phase4/`.
+- Kit pom bensin dikerjakan di `SourceAssets/World/Prepared/Fuel-Stations/`. Pemasangannya ke map adalah tugas Anda, bagian dari 4B.
+- Spesifikasi model di 4C dan 4D dipakai untuk memeriksa aset yang datang.
 
 ---
 
