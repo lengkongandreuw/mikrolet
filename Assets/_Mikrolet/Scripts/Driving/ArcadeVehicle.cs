@@ -18,6 +18,7 @@ namespace Mikrolet
         public Vector3 respawnEulerAngles;
         public VehicleWorldBoundary worldBoundary;
         public LayerMask groundMask;
+        public LayerMask obstacleMask = 1 << 8;
         public float rideHeight = .015f;
         private Rigidbody body;
         private float throttle, steering;
@@ -51,13 +52,13 @@ namespace Mikrolet
             float turn = steering * Mathf.Sign(Speed) * Mathf.Clamp01(Mathf.Abs(Speed) / 2) * 65 * dt;
             var rotation = body.rotation * Quaternion.Euler(0, turn, 0);
             var center = body.position + Vector3.up * 1.1f;
-            // Only layer 8 contains solid obstacles; the chassis and road are excluded.
-            if (Physics.CheckBox(center, halfExtents, rotation, 1 << 8, QueryTriggerInteraction.Ignore))
+            // Main-map pedestrians opt into this mask; legacy scenes retain layer 8 only.
+            if (Physics.CheckBox(center, halfExtents, rotation, obstacleMask, QueryTriggerInteraction.Ignore))
                 rotation = body.rotation;
             var delta = rotation * Vector3.forward * (Speed * dt);
             float distance = delta.magnitude;
             if (distance > 0.00001f && Physics.BoxCast(center, halfExtents, delta.normalized, out var hit,
-                    rotation, distance + 0.05f, 1 << 8, QueryTriggerInteraction.Ignore))
+                    rotation, distance + 0.05f, obstacleMask, QueryTriggerInteraction.Ignore))
             {
                 delta = delta.normalized * Mathf.Max(0, hit.distance - 0.05f);
                 Speed = 0;
@@ -81,6 +82,10 @@ namespace Mikrolet
                 for (int i = 0; i < wheels.Length; i++)
                     wheels[i].localRotation = Quaternion.Euler(0, i < 2 ? steering * 20 : 0, 90)
                         * Quaternion.AngleAxis(wheelAngle, Vector3.up);
+        }
+        public void StopForPassengers()
+        {
+            Speed = 0; throttle = steering = 0; handbrake = true;
         }
         public void ResetVehicle()
         {

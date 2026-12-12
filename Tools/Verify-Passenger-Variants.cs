@@ -64,5 +64,5 @@ try{
  preview.lights[0].intensity=1.2f;preview.lights[0].transform.rotation=UnityEngine.Quaternion.Euler(40,35,0);preview.lights[1].intensity=.6f;
  preview.BeginStaticPreview(new UnityEngine.Rect(0,0,1600,1000));preview.Render(true,false);var image=preview.EndStaticPreview();System.IO.File.WriteAllBytes(System.IO.Path.Combine(doc,"character-unity-comparison.png"),image.EncodeToPNG());UnityEngine.Object.DestroyImmediate(image);preview.Cleanup();UnityEngine.Object.DestroyImmediate(groundMat);
  if(!passed)throw new System.Exception(report.ToString());
-}finally{if(old.IsValid())set.Invoke(null,new object[]{old});else clear.Invoke(null,null);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(staging);}
+}finally{clear.Invoke(null,null);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(staging);}
 return report;

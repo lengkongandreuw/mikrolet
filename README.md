@@ -76,6 +76,12 @@ World references and the supplied base character are archived in `SourceAssets/W
 
 Remaining Phase 4 work is specified in `Documentation/PROMPT-FASE-4.md`.
 
+Passenger gameplay integration (4D) now connects the four prepared character
+prefabs to all 21 trips, with walking transfers, seated cabin poses, pedestrian
+collision and one-time fare settlement. See
+[`Documentation/Passengers-Gameplay/README.md`](Documentation/Passengers-Gameplay/README.md)
+for the setup, build and acceptance evidence. Other Phase 4 systems remain separate.
+
 Complete and review one phase before proceeding. Phase 0 does not demonstrate final visual quality, production performance or a completed game.
 
 ## Technical references

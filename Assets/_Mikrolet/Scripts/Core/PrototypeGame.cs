@@ -36,6 +36,7 @@ namespace Mikrolet
         public string mapId = "prototype";
         [Tooltip("Phase 3 career layer: config fares, garage and save. Empty in the phase scenes.")]
         public CareerController career;
+        public PassengerPresentation passengerPresentation;
         private PassengerSession session;
         private string message = "Welcome to the terminal. Stop and press E to board a passenger.";
         private bool paused;
@@ -48,6 +49,8 @@ namespace Mikrolet
             public string phase, sessionId, zone, message, vehicleAssetId, wheelId, frontBumperId, scene, mapId;
             public string paintId, saveStatus, nearGarage, garageSlot, garageSelection, garageMessage, notice;
             public bool garageOpen, recoveryPrompt, lastSaveOk;
+            public bool passengerTransfer;
+            public string passengerVisualVersion;
             public int condition, fuel, saveWrites, completedTotal;
             public List<string> owned = new List<string>();
             public List<GarageView> garages = new List<GarageView>();
@@ -66,6 +69,9 @@ namespace Mikrolet
         {
             public string id, pickup, destination, state;
             public int fare, seat;
+            public string archetype, animation;
+            public bool visible;
+            public float visualX, visualY, visualZ, scaleY, localX, localY, localZ;
         }
         private void Start()
         {
@@ -83,6 +89,7 @@ namespace Mikrolet
             if (passengerVisuals.Length != session.Trips.Count) throw new InvalidOperationException("Passenger visual count does not match trip seeds.");
             controls.text = "W / S  Accelerate, brake & reverse     A / D  Steer     SPACE  Handbrake\nE  Pick up / drop off     R  Recover to terminal     P / ESC  Pause";
             if (career != null) career.Bind(this, session);
+            if (passengerPresentation != null) passengerPresentation.Bind(this, session);
             if (career != null) controls.text += "     G  Garage";
             else if (parts != null) controls.text += "     1  Wheels     2  Bumper";
             followCamera.transform.position = vehicle.transform.position + cameraOffset;
@@ -95,14 +102,16 @@ namespace Mikrolet
             var key = Keyboard.current;
             bool blocked = career != null && career.BlocksInput;
             if (!blocked && key != null && (key.pKey.wasPressedThisFrame || key.escapeKey.wasPressedThisFrame)) paused = !paused;
-            vehicle.Paused = paused || blocked;
-            if (!paused)
+            if (!paused && !blocked)
             {
                 clock += Time.deltaTime;
                 session.Tick(Time.deltaTime);
                 if (!blocked && key != null && key.eKey.wasPressedThisFrame)
                     message = session.Interact(CurrentZone(), vehicle.SpeedKmh);
             }
+            bool transferring = passengerPresentation != null && passengerPresentation.IsTransferring;
+            if (transferring) vehicle.StopForPassengers();
+            vehicle.Paused = paused || blocked || transferring;
             UpdateVisuals();
             smoothDelta = Mathf.Lerp(smoothDelta, Time.unscaledDeltaTime, 0.04f);
             telemetryClock += Time.unscaledDeltaTime;
@@ -135,6 +144,11 @@ namespace Mikrolet
         }
         private void UpdateVisuals()
         {
+            if (passengerPresentation != null)
+            {
+                passengerPresentation.Render(paused || (career != null && career.BlocksInput));
+                return;
+            }
             for (int i = 0; i < session.Trips.Count; i++)
             {
                 var trip = session.Trips[i];
@@ -186,6 +200,7 @@ namespace Mikrolet
                 "\nCOMPLETED " + session.CompletedCount + "    " + (currentZone == "" ? "ON THE ROAD" : Zone(currentZone).title);
             objective.text = destination;
             string hint = currentZone != "" && vehicle.SpeedKmh < 3 ? "[ E ]  PICK UP / DROP OFF" : "Stop inside a marked zone below 3 km/h.";
+            if (passengerPresentation != null && passengerPresentation.IsTransferring) hint = "Passengers are boarding / getting off. Please wait before driving.";
             if (career != null && career.NearGarage != "" && !career.GarageOpen) hint = vehicle.SpeedKmh < 3 ? "[ G ]  OPEN GARAGE" : "Stop at the garage marker to customise.";
             feedback.text = message + "\n" + hint + (career != null && career.Notice != "" ? "\n" + career.Notice : "");
             var state = new State { phase = developmentPhase, vehicleAssetId = vehicleAssetId, vehicleTriangleCount = vehicleTriangleCount,
@@ -205,8 +220,23 @@ namespace Mikrolet
                 state.completedTotal = career.CompletedTotal; state.notice = career.Notice; state.owned = career.Customization.Owned();
                 foreach (var spot in career.garages) state.garages.Add(new GarageView { id = spot.id, title = spot.title, x = spot.position.x, z = spot.position.z });
             }
-            foreach (var trip in session.Trips) state.passengers.Add(new TripView { id = trip.id, pickup = trip.pickup,
-                destination = trip.destination, state = trip.state.ToString(), fare = trip.fare, seat = trip.seat });
+            state.passengerVisualVersion = passengerPresentation != null ? "characters-v1" : "capsules";
+            state.passengerTransfer = passengerPresentation != null && passengerPresentation.IsTransferring;
+            for (int i = 0; i < session.Trips.Count; i++)
+            {
+                var trip = session.Trips[i];
+                var view = new TripView { id = trip.id, pickup = trip.pickup, destination = trip.destination,
+                    state = trip.state.ToString(), fare = trip.fare, seat = trip.seat };
+                if (passengerPresentation != null)
+                {
+                    var actor = passengerPresentation.Actor(i); var p = actor.transform.position;
+                    var local = vehicle.transform.InverseTransformPoint(p);
+                    view.archetype = actor.archetypeId; view.animation = actor.Animation; view.visible = actor.Visible;
+                    view.visualX = p.x; view.visualY = p.y; view.visualZ = p.z; view.scaleY = actor.transform.localScale.y;
+                    view.localX = local.x; view.localY = local.y; view.localZ = local.z;
+                }
+                state.passengers.Add(view);
+            }
             foreach (var receipt in session.Economy.Receipts) state.receipts.Add(receipt);
             foreach (var zone in zones) state.zones.Add(new ZoneView { id = zone.id, title = zone.title, x = zone.position.x, z = zone.position.z });
 #if UNITY_WEBGL && !UNITY_EDITOR

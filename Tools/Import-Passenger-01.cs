@@ -28,7 +28,7 @@ try{
  foreach(var renderer in visual.GetComponentsInChildren<UnityEngine.SkinnedMeshRenderer>())renderer.sharedMaterials=new[]{mat};
  var animator=visual.GetComponent<UnityEngine.Animator>();if(animator==null)animator=visual.AddComponent<UnityEngine.Animator>();animator.runtimeAnimatorController=controller;animator.applyRootMotion=false;animator.cullingMode=UnityEngine.AnimatorCullingMode.AlwaysAnimate;
  UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,folder+"CHR_Casual_01.prefab");UnityEngine.Object.DestroyImmediate(root);
-}finally{if(old.IsValid())set.Invoke(null,new object[]{old});else clear.Invoke(null,null);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(staging);}
+}finally{clear.Invoke(null,null);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(staging);}
 UnityEditor.AssetDatabase.SaveAssets();
 var active=UnityEngine.SceneManagement.SceneManager.GetActiveScene();
 return new{prefab=folder+"CHR_Casual_01.prefab",scene=active.path,dirty=active.isDirty,clips=clips.Select(c=>new{c.name,c.loopTime}).ToArray()};

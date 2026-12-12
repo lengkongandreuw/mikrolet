@@ -12,6 +12,7 @@ namespace Mikrolet
         public int fare, seat = -1, generation;
         public PassengerState state;
         public float timer;
+        public float transitionSeconds = .45f;
         public PassengerTrip(string id, string pickup, string destination, int fare)
         {
             this.id = id; baseId = id; this.pickup = pickup; this.destination = destination; this.fare = fare;
@@ -68,6 +69,10 @@ namespace Mikrolet
         /// <summary>Optional: after this many seconds a delivered passenger is replaced by a new trip at the same stop.</summary>
         public float RespawnSeconds;
         public Func<PassengerTrip, int, string> NextDestination;
+        // Presentation may supply real walking times; legacy prototype scenes retain .45 s.
+        // A negative/non-finite result means the pedestrian route is blocked.
+        public Func<PassengerTrip, float> BoardingDuration, ExitingDuration;
+        public bool WaitForExitsBeforeBoarding;
         public IReadOnlyList<PassengerTrip> Trips => trips;
         public int CompletedCount => Economy.Receipts.Count;
         public int OccupiedSeats
@@ -93,21 +98,30 @@ namespace Mikrolet
             if (float.IsNaN(speedKmh) || float.IsInfinity(speedKmh) || Math.Abs(speedKmh) >= StopThresholdKmh)
                 return "Stop below 3 km/h to pick up or drop off.";
             if (string.IsNullOrEmpty(zone)) return "Stop inside a marked pickup / drop-off zone.";
-            int count = 0, earned = 0;
+            int count = 0, earned = 0; bool exitBlocked = false;
             foreach (var trip in trips)
             {
                 if (trip.state != PassengerState.Onboard || trip.destination != zone) continue;
+                float duration = ExitingDuration != null ? ExitingDuration(trip) : .45f;
+                if (!ValidDuration(duration)) { exitBlocked = true; continue; }
                 // Transition before crediting: repeated E cannot settle this trip again.
                 trip.state = PassengerState.Exiting;
                 trip.timer = 0;
+                trip.transitionSeconds = duration;
                 count++;
                 if (Economy.CreditOnce(trip.id, trip.fare)) earned += trip.fare;
             }
             if (count > 0) return "DROPPED OFF " + count + "  /  +Rp" + earned.ToString("N0");
+            if (exitBlocked) return "Leave room beside the passenger door, then press E again.";
+            if (WaitForExitsBeforeBoarding)
+                foreach (var trip in trips)
+                    if (trip.state == PassengerState.Exiting) return "Please wait for passengers to finish getting off.";
             if (OccupiedSeats >= Capacity) return "All 8 seats are occupied.";
             foreach (var trip in trips)
             {
                 if (trip.state != PassengerState.Waiting || trip.pickup != zone) continue;
+                float duration = BoardingDuration != null ? BoardingDuration(trip) : .45f;
+                if (!ValidDuration(duration)) return "Leave a clear walking route to the passenger door, then press E again.";
                 if (FareAtBoarding != null)
                 {
                     int fare = FareAtBoarding(trip);
@@ -117,10 +131,12 @@ namespace Mikrolet
                 trip.seat = FindFreeSeat();
                 trip.state = PassengerState.Boarding;
                 trip.timer = 0;
+                trip.transitionSeconds = duration;
                 return "BOARDING  /  Destination: " + trip.destination.ToUpperInvariant() + "  /  Fare Rp" + trip.fare.ToString("N0");
             }
             return "No matching drop-off or waiting passenger here.";
         }
+        private static bool ValidDuration(float value) => !float.IsNaN(value) && !float.IsInfinity(value) && value > 0 && value <= 120;
         private int FindFreeSeat()
         {
             for (int seat = 0; seat < Capacity; seat++)
@@ -158,7 +174,7 @@ namespace Mikrolet
                 }
                 if (trip.state != PassengerState.Boarding && trip.state != PassengerState.Exiting) continue;
                 trip.timer += delta;
-                if (trip.timer < 0.45f) continue;
+                if (trip.timer < trip.transitionSeconds) continue;
                 if (trip.state == PassengerState.Boarding) trip.state = PassengerState.Onboard;
                 else { trip.state = PassengerState.Despawned; trip.seat = -1; }
                 trip.timer = 0;

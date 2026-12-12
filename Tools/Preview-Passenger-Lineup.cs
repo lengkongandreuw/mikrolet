@@ -21,4 +21,4 @@ try{
  preview.BeginStaticPreview(new UnityEngine.Rect(0,0,1800,1000));preview.Render(true,false);var image=preview.EndStaticPreview();
  var path=System.IO.Path.Combine(System.IO.Directory.GetParent(UnityEngine.Application.dataPath).FullName,"Documentation/Phase4-Assets/Characters/Variants/lineup-unity.png");System.IO.File.WriteAllBytes(path,image.EncodeToPNG());UnityEngine.Object.DestroyImmediate(image);preview.Cleanup();UnityEngine.Object.DestroyImmediate(mat);
  return new{image=path};
-}finally{if(old.IsValid())set.Invoke(null,new object[]{old});else clear.Invoke(null,null);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}
+}finally{clear.Invoke(null,null);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(scene);}

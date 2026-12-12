@@ -279,6 +279,7 @@ namespace Mikrolet.Editor
             if (report.result != "passed")
                 throw new InvalidOperationException("Main map scene validation failed. See Documentation/main-map-unity-validation.json.");
             Debug.Log("MIKROLET_MAIN_MAP_READY " + groups.Count + " render chunks / 13 passenger bays");
+            PassengerGameplaySetup.Apply();
         }
 
         private static bool InSpawnDisplay(Transform t)
@@ -396,6 +397,9 @@ namespace Mikrolet.Editor
         }
         public static void BuildWeb()
         {
+            // A preview utility may have pinned a scene which BuildPlayer replaces.
+            typeof(EditorSceneManager).GetMethod("ClearTargetSceneForNewGameObjects",
+                System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static)?.Invoke(null, null);
             var output = Path.GetFullPath(Path.Combine(Application.dataPath, "../../MIKROLET-Web-Main"));
             try
             {
@@ -404,6 +408,8 @@ namespace Mikrolet.Editor
                 if (!File.Exists(ScenePath)) CreateMainScene();
                 EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
                 PhaseThreeSetup.Apply();
+                PassengerGameplaySetup.Apply();
+                PhaseFourPassengerChecks.Run();
                 EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
                 EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
                 File.WriteAllText("Documentation/main-map-build-result.json", "{\"result\":\"building\"}");

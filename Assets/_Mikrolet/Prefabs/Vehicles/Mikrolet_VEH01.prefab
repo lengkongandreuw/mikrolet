@@ -1582,6 +1582,9 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 0
+  obstacleMask:
+    serializedVersion: 2
+    m_Bits: 256
   rideHeight: 0.015
 --- !u!114 &7561702630237722408
 MonoBehaviour:

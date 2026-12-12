@@ -5,8 +5,10 @@ const path = require('node:path');
 const { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
-const out = path.join(root, 'Documentation');
-const layout = JSON.parse(fs.readFileSync(path.join(out, 'MasterMap-v2/layout.json')));
+const characterTest = process.env.MIKROLET_CHARACTER_TEST === '1';
+const out = characterTest ? path.join(root, 'Documentation/Passengers-Gameplay') : path.join(root, 'Documentation');
+fs.mkdirSync(out, { recursive: true });
+const layout = JSON.parse(fs.readFileSync(path.join(root, 'Documentation/MasterMap-v2/layout.json')));
 const economy = JSON.parse(fs.readFileSync(path.join(root, 'Assets/_Mikrolet/Resources/MikroletEconomy.json')));
 const roundHalfEven = v => { const f = Math.floor(v), d = v - f; return d > .5 ? f + 1 : d < .5 ? f : (f % 2 === 0 ? f : f + 1); };
 // Independent copy of the PRD formula, used to check the fares the game locks at boarding.
@@ -124,7 +126,7 @@ async function main() {
   };
   const stop=async()=>{await keys([' ']);await until(s=>Math.abs(s.speed)<.02,'handbrake');await keys([]);await wait(160);};
   await call('Page.enable');await call('Runtime.enable');await call('Network.enable');
-  await call('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+  await call('Emulation.setDeviceMetricsOverride',{width:characterTest?1280:1440,height:characterTest?720:1000,deviceScaleFactor:1,mobile:false});
   const version=await call('Browser.getVersion');const startTime=Date.now();
   await call('Page.navigate',{url:require('./preview-config.cjs').URL});
   const first=await until(s=>s.mapId==='MasterMap-v2'&&s.scene==='MasterMap','main map loaded',180000);
@@ -136,6 +138,13 @@ async function main() {
   assert.equal(initial.zoneCount,13);assert.equal(initial.vehicleAssetId,'VEH-01');assert.equal(initial.balance,10000);
   assert.equal(initial.passengers.length,21);assert(Math.abs(initial.x-103)<.1&&Math.abs(initial.z-10)<.1);
   checks.mainSceneAnd13Bays=true;
+  if(characterTest){
+    assert.equal(initial.passengerVisualVersion,'characters-v1');
+    assert.equal(new Set(initial.passengers.map(p=>p.archetype)).size,4);
+    assert(initial.passengers.every(p=>p.animation==='Idle'&&p.visible&&Math.abs(p.scaleY-1)<.001));
+    assert(initial.passengers.every(p=>p.visualY>-.05&&p.visualY<.3),'all waiting roots must stand on the ground');
+    checks.charactersReplaceAll21Capsules=true;
+  }
   await evaluate('document.querySelector("canvas").focus()');
   await call('Input.dispatchMouseEvent',{type:'mousePressed',x:720,y:500,button:'left',clickCount:1});
   await call('Input.dispatchMouseEvent',{type:'mouseReleased',x:720,y:500,button:'left',clickCount:1});
@@ -181,8 +190,27 @@ async function main() {
   await keys(['w']);await until(s=>s.speed*3.6>3.5,'moving pickup speed gate');await press('e');await stop();
   assert.equal((await state()).occupied,0);checks.movingPickupRejected=true;
   if((await state()).zone!=='terminal')await driveTo('terminal');
-  for(let i=0;i<8;i++){await press('e',550);assert.equal((await state()).occupied,i+1);}
+  for(let i=0;i<8;i++){
+    await press('e',550);assert.equal((await state()).occupied,i+1);
+    if(characterTest&&i===0){
+      const walking=await until(s=>s.passengers.some(p=>p.state==='Boarding'&&p.animation==='Walk'&&p.visible),'walking to door');
+      const shot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'boarding.png'),Buffer.from(shot.data,'base64'));
+      await press('p');const frozen=await state();await wait(400);const still=await state();
+      const first=frozen.passengers.find(p=>p.state==='Boarding');const next=still.passengers.find(p=>p.id===first.id);
+      assert(dist([first.visualX,first.visualZ],[next.visualX,next.visualZ])<.03,'pause must freeze the pedestrian');
+      await press('p');checks.walkingPausesWithGame=true;
+      const held=await state();await keys(['w']);await wait(400);await keys([]);
+      assert(dist([held.x,held.z],[(await state()).x,(await state()).z])<.03,'van must wait for passengers');
+      checks.vehicleHeldDuringTransfer=true;checks.boardingUsesWalk=true;
+    }
+  }
   await press('e',250);assert.equal((await state()).occupied,8);checks.capacity=true;
+  if(characterTest){
+    const seated=await until(s=>s.passengers.filter(p=>p.state==='Onboard').length===8,'all eight seated',60000);
+    assert(seated.passengers.filter(p=>p.state==='Onboard').every(p=>p.animation==='Sit'&&Math.abs(p.localY-.76)<.015&&Math.abs(Math.abs(p.localX)-.34)<.015&&Math.abs(p.scaleY-1)<.001));
+    checks.eightCharactersSitInCabin=true;
+    const shot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'onboard.png'),Buffer.from(shot.data,'base64'));
+  }
   const fareCheck=s=>{for(const t of s.passengers.filter(t=>t.state==='Onboard'||t.state==='Boarding'))
     assert.equal(t.fare,expectedFare(s.zones,t.pickup,t.destination),'fare for '+t.id);};
   fareCheck(await state());checks.faresFollowConfigFormula=true;
@@ -191,6 +219,7 @@ async function main() {
 
   const lockedFares=new Map();
   async function deliver(destination,completed) {
+    await until(s=>!s.passengers.some(p=>p.state==='Boarding'),'boarding finished before departure',60000);
     const boarded=await state();boarded.passengers.filter(t=>t.state==='Onboard').forEach(t=>lockedFares.set(t.id,t.fare));
     await driveTo(destination);const before=await state();
     const due=before.passengers.filter(t=>t.state==='Onboard'&&t.destination===destination);
@@ -198,6 +227,13 @@ async function main() {
     await press('e',700);const after=await state();
     assert.equal(after.balance,before.balance+due.reduce((sum,t)=>sum+t.fare,0));assert.equal(after.completed,completed);
     journeys.push({pickup:before.passengers.find(t=>t.state==='Onboard')?.pickup,destination,earned:after.balance-before.balance,balance:after.balance,receipts:after.receipts});
+    if(characterTest){
+      assert(after.passengers.some(p=>p.state==='Exiting'),'drop-off must have a visible exit sequence');
+      await press('e',120);assert.equal((await state()).balance,after.balance,'repeat E during exit must not pay twice');
+      checks.repeatedExitPaysOnce=true;
+      const shot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'dropoff-'+destination+'.png'),Buffer.from(shot.data,'base64'));
+    }
+    await until(s=>!s.passengers.some(p=>p.state==='Exiting'),'passengers clear door',60000);
   }
   await deliver('school',8);const afterSchool=(await state()).balance;
   await press('e',650);assert.equal((await state()).occupied,1);fareCheck(await state());
@@ -259,7 +295,8 @@ async function main() {
   await evaluate('localStorage.clear()');
   assert.equal(errors.length,0,'Browser runtime errors: '+JSON.stringify(errors));
   const sorted=fps.filter(Number.isFinite).sort((a,b)=>a-b);
-  const report={result:'passed',mode:'Chrome headless, real keyboard input, graph-routed physical driving; telemetry read only',
+  if(characterTest){assert(sorted[Math.floor(sorted.length*.1)]>=30,'1280x720 driving FPS p10 must reach 30');checks.characterPerformance30Fps=true;}
+  const report={result:'passed',viewport:characterTest?'1280x720 (resize also tested at 1024x768)':'1440x1000',mode:'Chrome headless, real keyboard input, graph-routed physical driving; telemetry read only',
     browser:version.product,loadMs,checks,checkpoints,journeys,final,
     fps:{samples:sorted.length,p10:sorted[Math.floor(sorted.length*.1)],median:sorted[Math.floor(sorted.length*.5)]},errors};
   fs.writeFileSync(path.join(out,'main-map-browser-test.json'),JSON.stringify(report,null,2));

@@ -31,7 +31,7 @@ foreach(var name in names){
   foreach(var r in skinned){var b=limits[r];b.Expand(.0004f);r.localBounds=b;}
   UnityEngine.Object.DestroyImmediate(baked);sharedClips.First(c=>c.name=="Idle").SampleAnimation(visual,0);animator.enabled=true;
   UnityEditor.PrefabUtility.SaveAsPrefabAsset(root,folder+name+".prefab");UnityEngine.Object.DestroyImmediate(root);
- }finally{if(previous.IsValid())set.Invoke(null,new object[]{previous});else clear.Invoke(null,null);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(staging);}
+ }finally{clear.Invoke(null,null);UnityEditor.SceneManagement.EditorSceneManager.ClosePreviewScene(staging);}
 }
 UnityEditor.AssetDatabase.SaveAssets();
 var scene=UnityEngine.SceneManagement.SceneManager.GetActiveScene();return new{prefabs=names,avatar=sharedAvatar.name,controller=controller.name,scene=scene.path,dirty=scene.isDirty};

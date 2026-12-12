@@ -4,6 +4,12 @@ Tanggal: 12 Desember 2026. Branch penyerahan: **`fase-4-aset`**.
 Pengguna memilih UI **B — Angkot Window Decals** dan mengizinkan push branch.
 Dokumen ini menyerahkan hasil aset kepada programmer gameplay.
 
+Integrasi penumpang berikutnya dikerjakan atas permintaan pengguna pada branch
+`fase-4-penumpang`. Lihat [laporan integrasi 4D](../Passengers-Gameplay/README.md)
+untuk 21 karakter, pickup/drop-off, delapan anchor kabin dan pengujian browser.
+Status serta batas pekerjaan aset di bawah menjelaskan penyerahan aset sebelum
+integrasi tersebut.
+
 ## Status penyerahan
 
 | Paket | Status |
