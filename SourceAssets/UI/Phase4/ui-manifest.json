@@ -1,0 +1,868 @@
+{
+    "package":  2,
+    "approvedStyle":  "B",
+    "generator":  "Built-in GPT Images",
+    "artwork":  "Entirely generated raster artwork; no code-drawn UI components",
+    "preparation":  "Crop transparent padding, remove attached white/neon segmentation fringe and tiny detached speckles, resample to required sizes. Original GPT Images PNGs retained.",
+    "borderOrder":  "Named pixel values; Unity spriteBorder is left,bottom,right,top",
+    "assets":  [
+                   {
+                       "id":  "ui_panel",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_panel.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_panel.png",
+                       "width":  512,
+                       "height":  512,
+                       "border":  {
+                                      "left":  128,
+                                      "right":  128,
+                                      "top":  96,
+                                      "bottom":  128
+                                  },
+                       "imageType":  "Sliced",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  159,
+                                           "crop":  [
+                                                        44,
+                                                        54,
+                                                        1166,
+                                                        1167
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  512,
+                                          "height":  512,
+                                          "transparentPixels":  8755,
+                                          "opaquePixels":  1951,
+                                          "centerAlpha":  254,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "03F34135BD9162B0F96DD35C0810A98CE90A49B161EE1285FEBB7C5DC9AE0BB1"
+                   },
+                   {
+                       "id":  "ui_card",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_card.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_card.png",
+                       "width":  512,
+                       "height":  256,
+                       "border":  {
+                                      "left":  96,
+                                      "right":  128,
+                                      "top":  72,
+                                      "bottom":  112
+                                  },
+                       "imageType":  "Sliced",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1774,
+                                           "rawHeight":  887,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        12,
+                                                        91,
+                                                        1750,
+                                                        704
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  512,
+                                          "height":  256,
+                                          "transparentPixels":  7145,
+                                          "opaquePixels":  1423,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "56542342ECE1092A68540CF1CBBB2CAA3EDF403A39811D2C236189D4EB02A48D"
+                   },
+                   {
+                       "id":  "ui_button_normal",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_button_normal.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_button_normal.png",
+                       "width":  512,
+                       "height":  160,
+                       "border":  {
+                                      "left":  112,
+                                      "right":  144,
+                                      "top":  64,
+                                      "bottom":  64
+                                  },
+                       "imageType":  "Sliced",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  2172,
+                                           "rawHeight":  724,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        23,
+                                                        119,
+                                                        2126,
+                                                        483
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  512,
+                                          "height":  160,
+                                          "transparentPixels":  7093,
+                                          "opaquePixels":  1201,
+                                          "centerAlpha":  254,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "A7E9736A6CFEC77415F4ECBB61B370498B3C0246B4B0C27B7E104D0E62800AB1"
+                   },
+                   {
+                       "id":  "ui_button_selected",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_button_selected.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_button_selected.png",
+                       "width":  512,
+                       "height":  160,
+                       "border":  {
+                                      "left":  112,
+                                      "right":  144,
+                                      "top":  64,
+                                      "bottom":  64
+                                  },
+                       "imageType":  "Sliced",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  2172,
+                                           "rawHeight":  724,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        27,
+                                                        138,
+                                                        2117,
+                                                        448
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  512,
+                                          "height":  160,
+                                          "transparentPixels":  8489,
+                                          "opaquePixels":  1191,
+                                          "centerAlpha":  254,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "E8A923FB38927A7F36799A5FF62AC3017174291C00FB381073841D1280A4D103"
+                   },
+                   {
+                       "id":  "ui_button_disabled",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_button_disabled.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_button_disabled.png",
+                       "width":  512,
+                       "height":  160,
+                       "border":  {
+                                      "left":  112,
+                                      "right":  144,
+                                      "top":  64,
+                                      "bottom":  64
+                                  },
+                       "imageType":  "Sliced",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  2172,
+                                           "rawHeight":  724,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        15,
+                                                        107,
+                                                        2141,
+                                                        507
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  512,
+                                          "height":  160,
+                                          "transparentPixels":  8329,
+                                          "opaquePixels":  1172,
+                                          "centerAlpha":  254,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "787A2604C931E7E9D92DF0D27ABAD5EF1EDD01B603B2786F43BE9BC4E12139BC"
+                   },
+                   {
+                       "id":  "ui_keycap",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_keycap.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_keycap.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  24,
+                                      "right":  24,
+                                      "top":  24,
+                                      "bottom":  24
+                                  },
+                       "imageType":  "Sliced",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  243,
+                                           "crop":  [
+                                                        51,
+                                                        60,
+                                                        1150,
+                                                        1148
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  1792,
+                                          "opaquePixels":  444,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "F16AB24A28424F1090ABF33DDFD8332CF0F8D2723B4AC88B166DD95860597B24"
+                   },
+                   {
+                       "id":  "ui_gauge_frame",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_gauge_frame.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_gauge_frame.png",
+                       "width":  512,
+                       "height":  96,
+                       "border":  {
+                                      "left":  40,
+                                      "right":  40,
+                                      "top":  28,
+                                      "bottom":  28
+                                  },
+                       "imageType":  "Sliced",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  2172,
+                                           "rawHeight":  724,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        32,
+                                                        224,
+                                                        2108,
+                                                        277
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  512,
+                                          "height":  96,
+                                          "transparentPixels":  5948,
+                                          "opaquePixels":  1088,
+                                          "centerAlpha":  254,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "53689B9BBAF2C24B6F4898DB61610A36D7B0491BEECAA6739D7987A281AC78D7"
+                   },
+                   {
+                       "id":  "ui_gauge_fill",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_gauge_fill.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_gauge_fill.png",
+                       "width":  512,
+                       "height":  96,
+                       "border":  {
+                                      "left":  24,
+                                      "right":  24,
+                                      "top":  24,
+                                      "bottom":  24
+                                  },
+                       "imageType":  "Sliced",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  2172,
+                                           "rawHeight":  724,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        26,
+                                                        225,
+                                                        2121,
+                                                        279
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  512,
+                                          "height":  96,
+                                          "transparentPixels":  5974,
+                                          "opaquePixels":  1097,
+                                          "centerAlpha":  254,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "56FFB5D9735F9F511EA058DB9CB351C913AF3ECD7EF48780D2DA58CE39C582E7"
+                   },
+                   {
+                       "id":  "ui_minimap_frame",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_minimap_frame.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_minimap_frame.png",
+                       "width":  1024,
+                       "height":  1024,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        30,
+                                                        21,
+                                                        1175,
+                                                        1208
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  1024,
+                                          "height":  1024,
+                                          "transparentPixels":  936678,
+                                          "opaquePixels":  4180,
+                                          "centerAlpha":  0,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "F64CF32E12B9735F5F331BD6B5D37A6A45253A4C9886D6CD464FCDCEA0135F9A"
+                   },
+                   {
+                       "id":  "ui_bigmap_frame",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/ui_bigmap_frame.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/ui_bigmap_frame.png",
+                       "width":  2048,
+                       "height":  1152,
+                       "border":  {
+                                      "left":  192,
+                                      "right":  224,
+                                      "top":  192,
+                                      "bottom":  192
+                                  },
+                       "imageType":  "Sliced",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1672,
+                                           "rawHeight":  941,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        33,
+                                                        45,
+                                                        1606,
+                                                        852
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  2048,
+                                          "height":  1152,
+                                          "transparentPixels":  2104260,
+                                          "opaquePixels":  10179,
+                                          "centerAlpha":  0,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "FC92C9BF4DF01167BFCD719FC5CF1EE6C1888138A27F73972869B7941D92D41E"
+                   },
+                   {
+                       "id":  "icon_player",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_player.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_player.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        86,
+                                                        70,
+                                                        1072,
+                                                        1121
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  8681,
+                                          "opaquePixels":  365,
+                                          "centerAlpha":  254,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "77A1BA77B18ACE953437B182B93DBB56ABD0F51EFD680F41C61DD7B8325362B7"
+                   },
+                   {
+                       "id":  "icon_stop",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_stop.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_stop.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        24,
+                                                        47,
+                                                        1186,
+                                                        1173
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  4922,
+                                          "opaquePixels":  359,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "C94F5E4299945296D305C660E604FA37468713DB393F6DC390594C20A2ECEB12"
+                   },
+                   {
+                       "id":  "icon_destination",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_destination.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_destination.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        21,
+                                                        42,
+                                                        1193,
+                                                        1182
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  4858,
+                                          "opaquePixels":  356,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "C6A4067D697F3701D70488909171A67FB68417BF8C8DFC9C9961D22A5EF16778"
+                   },
+                   {
+                       "id":  "icon_garage",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_garage.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_garage.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        32,
+                                                        53,
+                                                        1172,
+                                                        1164
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  4818,
+                                          "opaquePixels":  363,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "AC9B5928B4ED2653B4F218165FEB69B54138936BC8F6C5957ADC694BC119DC69"
+                   },
+                   {
+                       "id":  "icon_workshop",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_workshop.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_workshop.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        27,
+                                                        44,
+                                                        1187,
+                                                        1179
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  4771,
+                                          "opaquePixels":  357,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "C424E51405F796759C910D1AD825616D8051C0C68524BAF06A070A957B66D4CD"
+                   },
+                   {
+                       "id":  "icon_fuel",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_fuel.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_fuel.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        45,
+                                                        63,
+                                                        1155,
+                                                        1148
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  4831,
+                                          "opaquePixels":  351,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "4771F0F8E27FDEAB747F290FD2D224613688DA45E4B7B765D22638FDDAB16D26"
+                   },
+                   {
+                       "id":  "icon_recovery",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_recovery.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_recovery.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        41,
+                                                        58,
+                                                        1158,
+                                                        1156
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  4825,
+                                          "opaquePixels":  350,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "6635E05E6341F3AE801E2B195960E8584314134200F82BE63D28DE3577661E12"
+                   },
+                   {
+                       "id":  "icon_money",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_money.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_money.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        85,
+                                                        165,
+                                                        1063,
+                                                        897
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  6867,
+                                          "opaquePixels":  354,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "E006751608CE91C20270797615786BBC88D74CA0FF8FE6F23912629D2F46A173"
+                   },
+                   {
+                       "id":  "icon_passenger",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_passenger.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_passenger.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        43,
+                                                        332,
+                                                        1168,
+                                                        648
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  11559,
+                                          "opaquePixels":  611,
+                                          "centerAlpha":  169,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "4F40A237488B00C7C100F7AF4CD1320EDE91DA3F0EBFDC2E36F4BEBA940D0DD3"
+                   },
+                   {
+                       "id":  "icon_fuel_level",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_fuel_level.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_fuel_level.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        144,
+                                                        97,
+                                                        1012,
+                                                        1086
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  8066,
+                                          "opaquePixels":  974,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "688F174A695A9558A37CB228FDA6BCA29A4E0BCC81022F3F7DE9C09D8A5BC459"
+                   },
+                   {
+                       "id":  "icon_condition",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_condition.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_condition.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        63,
+                                                        80,
+                                                        1137,
+                                                        1126
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  11776,
+                                          "opaquePixels":  436,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "DB10A6B105FF1CFDCB98AD9215648591E0A36A781151FDBAF54E94384CF28439"
+                   },
+                   {
+                       "id":  "icon_warning",
+                       "path":  "Assets/_Mikrolet/Art/UI/Phase4/icon_warning.png",
+                       "source":  "SourceAssets/UI/Phase4/Generated-B/icon_warning.png",
+                       "width":  128,
+                       "height":  128,
+                       "border":  {
+                                      "left":  0,
+                                      "right":  0,
+                                      "top":  0,
+                                      "bottom":  0
+                                  },
+                       "imageType":  "Simple",
+                       "pixelsPerUnit":  100,
+                       "filterMode":  "Bilinear",
+                       "mipmaps":  false,
+                       "compression":  "Uncompressed",
+                       "preparation":  {
+                                           "rawWidth":  1254,
+                                           "rawHeight":  1254,
+                                           "fringePixelsRemoved":  0,
+                                           "crop":  [
+                                                        33,
+                                                        123,
+                                                        1179,
+                                                        1044
+                                                    ]
+                                       },
+                       "validation":  {
+                                          "width":  128,
+                                          "height":  128,
+                                          "transparentPixels":  7726,
+                                          "opaquePixels":  338,
+                                          "centerAlpha":  253,
+                                          "nearWhiteEdgePixels":  0,
+                                          "passed":  true
+                                      },
+                       "sha256":  "774D2314EA3D9FB661432B68996B9911393F76F86567B519328DD80D477EAD42"
+                   }
+               ]
+}

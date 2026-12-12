@@ -1,0 +1,294 @@
+{
+  "result": "passed",
+  "spriteCount": 22,
+  "activeScene": "Assets/_Mikrolet/Scenes/MasterMap.unity",
+  "assets": [
+    {
+      "id": "ui_panel",
+      "passed": true,
+      "width": 512.0,
+      "height": 512.0,
+      "spriteBorderLTRB": [
+        128.0,
+        128.0,
+        96.0,
+        128.0
+      ],
+      "guid": "0ddd8a5cc3fe32b4ab4365d9b5deb6aa"
+    },
+    {
+      "id": "ui_card",
+      "passed": true,
+      "width": 512.0,
+      "height": 256.0,
+      "spriteBorderLTRB": [
+        96.0,
+        128.0,
+        72.0,
+        112.0
+      ],
+      "guid": "6fb1ece8180b0aa45930297459095148"
+    },
+    {
+      "id": "ui_button_normal",
+      "passed": true,
+      "width": 512.0,
+      "height": 160.0,
+      "spriteBorderLTRB": [
+        112.0,
+        144.0,
+        64.0,
+        64.0
+      ],
+      "guid": "ea2ead100d62d6840ac9864d6b71dfd1"
+    },
+    {
+      "id": "ui_button_selected",
+      "passed": true,
+      "width": 512.0,
+      "height": 160.0,
+      "spriteBorderLTRB": [
+        112.0,
+        144.0,
+        64.0,
+        64.0
+      ],
+      "guid": "3f25c2028b72b254aa8b9773e71d80f0"
+    },
+    {
+      "id": "ui_button_disabled",
+      "passed": true,
+      "width": 512.0,
+      "height": 160.0,
+      "spriteBorderLTRB": [
+        112.0,
+        144.0,
+        64.0,
+        64.0
+      ],
+      "guid": "31b226e9dee0d8e488885813ec3e84bb"
+    },
+    {
+      "id": "ui_keycap",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        24.0,
+        24.0,
+        24.0,
+        24.0
+      ],
+      "guid": "c82538f23b07b834280bde800eafa237"
+    },
+    {
+      "id": "ui_gauge_frame",
+      "passed": true,
+      "width": 512.0,
+      "height": 96.0,
+      "spriteBorderLTRB": [
+        40.0,
+        40.0,
+        28.0,
+        28.0
+      ],
+      "guid": "9cd6a783877f438449ada1686a7f1306"
+    },
+    {
+      "id": "ui_gauge_fill",
+      "passed": true,
+      "width": 512.0,
+      "height": 96.0,
+      "spriteBorderLTRB": [
+        24.0,
+        24.0,
+        24.0,
+        24.0
+      ],
+      "guid": "de4b406c40e742d48addddfb1a7b5dfe"
+    },
+    {
+      "id": "ui_minimap_frame",
+      "passed": true,
+      "width": 1024.0,
+      "height": 1024.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "3610e697c64284f4e82e1ee9c749bdb5"
+    },
+    {
+      "id": "ui_bigmap_frame",
+      "passed": true,
+      "width": 2048.0,
+      "height": 1152.0,
+      "spriteBorderLTRB": [
+        192.0,
+        224.0,
+        192.0,
+        192.0
+      ],
+      "guid": "137d9461ac4cc7145ad1a04e93ad73b5"
+    },
+    {
+      "id": "icon_player",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "d881419494809f6428da24089216d3a7"
+    },
+    {
+      "id": "icon_stop",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "8bc55713564c7c841acfa089ccac0527"
+    },
+    {
+      "id": "icon_destination",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "ae19b0872f9ed61448c7768a932096bc"
+    },
+    {
+      "id": "icon_garage",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "9fab0eb1ebab43e4a8e65984c9851752"
+    },
+    {
+      "id": "icon_workshop",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "cf16e978d0ebe374d9a65a029de9d36c"
+    },
+    {
+      "id": "icon_fuel",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "e8e5325bb9559954d9f6164c60e5548d"
+    },
+    {
+      "id": "icon_recovery",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "184945d397292d643b8151134e560f0d"
+    },
+    {
+      "id": "icon_money",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "5419e1ed0163bc24dbf7e5a50eb92fd5"
+    },
+    {
+      "id": "icon_passenger",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "b4f145fee00b4714a9b922db9ddc6acf"
+    },
+    {
+      "id": "icon_fuel_level",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "f0072fc3e5566ce4494eea6dbd772114"
+    },
+    {
+      "id": "icon_condition",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "018d21de125cb7b44a7d45f61e8ee64a"
+    },
+    {
+      "id": "icon_warning",
+      "passed": true,
+      "width": 128.0,
+      "height": 128.0,
+      "spriteBorderLTRB": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "guid": "3792aa0b4337bff488bb308923ba9259"
+    }
+  ],
+  "scope": "Asset import only; no gameplay code, scene or player prefab changes"
+}

@@ -17,7 +17,7 @@ Branch kerja: `fase-4-aset`. Tidak melakukan push.
   collider dan penempatan scene bukan bagian langkah perapian Paket 0 ini;
   tidak ada perbandingan Unity baru dengan mobil pemain pada langkah ini.
 
-## Paket 1 — menunggu pilihan pengguna
+## Paket 1 — B disetujui pengguna
 
 Dua gambar layar bermain dibuat dengan **built-in GPT Images**, tanpa CLI
 fallback, SVG, UI kode atau render Blender. Ini mockup persetujuan gaya, bukan
@@ -38,9 +38,9 @@ bahasa Inggris dan perbedaan struktur antara A/B.
 - [Mockup B](../../SourceAssets/UI/Phase4/style-b-window-decals.png)
 - [Prompt lengkap keduanya](../../SourceAssets/UI/Phase4/prompts.json)
 
-Keduanya beresolusi native 1672 × 941, rasio mendekati 16:9. Ukuran sprite,
-transparansi asli, 9-slice, pembuktian ikon 24 px, dan kesesuaian terhadap data
-minimap aktual belum dikerjakan: semuanya termasuk Paket 2 setelah pemilihan.
+Keduanya beresolusi native 1672 × 941, rasio mendekati 16:9. Keduanya merupakan
+mockup Paket 1; sprite final, transparansi dan bukti 24 px kini tersedia pada
+Paket 2. Integrasi terhadap data minimap aktual tetap tugas programmer.
 Tidak ada mesh/material 3D pada deliverable Paket 1; setiap pilihan satu PNG.
 
 ## Pemeriksaan Unity
@@ -48,7 +48,10 @@ Tidak ada mesh/material 3D pada deliverable Paket 1; setiap pilihan satu PNG.
 Pembacaan Console Unity melalui MCP setelah penyimpanan mockup: **0 error**.
 Tidak mengubah Scripts, Editor, Scenes, Resources, prefab pemain, UserDrop atau
 isi sumber References. Mockup belum diimpor sebagai Sprite; tujuannya hanya
-persetujuan gaya. Paket 2–5 belum dimulai.
+persetujuan gaya. Validasi Sprite hasil Paket 2 dicatat terpisah pada
+`ui-unity-validation.json`.
 
-Sesuai `Documentation/PROMPT-CODEX-ASET-FASE-4.md`, pekerjaan berhenti setelah
-dua pilihan Paket 1 ditunjukkan, menunggu pengguna memilih gaya berikutnya.
+Pengguna sudah memilih B. Paket 2 disiapkan berdasarkan pilihan tersebut:
+lihat [laporan UI final](PACKAGE-2-UI.md), [perbandingan ikon 24 px](icons-24px-comparison.png),
+dan [review komponen](ui-components-review.png). Paket 2 berhenti untuk review;
+Paket 3–5 belum dimulai.
