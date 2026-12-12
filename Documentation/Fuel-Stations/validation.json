@@ -1,0 +1,172 @@
+{
+  "result": "passed",
+  "module_count": 21,
+  "total_library_triangles": 16172,
+  "maximum_module_triangles": 3320,
+  "modules": [
+    {
+      "id": "FUEL_AirWaterPoint",
+      "triangles": 388,
+      "vertices": 208,
+      "uv": true
+    },
+    {
+      "id": "FUEL_Bollard_1m",
+      "triangles": 176,
+      "vertices": 96,
+      "uv": true
+    },
+    {
+      "id": "FUEL_BottleRack_2m",
+      "triangles": 3320,
+      "vertices": 1840,
+      "uv": true
+    },
+    {
+      "id": "FUEL_CanopyColumn_4m",
+      "triangles": 460,
+      "vertices": 248,
+      "uv": true
+    },
+    {
+      "id": "FUEL_CanopyFascia_4m",
+      "triangles": 44,
+      "vertices": 24,
+      "uv": true
+    },
+    {
+      "id": "FUEL_CanopyTile_4m",
+      "triangles": 220,
+      "vertices": 120,
+      "uv": true
+    },
+    {
+      "id": "FUEL_CurbCorner_90deg",
+      "triangles": 264,
+      "vertices": 144,
+      "uv": true
+    },
+    {
+      "id": "FUEL_CurbStraight_2m",
+      "triangles": 176,
+      "vertices": 96,
+      "uv": true
+    },
+    {
+      "id": "FUEL_EntrySign",
+      "triangles": 448,
+      "vertices": 372,
+      "uv": true
+    },
+    {
+      "id": "FUEL_ExtinguisherCabinet",
+      "triangles": 236,
+      "vertices": 128,
+      "uv": true
+    },
+    {
+      "id": "FUEL_ForecourtTile_4m",
+      "triangles": 12,
+      "vertices": 8,
+      "uv": true
+    },
+    {
+      "id": "FUEL_KioskShell_3x2m",
+      "triangles": 888,
+      "vertices": 696,
+      "uv": true
+    },
+    {
+      "id": "FUEL_MiniDispenser",
+      "triangles": 1052,
+      "vertices": 748,
+      "uv": true
+    },
+    {
+      "id": "FUEL_PricePylon_4m",
+      "triangles": 1120,
+      "vertices": 1004,
+      "uv": true
+    },
+    {
+      "id": "FUEL_PumpIsland_3m",
+      "triangles": 660,
+      "vertices": 360,
+      "uv": true
+    },
+    {
+      "id": "FUEL_SandBucket",
+      "triangles": 164,
+      "vertices": 88,
+      "uv": true
+    },
+    {
+      "id": "FUEL_SellerShelter_3m",
+      "triangles": 2472,
+      "vertices": 1692,
+      "uv": true
+    },
+    {
+      "id": "FUEL_Shop_6x4m",
+      "triangles": 1120,
+      "vertices": 888,
+      "uv": true
+    },
+    {
+      "id": "FUEL_SpeedHump_4m",
+      "triangles": 352,
+      "vertices": 192,
+      "uv": true
+    },
+    {
+      "id": "FUEL_StandardDispenser",
+      "triangles": 1180,
+      "vertices": 872,
+      "uv": true
+    },
+    {
+      "id": "FUEL_TwinDispenser",
+      "triangles": 1420,
+      "vertices": 1000,
+      "uv": true
+    }
+  ],
+  "fbx_roundtrip": [
+    {
+      "file": "ASM_Fuel_Large.fbx",
+      "mesh_count": 62,
+      "dimensions_metres": [
+        20.0,
+        16.489999771118164,
+        5.200002312660217
+      ]
+    },
+    {
+      "file": "ASM_Fuel_Retail.fbx",
+      "mesh_count": 4,
+      "dimensions_metres": [
+        3.3200000524520874,
+        1.4200002551078796,
+        2.689269181530605
+      ]
+    },
+    {
+      "file": "ASM_Fuel_Small.fbx",
+      "mesh_count": 14,
+      "dimensions_metres": [
+        12.0,
+        8.0,
+        4.520000547170639
+      ]
+    }
+  ],
+  "checks": [
+    "finite vertices",
+    "positive face area",
+    "UV per module",
+    "unit scale / local origin",
+    "maximum 6000 triangles per module",
+    "all individual exports exist",
+    "three assembly FBX imports"
+  ]
+}

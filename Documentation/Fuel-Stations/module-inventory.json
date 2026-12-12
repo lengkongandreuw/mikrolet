@@ -1,0 +1,641 @@
+{
+  "reference": "FUEL-01 user image",
+  "units": "metres",
+  "module_count": 21,
+  "modules": [
+    {
+      "id": "FUEL_BottleRack_2m",
+      "reference": "FUEL-01",
+      "description": "Two-tier timber rack with sixteen opaque stylized bottled-fuel containers",
+      "triangles": 3320,
+      "materials": 5,
+      "bounds_min": [
+        -1.0499999523162842,
+        -0.4000000059604645,
+        0.0
+      ],
+      "bounds_max": [
+        1.0499999523162842,
+        0.4000000059604645,
+        1.559999942779541
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_SellerShelter_3m",
+      "reference": "FUEL-01",
+      "description": "Timber shelter, diagonal braces and corrugated patched sheet roof",
+      "triangles": 2472,
+      "materials": 5,
+      "bounds_min": [
+        -1.5,
+        -0.7099999189376831,
+        0.0
+      ],
+      "bounds_max": [
+        1.5,
+        0.7099999189376831,
+        2.6892690658569336
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_MiniDispenser",
+      "reference": "FUEL-01",
+      "description": "Fuel dispenser with modeled screen, nozzles, hoses and shared matte materials",
+      "triangles": 1052,
+      "materials": 8,
+      "bounds_min": [
+        -0.6198626756668091,
+        -0.4675000011920929,
+        0.0
+      ],
+      "bounds_max": [
+        0.4399999976158142,
+        0.375,
+        1.850000023841858
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "service_front": [
+          0,
+          -1.2,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_StandardDispenser",
+      "reference": "FUEL-01",
+      "description": "Fuel dispenser with modeled screen, nozzles, hoses and shared matte materials",
+      "triangles": 1180,
+      "materials": 8,
+      "bounds_min": [
+        -0.6198626756668091,
+        -0.4675000011920929,
+        0.0
+      ],
+      "bounds_max": [
+        0.4399999976158142,
+        0.375,
+        1.850000023841858
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "service_front": [
+          0,
+          -1.2,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_TwinDispenser",
+      "reference": "FUEL-01",
+      "description": "Fuel dispenser with modeled screen, nozzles, hoses and shared matte materials",
+      "triangles": 1420,
+      "materials": 8,
+      "bounds_min": [
+        -0.8698626756668091,
+        -0.4675000011920929,
+        0.0
+      ],
+      "bounds_max": [
+        0.8698626756668091,
+        0.375,
+        2.4499998092651367
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "service_front": [
+          0,
+          -1.2,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_CanopyColumn_4m",
+      "reference": "FUEL-01",
+      "description": "Blue structural support with separate protective low rail",
+      "triangles": 460,
+      "materials": 5,
+      "bounds_min": [
+        -0.550000011920929,
+        -0.550000011920929,
+        0.0
+      ],
+      "bounds_max": [
+        0.550000011920929,
+        0.550000011920929,
+        4.62000036239624
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "roof": [
+          0,
+          0,
+          4.6
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_CanopyTile_4m",
+      "reference": "FUEL-01",
+      "description": "4 m roof bay; underside light strips; roof surface sits on 4.6 m column anchor",
+      "triangles": 220,
+      "materials": 3,
+      "bounds_min": [
+        -2.0,
+        -2.0,
+        -0.04000000283122063
+      ],
+      "bounds_max": [
+        2.0,
+        2.0,
+        0.1599999964237213
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "west": [
+          -2,
+          0,
+          0
+        ],
+        "east": [
+          2,
+          0,
+          0
+        ],
+        "north": [
+          0,
+          2,
+          0
+        ],
+        "south": [
+          0,
+          -2,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_CanopyFascia_4m",
+      "reference": "FUEL-01",
+      "description": "Separate red perimeter fascia; omit on interior tile seams",
+      "triangles": 44,
+      "materials": 1,
+      "bounds_min": [
+        -2.0,
+        -0.07000000029802322,
+        0.04999999701976776
+      ],
+      "bounds_max": [
+        2.0,
+        0.07000000029802322,
+        0.4300000071525574
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_KioskShell_3x2m",
+      "reference": "FUEL-01",
+      "description": "Open-front small fuel kiosk; dispenser remains a separate module",
+      "triangles": 888,
+      "materials": 4,
+      "bounds_min": [
+        -1.625,
+        -1.8949999809265137,
+        0.0
+      ],
+      "bounds_max": [
+        1.625,
+        1.350000023841858,
+        2.890000104904175
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_Shop_6x4m",
+      "reference": "FUEL-01",
+      "description": "Large station convenience-store shell; opaque toy glass, geometric lettering",
+      "triangles": 1120,
+      "materials": 6,
+      "bounds_min": [
+        -3.1500000953674316,
+        -2.2314999103546143,
+        0.0
+      ],
+      "bounds_max": [
+        3.1500000953674316,
+        2.125,
+        3.625
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_PricePylon_4m",
+      "reference": "FUEL-01",
+      "description": "Freestanding price board; geometric placeholder grade labels, no real branding",
+      "triangles": 1120,
+      "materials": 5,
+      "bounds_min": [
+        -0.6000000238418579,
+        -0.32499998807907104,
+        0.0
+      ],
+      "bounds_max": [
+        0.6000000238418579,
+        0.32499998807907104,
+        4.349999904632568
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_EntrySign",
+      "reference": "FUEL-01",
+      "description": "Small entry wayfinding sign",
+      "triangles": 448,
+      "materials": 3,
+      "bounds_min": [
+        -0.5,
+        -0.1599999964237213,
+        0.0
+      ],
+      "bounds_max": [
+        0.5,
+        0.1599999964237213,
+        1.649999976158142
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_AirWaterPoint",
+      "reference": "FUEL-01",
+      "description": "Tyre pressure gauge, coiled hose and water tap",
+      "triangles": 388,
+      "materials": 5,
+      "bounds_min": [
+        -0.42500001192092896,
+        -0.25,
+        0.0
+      ],
+      "bounds_max": [
+        0.5406448245048523,
+        0.25,
+        1.7799999713897705
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_ExtinguisherCabinet",
+      "reference": "FUEL-01",
+      "description": "Open safety cabinet with extinguisher and discharge hose",
+      "triangles": 236,
+      "materials": 3,
+      "bounds_min": [
+        -0.23999999463558197,
+        -0.21894121170043945,
+        0.0
+      ],
+      "bounds_max": [
+        0.23999999463558197,
+        0.2199999988079071,
+        1.100000023841858
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_SandBucket",
+      "reference": "FUEL-01",
+      "description": "Safety sand bucket with modeled handle",
+      "triangles": 164,
+      "materials": 3,
+      "bounds_min": [
+        -0.18000000715255737,
+        -0.17548702657222748,
+        0.030000001192092896
+      ],
+      "bounds_max": [
+        0.18000000715255737,
+        0.17548702657222748,
+        0.7708655595779419
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_Bollard_1m",
+      "reference": "FUEL-01",
+      "description": "Striped pump island protection bollard",
+      "triangles": 176,
+      "materials": 2,
+      "bounds_min": [
+        -0.07699999958276749,
+        -0.07699999958276749,
+        0.0
+      ],
+      "bounds_max": [
+        0.07699999958276749,
+        0.07699999958276749,
+        1.0
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_CurbStraight_2m",
+      "reference": "FUEL-01",
+      "description": "Two-metre alternating red and white curb",
+      "triangles": 176,
+      "materials": 2,
+      "bounds_min": [
+        -1.0,
+        -0.15000000596046448,
+        0.0
+      ],
+      "bounds_max": [
+        1.0,
+        0.15000000596046448,
+        0.23999999463558197
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "start": [
+          -1,
+          0,
+          0
+        ],
+        "end": [
+          1,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_CurbCorner_90deg",
+      "reference": "FUEL-01",
+      "description": "Rounded quarter-turn curb; pairs with straight curb modules",
+      "triangles": 264,
+      "materials": 2,
+      "bounds_min": [
+        0.03887264430522919,
+        -0.15000000596046448,
+        0.0
+      ],
+      "bounds_max": [
+        0.9161745309829712,
+        0.9161745309829712,
+        0.23999999463558197
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_SpeedHump_4m",
+      "reference": "FUEL-01",
+      "description": "Low yellow and black forecourt speed hump",
+      "triangles": 352,
+      "materials": 2,
+      "bounds_min": [
+        -1.9950000047683716,
+        -0.23999999463558197,
+        0.0
+      ],
+      "bounds_max": [
+        1.9950000047683716,
+        0.23999999463558197,
+        0.14000000059604645
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_PumpIsland_3m",
+      "reference": "FUEL-01",
+      "description": "Raised pump island with striped border; dispenser and bollards are separate",
+      "triangles": 660,
+      "materials": 3,
+      "bounds_min": [
+        -1.7000000476837158,
+        -0.6599999666213989,
+        0.0
+      ],
+      "bounds_max": [
+        1.7000000476837158,
+        0.6599999666213989,
+        0.23999999463558197
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ]
+      },
+      "uv_layers": 1
+    },
+    {
+      "id": "FUEL_ForecourtTile_4m",
+      "reference": "FUEL-01",
+      "description": "Four-metre ground tile; top at zero, flush shared-grid edges",
+      "triangles": 12,
+      "materials": 1,
+      "bounds_min": [
+        -2.0,
+        -2.0,
+        -0.1599999964237213
+      ],
+      "bounds_max": [
+        2.0,
+        2.0,
+        0.0
+      ],
+      "anchors_blender_xyz": {
+        "origin": [
+          0,
+          0,
+          0
+        ],
+        "east": [
+          4,
+          0,
+          0
+        ],
+        "north": [
+          0,
+          4,
+          0
+        ]
+      },
+      "uv_layers": 1
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "ASM_Fuel_Retail",
+      "grade": "retail",
+      "bounds_min": [
+        -1.6399999856948853,
+        -0.7099999189376831,
+        0.0
+      ],
+      "bounds_max": [
+        1.6800000667572021,
+        0.7099999189376831,
+        2.6892690658569336
+      ],
+      "modules": 4
+    },
+    {
+      "id": "ASM_Fuel_Small",
+      "grade": "small",
+      "bounds_min": [
+        -6.0,
+        -4.0,
+        -0.17000000178813934
+      ],
+      "bounds_max": [
+        6.0,
+        4.0,
+        4.349999904632568
+      ],
+      "modules": 14
+    },
+    {
+      "id": "ASM_Fuel_Large",
+      "grade": "large",
+      "bounds_min": [
+        -10.0,
+        -6.239999771118164,
+        -0.17000000178813934
+      ],
+      "bounds_max": [
+        10.0,
+        10.25,
+        5.029999732971191
+      ],
+      "modules": 62
+    }
+  ],
+  "finish": "Matte shared palette; opaque bottles and glass; modeled detail and generic English text; no final brand logo",
+  "anchors": "Blender XYZ, metres; +Z up, -Y service front; export FBX -Z forward +Y up"
+}
