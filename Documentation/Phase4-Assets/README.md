@@ -1,6 +1,7 @@
 # Aset Fase 4 — Paket 0 dan pilihan gaya UI
 
-Branch kerja: `fase-4-aset`. Tidak melakukan push.
+Branch kerja: `fase-4-aset`. Pengguna telah mengizinkan push untuk penyerahan.
+Panduan penerima: [Handover aset Fase 4](HANDOVER-FASE-4-ASET.md).
 
 ## Paket 0 — selesai
 
