@@ -65,7 +65,7 @@ Hasil tes tiga perjalanan: Terminal → Sekolah 8 penumpang **Rp18.400**, Sekola
 
 - UI garasi masih fungsional bergaya bengkel sederhana (dibuat lewat kode). Sesuai README, UI final dibuat dengan GPT Images. Itu langkah berikutnya: satu contoh desain garasi dibuat untuk Anda setujui dulu.
 - BBM dan servis belum memengaruhi permainan (PRD: setelah core loop lolos, di Fase 4). Kondisi tetap 80%.
-- Harga velg dan bumper cukup mahal dibanding tarif awal. Pemain perlu sekitar 10 perjalanan untuk velg pertama. Angkanya bisa diubah di file konfigurasi setelah playtest.
+- Dalam tes, 3 perjalanan (10 penumpang) menghasilkan Rp27.900, jadi velg pertama (Rp35.000) terjangkau setelah sekitar 3 perjalanan. Angkanya bisa diubah di file konfigurasi setelah playtest.
 
 ## Keputusan yang diminta
 

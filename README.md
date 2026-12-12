@@ -36,7 +36,7 @@ To test this build on a running local server, set `MIKROLET_TEST_PHASE=2` and ru
 
 ## Swappable parts
 
-Press **1** to cycle wheels (stock, sport, retro) and **2** to cycle the front bumper (stock, classic, sport). Parts are modeled in Blender by `Tools/Make-Parts-VEH01.py` (run after `Prepare-Vehicle-VEH01.py`); it also separates the stock front bumper from the body. Unity wiring is in `Assets/_Mikrolet/Editor/VehiclePartsSetup.cs`. Swapping only toggles visuals, so the collider and driving rules do not change.
+In the main map, parts are bought and fitted in the garage. In the Phase 2 scene only, **1** cycles wheels (stock, sport, retro) and **2** cycles the front bumper (stock, classic, sport). Parts are modeled in Blender by `Tools/Make-Parts-VEH01.py` (run after `Prepare-Vehicle-VEH01.py`); it also separates the stock front bumper from the body. Unity wiring is in `Assets/_Mikrolet/Editor/VehiclePartsSetup.cs`. Swapping only toggles visuals, so the collider and driving rules do not change.
 
 ## Driving and passenger prototype
 
@@ -46,7 +46,7 @@ The main map has 10 districts, 52 buildings, 13 passenger bays and 21 passenger 
 
 The placeholder minivan uses a kinematic Rigidbody, swept box checks against obstacle blocks, fixed upright orientation, and bounded movement. These are prototype arcade controls, not production wheel physics. Recovery preserves passengers, balance and receipts. Every valid completed passenger trip credits its fare once; an independent ledger also rejects duplicate trip IDs. Passengers transition through Waiting → Boarding → Onboard → Exiting → Despawned.
 
-Balances and passenger state are in memory for Phase 1. Reload starts a fresh session at Rp10,000; persistent save/load and garage customization belong to Phase 3. HUD is English diagnostic text, not the final GPT Images workshop UI.
+In the Phase 1 and 2 scenes, balances are in memory and a reload starts again at Rp10,000. The main map saves progress (see Phase 3 above); passengers still reset on reload. HUD is English diagnostic text, not the final GPT Images workshop UI.
 
 `node Tools/Phase1-Browser-Test.cjs` runs the three journeys with real browser keyboard events and read-only gameplay telemetry. It also checks moving pickup rejection, steering, full capacity, unique seats, wrong destination, pause, recovery, repeated interaction, resize and scene reload. `PhaseOneChecks.Run` validates transaction/state invariants before every Phase 1 Web build.
 
@@ -73,6 +73,8 @@ World references and the supplied base character are archived in `SourceAssets/W
 4. Ten-complex world following MAP-01, content, traffic and recovery systems.
 5. Audio, final UI and first-session playtesting.
 6. Browser optimization, regression checks and release.
+
+Remaining Phase 4 work is specified in `Documentation/PROMPT-FASE-4.md`.
 
 Complete and review one phase before proceeding. Phase 0 does not demonstrate final visual quality, production performance or a completed game.
 
