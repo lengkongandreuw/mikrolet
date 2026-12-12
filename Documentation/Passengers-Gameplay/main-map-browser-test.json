@@ -3,12 +3,15 @@
   "viewport": "1280x720 (resize also tested at 1024x768)",
   "mode": "Chrome headless, real keyboard input, graph-routed physical driving; telemetry read only",
   "browser": "Chrome/159.0.8154.58",
-  "loadMs": 4718,
+  "loadMs": 4990,
   "checks": {
     "mainSceneAnd13Bays": true,
     "charactersReplaceAll21Capsules": true,
     "noFreePartsOutsideGarage": true,
     "drivingBeyondLegacyBounds": true,
+    "hudShowsRealState": true,
+    "cityMapPositionsAndInput": true,
+    "promptAtStop": true,
     "movingPickupRejected": true,
     "walkingPausesWithGame": true,
     "vehicleHeldDuringTransfer": true,
@@ -16,6 +19,7 @@
     "capacity": true,
     "eightCharactersSitInCabin": true,
     "faresFollowConfigFormula": true,
+    "destinationOnBothMaps": true,
     "pause": true,
     "repeatedExitPaysOnce": true,
     "repeatedInteraction": true,
@@ -37,37 +41,37 @@
   "checkpoints": [
     {
       "id": "terminal",
-      "x": 80.8411865234375,
-      "z": -32.93567657470703,
-      "seconds": 9.196,
+      "x": 80.7923812866211,
+      "z": -32.90446472167969,
+      "seconds": 9.621,
       "collisionStops": 0
     },
     {
       "id": "school",
-      "x": 139.98629760742188,
-      "z": -61.59760665893555,
-      "seconds": 20.307,
+      "x": 140.26185607910156,
+      "z": -61.15618133544922,
+      "seconds": 20.021,
       "collisionStops": 0
     },
     {
       "id": "market",
-      "x": 99.92440032958984,
-      "z": 172.5125732421875,
-      "seconds": 48.214,
+      "x": 100.16879272460938,
+      "z": 172.6325225830078,
+      "seconds": 48.375,
       "collisionStops": 0
     },
     {
       "id": "terminal",
-      "x": 79.1085433959961,
-      "z": -32.97577667236328,
-      "seconds": 43.906,
+      "x": 79.30764770507812,
+      "z": -33.47138214111328,
+      "seconds": 42.829,
       "collisionStops": 0
     },
     {
       "id": "private-garage",
-      "x": 136.01910400390625,
-      "z": 23.16455078125,
-      "seconds": 21.32,
+      "x": 136.04100036621094,
+      "z": 23.01508140563965,
+      "seconds": 21.107,
       "collisionStops": 0
     }
   ],
@@ -207,7 +211,7 @@
   ],
   "final": {
     "phase": "world",
-    "sessionId": "28626fcaafae4d5393cacf870c8f1ff9",
+    "sessionId": "f76a9618a3ad4c5c907b616d064f1d71",
     "zone": "",
     "message": "Back on the road.",
     "vehicleAssetId": "VEH-01",
@@ -226,6 +230,299 @@
     "recoveryPrompt": false,
     "lastSaveOk": true,
     "passengerTransfer": false,
+    "hud": {
+      "visible": true,
+      "mapOpen": false,
+      "pausedShown": false,
+      "warningFuel": false,
+      "warningCondition": false,
+      "balance": "Rp27,900",
+      "seats": "0/8",
+      "fuel": "100%",
+      "condition": "80%",
+      "speed": "0 km/h",
+      "prompt": "[G] Open garage",
+      "message": "Back on the road.",
+      "mapYaw": -27.552810668945312,
+      "minimapRadiusMetres": 75,
+      "destinations": [],
+      "minimap": [
+        {
+          "id": "fuel",
+          "kind": "fuel",
+          "x": 12.423563003540039,
+          "y": -69.33271026611328,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "recovery",
+          "kind": "recovery",
+          "x": -70.43055725097656,
+          "y": -1.2081375122070312,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "private-garage",
+          "kind": "garage",
+          "x": -0.5404199361801147,
+          "y": -0.8276553153991699,
+          "visible": true,
+          "rim": false
+        },
+        {
+          "id": "workshop",
+          "kind": "workshop",
+          "x": 0,
+          "y": 0,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:terminal",
+          "kind": "stop",
+          "x": -11.844175338745117,
+          "y": -69.46745300292969,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:terminal-b",
+          "kind": "stop",
+          "x": -46.02607727050781,
+          "y": 33.05530548095703,
+          "visible": true,
+          "rim": false
+        },
+        {
+          "id": "stop:market",
+          "kind": "stop",
+          "x": 70.24687194824219,
+          "y": 5.90040397644043,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:school",
+          "kind": "stop",
+          "x": 39.918704986572266,
+          "y": -54.697139739990234,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:residential-north",
+          "kind": "stop",
+          "x": 0,
+          "y": 0,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:kampung",
+          "kind": "stop",
+          "x": 0,
+          "y": 0,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:civic",
+          "kind": "stop",
+          "x": 0,
+          "y": 0,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:shopping",
+          "kind": "stop",
+          "x": 0,
+          "y": 0,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:hotel",
+          "kind": "stop",
+          "x": 0,
+          "y": 0,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:waterfront",
+          "kind": "stop",
+          "x": 0,
+          "y": 0,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:workshop",
+          "kind": "stop",
+          "x": -36.512596130371094,
+          "y": 60.26604080200195,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:home",
+          "kind": "stop",
+          "x": 47.743778228759766,
+          "y": -41.86092758178711,
+          "visible": false,
+          "rim": true
+        },
+        {
+          "id": "stop:community",
+          "kind": "stop",
+          "x": 0,
+          "y": 0,
+          "visible": false,
+          "rim": true
+        }
+      ],
+      "bigmap": [
+        {
+          "id": "fuel",
+          "kind": "fuel",
+          "x": 0.9099999666213989,
+          "y": 0.8050000071525574,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "recovery",
+          "kind": "recovery",
+          "x": 0.6449999809265137,
+          "y": 0.5249999761581421,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "private-garage",
+          "kind": "garage",
+          "x": 0.8400000333786011,
+          "y": 0.5525000095367432,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "workshop",
+          "kind": "workshop",
+          "x": 0.3824999928474426,
+          "y": 0.8374999761581421,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:terminal",
+          "kind": "stop",
+          "x": 0.699999988079071,
+          "y": 0.4124999940395355,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:terminal-b",
+          "kind": "stop",
+          "x": 0.699999988079071,
+          "y": 0.574999988079071,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:market",
+          "kind": "stop",
+          "x": 0.75,
+          "y": 0.9262499809265137,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:school",
+          "kind": "stop",
+          "x": 0.8500000238418579,
+          "y": 0.3412500023841858,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:residential-north",
+          "kind": "stop",
+          "x": 0.42500001192092896,
+          "y": 0.1274999976158142,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:kampung",
+          "kind": "stop",
+          "x": 0.4000000059604645,
+          "y": 0.2775000035762787,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:civic",
+          "kind": "stop",
+          "x": 0.13249999284744263,
+          "y": 0.3412500023841858,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:shopping",
+          "kind": "stop",
+          "x": 0.16999998688697815,
+          "y": 0.5912500023841858,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:hotel",
+          "kind": "stop",
+          "x": 0.19499999284744263,
+          "y": 0.7425000071525574,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:waterfront",
+          "kind": "stop",
+          "x": 0.23011544346809387,
+          "y": 0.8293329477310181,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:workshop",
+          "kind": "stop",
+          "x": 0.4504435360431671,
+          "y": 0.9261980056762695,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:home",
+          "kind": "stop",
+          "x": 0.8524999618530273,
+          "y": 0.3787499964237213,
+          "visible": false,
+          "rim": false
+        },
+        {
+          "id": "stop:community",
+          "kind": "stop",
+          "x": 0.42000001668930054,
+          "y": 0.5912500023841858,
+          "visible": false,
+          "rim": false
+        }
+      ]
+    },
     "passengerVisualVersion": "characters-v1",
     "condition": 80,
     "fuel": 100,
@@ -253,11 +550,11 @@
     ],
     "zoneCount": 13,
     "vehicleTriangleCount": 10057,
-    "x": 136.04293823242188,
-    "z": 22.20964813232422,
+    "x": 136.09628295898438,
+    "z": 21.983768463134766,
     "speed": 0,
-    "heading": 178.5701141357422,
-    "fps": 59.9953498840332,
+    "heading": 176.93191528320312,
+    "fps": 60.041500091552734,
     "paused": false,
     "balance": 27900,
     "occupied": 0,
@@ -279,9 +576,9 @@
         "visualY": 0.12400010973215103,
         "visualZ": -37.400001525878906,
         "scaleY": 1,
-        "localX": 60.01219940185547,
+        "localX": 61.690670013427734,
         "localY": 0.06400036811828613,
-        "localZ": 58.1302490234375
+        "localZ": 56.162418365478516
       },
       {
         "id": "terminal-school-2~1",
@@ -297,9 +594,9 @@
         "visualY": 0.12400010973215103,
         "visualZ": -37.400001525878906,
         "scaleY": 1,
-        "localX": 58.76258850097656,
+        "localX": 60.44246292114258,
         "localY": 0.06400036811828613,
-        "localZ": 58.161441802978516
+        "localZ": 56.22932052612305
       },
       {
         "id": "terminal-school-3~1",
@@ -315,9 +612,9 @@
         "visualY": 0.12400010973215103,
         "visualZ": -37.400001525878906,
         "scaleY": 1,
-        "localX": 57.512969970703125,
+        "localX": 59.19425582885742,
         "localY": 0.06400036811828613,
-        "localZ": 58.192630767822266
+        "localZ": 56.296226501464844
       },
       {
         "id": "terminal-school-4~1",
@@ -333,9 +630,9 @@
         "visualY": 0.12400012463331223,
         "visualZ": -37.400001525878906,
         "scaleY": 1,
-        "localX": 56.26335906982422,
+        "localX": 57.946048736572266,
         "localY": 0.06400038301944733,
-        "localZ": 58.22382354736328
+        "localZ": 56.363128662109375
       },
       {
         "id": "terminal-school-5~1",
@@ -351,9 +648,9 @@
         "visualY": 0.12400011718273163,
         "visualZ": -37.400001525878906,
         "scaleY": 1,
-        "localX": 55.01374816894531,
+        "localX": 56.69784164428711,
         "localY": 0.06400038301944733,
-        "localZ": 58.2550163269043
+        "localZ": 56.430030822753906
       },
       {
         "id": "terminal-school-6~1",
@@ -369,9 +666,9 @@
         "visualY": 0.12400012463331223,
         "visualZ": -38.25,
         "scaleY": 1,
-        "localX": 60.033409118652344,
+        "localX": 61.73616409301758,
         "localY": 0.06400038301944733,
-        "localZ": 58.97998046875
+        "localZ": 57.01120376586914
       },
       {
         "id": "terminal-school-7~1",
@@ -387,9 +684,9 @@
         "visualY": 0.12400012463331223,
         "visualZ": -38.25,
         "scaleY": 1,
-        "localX": 58.78379821777344,
+        "localX": 60.48795700073242,
         "localY": 0.06400038301944733,
-        "localZ": 59.011173248291016
+        "localZ": 57.07810592651367
       },
       {
         "id": "terminal-school-8~1",
@@ -405,9 +702,9 @@
         "visualY": 0.12400012463331223,
         "visualZ": -38.25,
         "scaleY": 1,
-        "localX": 57.5341796875,
+        "localX": 59.239749908447266,
         "localY": 0.06400038301944733,
-        "localZ": 59.042362213134766
+        "localZ": 57.14501190185547
       },
       {
         "id": "terminal-school-9",
@@ -423,9 +720,9 @@
         "visualY": 0.12400012463331223,
         "visualZ": -38.25,
         "scaleY": 1,
-        "localX": 56.284568786621094,
+        "localX": 57.99154281616211,
         "localY": 0.06400038301944733,
-        "localZ": 59.07355499267578
+        "localZ": 57.2119140625
       },
       {
         "id": "school-market-1",
@@ -437,13 +734,13 @@
         "archetype": "CHR_Student_01",
         "animation": "Walk",
         "visible": false,
-        "visualX": 101.05397033691406,
-        "visualY": 0.04899877682328224,
-        "visualZ": 168.95596313476562,
+        "visualX": 101.05447387695312,
+        "visualY": 0.04899877309799194,
+        "visualZ": 168.95448303222656,
         "scaleY": 1,
-        "localX": 31.316238403320312,
-        "localY": -0.011000961065292358,
-        "localZ": -147.57374572753906
+        "localX": 27.125316619873047,
+        "localY": -0.011000964790582657,
+        "localZ": -148.63558959960938
       },
       {
         "id": "market-terminal-1",
@@ -455,13 +752,13 @@
         "archetype": "CHR_Office_01",
         "animation": "Walk",
         "visible": false,
-        "visualX": 78.95426177978516,
+        "visualX": 78.9511489868164,
         "visualY": 0.04900012165307999,
-        "visualZ": -36.546592712402344,
+        "visualZ": -36.54954147338867,
         "scaleY": 1,
-        "localX": 58.53709411621094,
+        "localX": 60.196083068847656,
         "localY": -0.010999616235494614,
-        "localZ": 57.31339645385742
+        "localZ": 55.39085006713867
       },
       {
         "id": "terminal-b-terminal-1",
@@ -477,9 +774,9 @@
         "visualY": 0.12399965524673462,
         "visualZ": 32.400001525878906,
         "scaleY": 1,
-        "localX": 53.27199172973633,
+        "localX": 52.96195602416992,
         "localY": 0.06399992108345032,
-        "localZ": -11.523269653320312
+        "localZ": -13.269919395446777
       },
       {
         "id": "residential-north-terminal-1",
@@ -495,9 +792,9 @@
         "visualY": 0.12400085479021072,
         "visualZ": -151.39999389648438,
         "scaleY": 1,
-        "localX": 172.82269287109375,
+        "localX": 177.63458251953125,
         "localY": 0.06400111317634583,
-        "localZ": 169.34988403320312
+        "localZ": 164.1114959716797
       },
       {
         "id": "kampung-terminal-1",
@@ -513,9 +810,9 @@
         "visualY": 0.12400045245885849,
         "visualZ": -86.5999984741211,
         "scaleY": 1,
-        "localX": 176.2041473388672,
+        "localX": 179.1591339111328,
         "localY": 0.06400071084499359,
-        "localZ": 104.44527435302734
+        "localZ": 99.13679504394531
       },
       {
         "id": "civic-terminal-1",
@@ -531,9 +828,9 @@
         "visualY": 0.12400031089782715,
         "visualZ": -65.9000015258789,
         "scaleY": 1,
-        "localX": 282.654296875,
+        "localX": 284.8978271484375,
         "localY": 0.06400057673454285,
-        "localZ": 81.0816879272461
+        "localZ": 72.73953247070312
       },
       {
         "id": "shopping-terminal-1",
@@ -549,9 +846,9 @@
         "visualY": 0.12399965524673462,
         "visualZ": 34.099998474121094,
         "scaleY": 1,
-        "localX": 265.1636047363281,
+        "localX": 264.5671081542969,
         "localY": 0.06399992108345032,
-        "localZ": -18.512889862060547
+        "localZ": -26.314289093017578
       },
       {
         "id": "hotel-terminal-1",
@@ -567,9 +864,9 @@
         "visualY": 0.12399926036596298,
         "visualZ": 94.5999984741211,
         "scaleY": 1,
-        "localX": 253.65704345703125,
+        "localX": 251.3433074951172,
         "localY": 0.06399951875209808,
-        "localZ": -78.7445297241211
+        "localZ": -86.19234466552734
       },
       {
         "id": "waterfront-terminal-1",
@@ -585,9 +882,9 @@
         "visualY": 0.12399901449680328,
         "visualZ": 131.2718505859375,
         "scaleY": 1,
-        "localX": 237.76571655273438,
+        "localX": 234.421142578125,
         "localY": 0.06399928033351898,
-        "localZ": -115.03114318847656
+        "localZ": -122.00982666015625
       },
       {
         "id": "workshop-terminal-1",
@@ -603,9 +900,9 @@
         "visualY": 0.12399876862764359,
         "visualZ": 168.1388397216797,
         "scaleY": 1,
-        "localX": 149.6204833984375,
+        "localX": 145.32054138183594,
         "localY": 0.06399902701377869,
-        "localZ": -149.70941162109375
+        "localZ": -154.1539764404297
       },
       {
         "id": "home-terminal-1",
@@ -621,9 +918,9 @@
         "visualY": 0.1240001693367958,
         "visualZ": -46.099998474121094,
         "scaleY": 1,
-        "localX": -5.750173091888428,
+        "localX": -3.7490782737731934,
         "localY": 0.06400042772293091,
-        "localZ": 68.47447204589844
+        "localZ": 68.38243865966797
       },
       {
         "id": "community-terminal-1",
@@ -639,9 +936,9 @@
         "visualY": 0.12399965524673462,
         "visualZ": 34.099998474121094,
         "scaleY": 1,
-        "localX": 165.19471740722656,
+        "localX": 164.71041870117188,
         "localY": 0.06399992108345032,
-        "localZ": -16.017534255981445
+        "localZ": -20.962020874023438
       }
     ],
     "receipts": [
@@ -768,9 +1065,9 @@
     ]
   },
   "fps": {
-    "samples": 1298,
-    "p10": 59.93894577026367,
-    "median": 59.996498107910156
+    "samples": 1292,
+    "p10": 59.952117919921875,
+    "median": 59.995887756347656
   },
   "errors": []
 }

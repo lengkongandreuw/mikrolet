@@ -51,10 +51,10 @@ namespace Mikrolet
         private readonly List<Text> rowNames = new List<Text>(), rowStatus = new List<Text>();
         private readonly List<Image> rowImages = new List<Image>();
         private Button restoreButton;
+        private Image actionImage;
         private Text restoreLabel;
 
-        private static readonly Color Navy = Hex("23344A", .94f), NavyLight = Hex("33496A"), Cream = Hex("F2E6C8"),
-            Mint = Hex("7FCFB4"), Mustard = Hex("E8B04A"), Tomato = Hex("E0563F");
+        private HudSkin skin;
 
         /// <summary>Called by PrototypeGame once its passenger session exists.</summary>
         public void Bind(PrototypeGame owner, PassengerSession passengerSession)
@@ -67,6 +67,8 @@ namespace Mikrolet
             paint = game.vehicle.GetComponent<VehiclePaint>();
             if (game.parts != null) game.parts.debugKeys = false;
             font = game.status.font;
+            skin = game.hud != null ? game.hud.skin : null;
+            if (skin == null) throw new InvalidOperationException("The career screens need the HUD skin. Run MIKROLET/Phase 4/Apply HUD Setup.");
             Condition = Config.startCondition;
             Fuel = Config.startFuel;
 
@@ -160,7 +162,7 @@ namespace Mikrolet
             if (key == null) return;
             if (!GarageOpen)
             {
-                if (key.gKey.wasPressedThisFrame && !game.Paused)
+                if (key.gKey.wasPressedThisFrame && !game.Paused && !game.InputBlocked)
                 {
                     if (NearGarage == "") game.ShowMessage("Drive to a garage marker to customise the mikrolet.");
                     else if (game.vehicle.SpeedKmh >= PassengerSession.StopThresholdKmh) game.ShowMessage("Stop below 3 km/h to enter the garage.");
@@ -255,7 +257,7 @@ namespace Mikrolet
         {
             if (garageRoot == null) return;
             garageBalance.text = "Rp" + session.Economy.Balance.ToString("N0");
-            for (int i = 0; i < tabImages.Count; i++) tabImages[i].color = i == slotIndex ? Mustard : NavyLight;
+            for (int i = 0; i < tabImages.Count; i++) Skin(tabImages[i], i == slotIndex ? skin.buttonSelected : skin.buttonNormal);
             var items = SlotItems;
             for (int i = 0; i < rowNames.Count; i++)
             {
@@ -263,15 +265,15 @@ namespace Mikrolet
                 rowImages[i].gameObject.SetActive(used);
                 if (!used) continue;
                 var item = items[i];
-                rowNames[i].text = item.name + "  <color=" + (i == itemIndex ? "#7A4A12" : "#E8B04A") + ">" + item.brand + "</color>";
+                rowNames[i].text = item.name + "  <color=#2567A0>" + item.brand + "</color>";
                 rowStatus[i].text = Customization.Equipped(item.slot) == item.id ? "FITTED" : Customization.Owns(item.id) ? "OWNED" : "Rp" + item.price.ToString("N0");
-                rowImages[i].color = i == itemIndex ? Mint : NavyLight;
-                rowNames[i].color = rowStatus[i].color = i == itemIndex ? Hex("23344A") : Cream;
+                Skin(rowImages[i], i == itemIndex ? skin.buttonSelected : skin.buttonNormal);
             }
             var selected = Config.ItemById(GarageSelection);
             garageDetail.text = selected.description + (Customization.Owns(selected.id) ? "" : "\nPreviewing: not charged yet.");
             actionLabel.text = Customization.Equipped(selected.slot) == selected.id ? "FITTED" :
                 Customization.Owns(selected.id) ? "EQUIP" : "BUY & EQUIP  Rp" + selected.price.ToString("N0");
+            Skin(actionImage, Customization.Equipped(selected.slot) == selected.id ? skin.buttonDisabled : skin.buttonSelected);
             garageMessage.text = GarageMessage;
         }
 
@@ -323,7 +325,7 @@ namespace Mikrolet
             game.ShowMessage(message);
         }
 
-        // ---------- UI (built in code; final workshop artwork comes later) ----------
+        // ---------- UI (layout in code, artwork from the approved style B sprites) ----------
         private void BuildUi()
         {
             if (EventSystem.current == null)
@@ -337,54 +339,53 @@ namespace Mikrolet
             scaler.referenceResolution = new Vector2(1440, 1000);
             scaler.matchWidthOrHeight = .5f;
 
-            var panel = Box(canvasObject.transform, Navy, new Vector2(1, 0), new Vector2(1, 1), new Vector2(-500, 40), new Vector2(-40, -40));
+            var panel = Box(canvasObject.transform, skin.panel, 1.7f, new Vector2(1, .5f), new Vector2(1, .5f), new Vector2(-500, -380), new Vector2(-40, 380));
             garageRoot = panel.gameObject;
-            garageTitle = Label(panel, "GARAGE", 38, Cream, TextAnchor.UpperLeft, 28, 22, 404, 80);
-            garageBalance = Label(panel, "", 30, Mustard, TextAnchor.UpperRight, 232, 26, 200, 40);
+            garageTitle = Label(panel, "GARAGE", 38, UiKit.Navy, TextAnchor.UpperLeft, 34, 28, 300, 80);
+            garageBalance = Label(panel, "", 30, UiKit.Navy, TextAnchor.UpperRight, 226, 32, 200, 40);
             for (int i = 0; i < EconomyConfig.Slots.Length; i++)
             {
                 int slot = i;
-                var tab = ButtonBox(panel, 28 + i * 138, 112, 128, 46, () => SelectSlot(slot), out var tabText);
+                var tab = ButtonBox(panel, 26 + i * 137, 124, 134, 48, () => SelectSlot(slot), out var tabText);
+                tabText.fontSize = 19;
                 tabText.text = (i + 1) + "  " + EconomyConfig.Slots[i].ToUpperInvariant();
                 tabImages.Add(tab);
             }
             for (int i = 0; i < 4; i++)
             {
                 int row = i;
-                var image = ButtonBox(panel, 28, 174 + i * 62, 404, 54, () => SelectItem(row), out var name);
+                var image = ButtonBox(panel, 26, 186 + i * 62, 408, 56, () => SelectItem(row), out var name);
                 name.alignment = TextAnchor.MiddleLeft;
-                name.rectTransform.offsetMin = new Vector2(18, 0);
-                var status = Label(image.rectTransform, "", 20, Cream, TextAnchor.MiddleRight, 0, 0, 386, 54);
+                name.rectTransform.offsetMin = new Vector2(30, 0);
+                var status = Label(image.rectTransform, "", 20, UiKit.Navy, TextAnchor.MiddleRight, 0, 0, 362, 56);
                 rowImages.Add(image); rowNames.Add(name); rowStatus.Add(status);
             }
-            garageDetail = Label(panel, "", 20, Cream, TextAnchor.UpperLeft, 28, 428, 404, 52);
-            var action = ButtonBox(panel, 28, 486, 404, 58, Confirm, out actionLabel);
-            action.color = Mustard;
-            actionLabel.color = Hex("23344A");
-            var back = ButtonBox(panel, 28, 554, 404, 48, CloseGarage, out var backLabel);
+            garageDetail = Label(panel, "", 20, UiKit.Navy, TextAnchor.UpperLeft, 34, 442, 392, 52);
+            actionImage = ButtonBox(panel, 26, 500, 408, 60, Confirm, out actionLabel);
+            ButtonBox(panel, 26, 566, 408, 50, CloseGarage, out var backLabel);
             backLabel.text = "BACK TO ROAD";
-            garageMessage = Label(panel, "", 20, Mint, TextAnchor.UpperLeft, 28, 614, 404, 50);
-            Label(panel, "Q / E  tabs     W / S  choose     ENTER  buy or fit\nA / D or drag  rotate     ESC  back to road", 17, Cream, TextAnchor.UpperLeft, 28, 670, 404, 48);
+            garageMessage = Label(panel, "", 20, UiKit.Blue, TextAnchor.UpperLeft, 34, 626, 392, 50);
+            Label(panel, "Q / E  tabs    W / S  choose    ENTER  buy / fit\nA / D or drag  rotate    ESC  back to road", 16, UiKit.Muted, TextAnchor.UpperLeft, 34, 684, 360, 48);
             garageRoot.SetActive(false);
 
-            var prompt = Box(canvasObject.transform, Navy, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(-340, -170), new Vector2(340, 170));
+            var prompt = Box(canvasObject.transform, skin.panel, 1.9f, new Vector2(.5f, .5f), new Vector2(.5f, .5f), new Vector2(-340, -170), new Vector2(340, 170));
             promptRoot = prompt.gameObject;
-            Label(prompt, "SAVE DATA DAMAGED", 36, Tomato, TextAnchor.UpperLeft, 32, 28, 616, 50);
-            promptBody = Label(prompt, "", 22, Cream, TextAnchor.UpperLeft, 32, 86, 616, 90);
+            Label(prompt, "SAVE DATA DAMAGED", 36, UiKit.Red, TextAnchor.UpperLeft, 36, 30, 608, 50);
+            promptBody = Label(prompt, "", 22, UiKit.Navy, TextAnchor.UpperLeft, 36, 88, 608, 90);
             restoreButton = ButtonBox(prompt, 32, 186, 616, 54, RestoreBackup, out restoreLabel).GetComponent<Button>();
-            restoreButton.GetComponent<Image>().color = Mustard;
-            restoreLabel.color = Hex("23344A");
+            Skin(restoreButton.GetComponent<Image>(), skin.buttonSelected);
             ButtonBox(prompt, 32, 252, 616, 54, NewGameFromPrompt, out var newLabel);
             newLabel.text = "[N]  START A NEW GAME";
             promptRoot.SetActive(false);
         }
 
-        private static RectTransform Box(Transform parent, Color color, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax)
+        private static RectTransform Box(Transform parent, Sprite sprite, float borderScale, Vector2 anchorMin, Vector2 anchorMax, Vector2 offsetMin, Vector2 offsetMax)
         {
             var rect = new GameObject("Panel", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
             rect.SetParent(parent, false);
             rect.anchorMin = anchorMin; rect.anchorMax = anchorMax; rect.offsetMin = offsetMin; rect.offsetMax = offsetMax;
-            rect.GetComponent<Image>().color = color;
+            var image = rect.GetComponent<Image>();
+            image.sprite = sprite; image.type = Image.Type.Sliced; image.pixelsPerUnitMultiplier = borderScale;
             return rect;
         }
 
@@ -411,19 +412,17 @@ namespace Mikrolet
         {
             var image = new GameObject("Button", typeof(RectTransform), typeof(Image), typeof(Button)).GetComponent<Image>();
             Place(image.rectTransform, parent, x, y, w, h);
-            image.color = NavyLight;
+            UiKit.SetSprite(image, skin.buttonNormal, h);
             image.GetComponent<Button>().onClick.AddListener(() => onClick());
-            label = Label(image.rectTransform, "", 22, Cream, TextAnchor.MiddleCenter, 0, 0, w, h);
+            label = Label(image.rectTransform, "", 21, UiKit.Navy, TextAnchor.MiddleCenter, 0, 0, w, h);
             label.rectTransform.anchorMin = Vector2.zero; label.rectTransform.anchorMax = Vector2.one;
             label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
             return image;
         }
 
-        private static Color Hex(string hex, float alpha = 1)
+        private static void Skin(Image image, Sprite sprite)
         {
-            ColorUtility.TryParseHtmlString("#" + hex, out var color);
-            color.a = alpha;
-            return color;
+            if (image.sprite != sprite) UiKit.SetSprite(image, sprite, image.rectTransform.sizeDelta.y);
         }
     }
 }

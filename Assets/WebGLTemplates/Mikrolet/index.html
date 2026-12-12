@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="icon" href="data:,">
+    <style>
+      /* The game fills the window at every size, so the HUD corners are never cut off. */
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #21304A; }
+      #unity-canvas { display: block; width: 100vw; height: 100vh; outline: none; }
+      #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+        background: #21304A; color: #F5E9C8; font: 700 18px Arial, sans-serif; }
+      #loading h1 { margin: 0; font-size: 44px; letter-spacing: .08em; }
+      #track { width: min(320px, 70vw); height: 14px; border: 2px solid #F5E9C8; border-radius: 9px; overflow: hidden; }
+      #bar { width: 0; height: 100%; background: #7FD1B2; }
+      #banner { position: fixed; left: 16px; right: 16px; top: 16px; padding: 12px 16px; border-radius: 8px; background: #F5E9C8; color: #A8342C;
+        font: 700 16px Arial, sans-serif; white-space: pre-wrap; }
+      [hidden] { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loading"><h1>{{{ PRODUCT_NAME }}}</h1><div id="track"><div id="bar"></div></div><span>Loading the city</span></div>
+    <div id="banner" role="alert" hidden></div>
+    <script>
+      const canvas = document.querySelector('#unity-canvas'), loading = document.querySelector('#loading');
+      const bar = document.querySelector('#bar'), banner = document.querySelector('#banner');
+      function showBanner(message, type) {
+        banner.textContent = message;
+        banner.hidden = false;
+        if (type !== 'error') setTimeout(() => { banner.hidden = true; }, 5000);
+      }
+      const config = {
+        arguments: [],
+        dataUrl: 'Build/{{{ DATA_FILENAME }}}',
+        frameworkUrl: 'Build/{{{ FRAMEWORK_FILENAME }}}',
+        codeUrl: 'Build/{{{ CODE_FILENAME }}}',
+        streamingAssetsUrl: 'StreamingAssets',
+        companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+        productName: {{{ JSON.stringify(PRODUCT_NAME) }}},
+        productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+        showBanner,
+        // High-density screens would otherwise render up to four times the pixels.
+        devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+      };
+      const script = document.createElement('script');
+      script.src = 'Build/{{{ LOADER_FILENAME }}}';
+      script.onload = () => createUnityInstance(canvas, config, (progress) => { bar.style.width = 100 * progress + '%'; })
+        .then(() => { loading.hidden = true; canvas.focus(); })
+        .catch((error) => showBanner('The game could not start.\n' + error, 'error'));
+      script.onerror = () => showBanner('The game files could not be loaded. Check the connection and reload the page.', 'error');
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

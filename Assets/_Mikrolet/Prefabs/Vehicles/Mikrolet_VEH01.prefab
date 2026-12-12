@@ -1477,7 +1477,7 @@ GameObject:
   - component: {fileID: 789190519080807799}
   - component: {fileID: 7561702630237722408}
   - component: {fileID: 3779503767004020499}
-  - component: {fileID: 6142161777856011457}
+  - component: {fileID: 7929576910944424637}
   m_Layer: 0
   m_Name: Mikrolet_VEH01
   m_TagString: Untagged
@@ -1652,7 +1652,7 @@ MonoBehaviour:
     objects:
     - {fileID: 6707253832112272561}
   debugKeys: 1
---- !u!114 &6142161777856011457
+--- !u!114 &7929576910944424637
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

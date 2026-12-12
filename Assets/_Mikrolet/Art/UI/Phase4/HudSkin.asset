@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 11a1e35243af6a8478730f2482c5597c, type: 3}
+  m_Name: HudSkin
+  m_EditorClassIdentifier: Assembly-CSharp::Mikrolet.HudSkin
+  panel: {fileID: 21300000, guid: 0ddd8a5cc3fe32b4ab4365d9b5deb6aa, type: 3}
+  card: {fileID: 21300000, guid: 6fb1ece8180b0aa45930297459095148, type: 3}
+  buttonNormal: {fileID: 21300000, guid: ea2ead100d62d6840ac9864d6b71dfd1, type: 3}
+  buttonSelected: {fileID: 21300000, guid: 3f25c2028b72b254aa8b9773e71d80f0, type: 3}
+  buttonDisabled: {fileID: 21300000, guid: 31b226e9dee0d8e488885813ec3e84bb, type: 3}
+  keycap: {fileID: 21300000, guid: c82538f23b07b834280bde800eafa237, type: 3}
+  gaugeFrame: {fileID: 21300000, guid: 9cd6a783877f438449ada1686a7f1306, type: 3}
+  gaugeFill: {fileID: 21300000, guid: de4b406c40e742d48addddfb1a7b5dfe, type: 3}
+  minimapFrame: {fileID: 21300000, guid: 3610e697c64284f4e82e1ee9c749bdb5, type: 3}
+  bigmapFrame: {fileID: 21300000, guid: 137d9461ac4cc7145ad1a04e93ad73b5, type: 3}
+  player: {fileID: 21300000, guid: d881419494809f6428da24089216d3a7, type: 3}
+  stop: {fileID: 21300000, guid: 8bc55713564c7c841acfa089ccac0527, type: 3}
+  destination: {fileID: 21300000, guid: ae19b0872f9ed61448c7768a932096bc, type: 3}
+  garage: {fileID: 21300000, guid: 9fab0eb1ebab43e4a8e65984c9851752, type: 3}
+  workshop: {fileID: 21300000, guid: cf16e978d0ebe374d9a65a029de9d36c, type: 3}
+  fuel: {fileID: 21300000, guid: e8e5325bb9559954d9f6164c60e5548d, type: 3}
+  recovery: {fileID: 21300000, guid: 184945d397292d643b8151134e560f0d, type: 3}
+  money: {fileID: 21300000, guid: 5419e1ed0163bc24dbf7e5a50eb92fd5, type: 3}
+  passenger: {fileID: 21300000, guid: b4f145fee00b4714a9b922db9ddc6acf, type: 3}
+  fuelLevel: {fileID: 21300000, guid: f0072fc3e5566ce4494eea6dbd772114, type: 3}
+  condition: {fileID: 21300000, guid: 018d21de125cb7b44a7d45f61e8ee64a, type: 3}
+  warning: {fileID: 21300000, guid: 3792aa0b4337bff488bb308923ba9259, type: 3}

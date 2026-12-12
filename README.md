@@ -82,6 +82,9 @@ collision and one-time fare settlement. See
 [`Documentation/Passengers-Gameplay/README.md`](Documentation/Passengers-Gameplay/README.md)
 for the setup, build and acceptance evidence. Other Phase 4 systems remain separate.
 
+The driving HUD, minimap and city map (4A, **M** opens the map) are described in
+[`Documentation/PHASE-4A-REPORT.md`](Documentation/PHASE-4A-REPORT.md).
+
 Complete and review one phase before proceeding. Phase 0 does not demonstrate final visual quality, production performance or a completed game.
 
 ## Technical references

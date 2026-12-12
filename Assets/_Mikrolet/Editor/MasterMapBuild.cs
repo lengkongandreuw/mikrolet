@@ -410,6 +410,8 @@ namespace Mikrolet.Editor
                 PhaseThreeSetup.Apply();
                 PassengerGameplaySetup.Apply();
                 PhaseFourPassengerChecks.Run();
+                PhaseFourHudSetup.Apply();
+                PhaseFourHudChecks.Run();
                 EditorBuildSettings.scenes = new[] { new EditorBuildSettingsScene(ScenePath, true) };
                 EditorSceneManager.playModeStartScene = AssetDatabase.LoadAssetAtPath<SceneAsset>(ScenePath);
                 File.WriteAllText("Documentation/main-map-build-result.json", "{\"result\":\"building\"}");

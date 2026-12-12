@@ -20,6 +20,8 @@ function expectedFare(zones, pickup, destination, condition = 80, comfort = 0) {
   const base = economy.categories.find(c => c.id === category).baseFare;
   return Math.max(100, roundHalfEven(base * factor * (.75 + condition / 400) * (1 + Math.min(comfort, economy.maxComfortBonus)) / 100) * 100);
 }
+const hudOut = path.join(root, 'Documentation/Phase4-HUD');
+fs.mkdirSync(hudOut, { recursive: true });
 const SAVE_KEY = 'mikrolet.save.v1';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const browser = spawn('C:/Program Files/Google/Chrome/Application/chrome.exe', [
@@ -154,6 +156,56 @@ async function main() {
   const moved=await state();assert(dist([initial.x,initial.z],[moved.x,moved.z])>.3,'Vehicle must move beyond the legacy ±37m bounds');
   checks.drivingBeyondLegacyBounds=true;
 
+  // ---------- Phase 4A: HUD, minimap and city map, checked against positions computed here ----------
+  const snap=async name=>{const shot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(hudOut,name),Buffer.from(shot.data,'base64'));};
+  // Telemetry cannot see a HUD that the page itself cuts off, so the canvas must fill the window exactly.
+  async function checkPage(width,height) {
+    const box=await evaluate(`(()=>{const r=document.querySelector('#unity-canvas').getBoundingClientRect(),d=document.documentElement;return {x:r.x,y:r.y,w:r.width,h:r.height,iw:innerWidth,ih:innerHeight,cw:d.clientWidth,ch:d.clientHeight};})()`);
+    assert.deepEqual(box,{x:0,y:0,w:width,h:height,iw:width,ih:height,cw:width,ch:height},'the game fills the window without scrollbars');
+  }
+  const hudSettled=async()=>{await wait(350);return state();};
+  // Camera offset (12, 19, -20) looking 3 m ahead of the van gives the minimap's fixed turn.
+  const yaw=Math.atan2(-12,23);
+  function checkHud(s) {
+    assert(s.hud.visible&&!s.hud.mapOpen,'driving HUD is shown');
+    assert.equal(s.hud.balance,'Rp'+s.balance.toLocaleString('en-US'));assert.equal(s.hud.seats,s.occupied+'/8');
+    assert.equal(s.hud.fuel,s.fuel+'%');assert.equal(s.hud.condition,s.condition+'%');
+    assert.equal(s.hud.speed,Math.round(Math.abs(s.speed)*3.6)+' km/h');
+    const due=new Set(s.passengers.filter(p=>p.state==='Onboard'||p.state==='Boarding').map(p=>p.destination));
+    assert.deepEqual([...s.hud.destinations].sort(),[...due].sort(),'destination panel lists exactly the passengers on board');
+    const places=[...s.zones.map(z=>({...z,id:'stop:'+z.id})),...s.garages,{id:'fuel',x:164,z:122},{id:'recovery',x:58,z:10}];
+    assert.equal(s.hud.minimap.length,places.length);
+    const reach=s.hud.minimapRadiusMetres*.94;
+    for(const place of places){
+      const m=s.hud.minimap.find(v=>v.id===place.id);assert(m,'minimap marker '+place.id);
+      const target=due.has(place.id.replace('stop:',''))&&place.id.startsWith('stop:');
+      assert.equal(m.kind==='destination',target,'destination icon for '+place.id);
+      const dx=place.x-s.x,dz=place.z-s.z,far=Math.hypot(dx,dz)>reach;
+      assert.equal(m.rim,far,'rim state of '+place.id);assert.equal(m.visible,!far||target,'visibility of '+place.id);
+      if(!m.visible)continue;
+      let x=dx*Math.cos(yaw)-dz*Math.sin(yaw),y=dx*Math.sin(yaw)+dz*Math.cos(yaw);
+      if(far){const k=reach/Math.hypot(x,y);x*=k;y*=k;}
+      assert(Math.hypot(m.x-x,m.y-y)<1,`minimap position of ${place.id}: ${m.x},${m.y} expected ${x},${y}`);
+    }
+    return places;
+  }
+  async function checkCityMap(name) {
+    const before=await hudSettled();const places=checkHud(before);
+    await press('m',350);let s=await state();assert(s.hud.mapOpen&&!s.hud.visible,'M opens the city map');
+    for(const place of places){
+      const m=s.hud.bigmap.find(v=>v.id===place.id);
+      assert(m.visible&&Math.abs(m.x-(place.x+200)/400)<.002&&Math.abs(m.y-(place.z+200)/400)<.002,'city map position of '+place.id);
+    }
+    await snap(name);
+    await keyboard('w',true);await wait(500);await keyboard('w',false);s=await state();
+    assert(dist([before.x,before.z],[s.x,s.z])<.05,'van stands still while the city map is open');
+    await press('e',200);await press('g',200);s=await state();
+    assert.equal(s.occupied,before.occupied);assert.equal(s.garageOpen,false,'game keys are ignored on the city map');
+    await press('Escape',350);s=await state();
+    assert(!s.hud.mapOpen&&!s.paused&&s.hud.visible,'Esc closes the city map without pausing');
+    await press('m',250);await press('m',350);s=await state();assert(!s.hud.mapOpen&&!s.paused,'M also closes the city map');
+  }
+
   async function driveTo(id) {
     let s=await state();const zone=s.zones.find(z=>z.id===id)||s.garages.find(g=>g.id===id);assert(zone,id);
     const arrived=v=>v.zone===id||v.nearGarage===id;
@@ -186,7 +238,10 @@ async function main() {
     throw new Error('Driving timeout '+id+': '+JSON.stringify(await state()));
   }
 
+  await checkPage(characterTest?1280:1440,characterTest?720:1000);checkHud(await hudSettled());checks.hudShowsRealState=true;
+  await checkCityMap('city-map-empty.png');checks.cityMapPositionsAndInput=true;
   await driveTo('terminal');
+  assert.equal((await hudSettled()).hud.prompt,'[E] Pick up / drop off');await snap('hud-at-stop.png');checks.promptAtStop=true;
   await keys(['w']);await until(s=>s.speed*3.6>3.5,'moving pickup speed gate');await press('e');await stop();
   assert.equal((await state()).occupied,0);checks.movingPickupRejected=true;
   if((await state()).zone!=='terminal')await driveTo('terminal');
@@ -214,7 +269,9 @@ async function main() {
   const fareCheck=s=>{for(const t of s.passengers.filter(t=>t.state==='Onboard'||t.state==='Boarding'))
     assert.equal(t.fare,expectedFare(s.zones,t.pickup,t.destination),'fare for '+t.id);};
   fareCheck(await state());checks.faresFollowConfigFormula=true;
-  await press('p');const paused=await state();await keys(['w']);await wait(400);await keys([]);
+  checkHud(await hudSettled());await checkCityMap('city-map-destination.png');await snap('hud-destination.png');checks.destinationOnBothMaps=true;
+  await press('p');const paused=await state();assert.equal((await hudSettled()).hud.pausedShown,true);await snap('hud-paused.png');
+  await press('m',250);assert.equal((await state()).hud.mapOpen,false,'no map while paused');await keys(['w']);await wait(400);await keys([]);
   assert.equal((await state()).paused,true);assert(dist([paused.x,paused.z],[(await state()).x,(await state()).z])<.05);await press('p');checks.pause=true;
 
   const lockedFares=new Map();
@@ -250,6 +307,7 @@ async function main() {
 
   // Garage: preview is free, a purchase charges once, unaffordable items are refused, previews revert on exit.
   await driveTo('private-garage');
+  assert.equal((await hudSettled()).hud.prompt,'[G] Open garage');
   await press('g',400);let g=await state();assert.equal(g.garageOpen,true);assert.equal(g.garageSlot,'paint');
   const beforeGarage=g.balance;const parked=[g.x,g.z];
   await keyboard('w',true);await wait(500);await keyboard('w',false);
@@ -267,11 +325,13 @@ async function main() {
   assert.match(g.garageMessage,/Not enough money/);checks.garageRefusesUnaffordable=true;
   const wheelShot=await call('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(out,'phase3-garage-wheels.png'),Buffer.from(wheelShot.data,'base64'));
   await press('Escape',500);g=await state();
+  assert((await hudSettled()).hud.visible,'HUD returns after the garage');
   assert.equal(g.garageOpen,false);assert.equal(g.wheelId,'wheel-stock');assert.equal(g.paintId,'paint-mint');checks.garageExitRevertsPreview=true;
   await keyboard('w',true);await wait(500);await stop();assert(dist(parked,[(await state()).x,(await state()).z])>.2,'driving resumes after the garage');
   final=await state();
-  await call('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});await wait(500);
-  assert.equal((await state()).mapId,'MasterMap-v2');checks.resize=true;
+  await call('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});await wait(700);await checkPage(1024,768);
+  assert.equal((await state()).mapId,'MasterMap-v2');checkHud(await hudSettled());await snap('hud-1024x768.png');
+  await press('m',350);await snap('city-map-1024x768.png');await press('m',350);checks.resize=true;
   const reloadInto=async label=>{const id=(await state()).sessionId;await call('Page.reload',{ignoreCache:false});
     return until(s=>s.sessionId!==id&&s.mapId==='MasterMap-v2',label,120000);};
   const fresh=await reloadInto('reloaded session');

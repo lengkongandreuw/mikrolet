@@ -37,7 +37,10 @@ namespace Mikrolet
         [Tooltip("Phase 3 career layer: config fares, garage and save. Empty in the phase scenes.")]
         public CareerController career;
         public PassengerPresentation passengerPresentation;
+        [Tooltip("Phase 4 HUD with the minimap and city map. Empty in the phase scenes, which keep the diagnostic text.")]
+        public HudController hud;
         private PassengerSession session;
+        private int messageStamp;
         private string message = "Welcome to the terminal. Stop and press E to board a passenger.";
         private bool paused;
         private float clock, telemetryClock, smoothDelta = 1f / 60;
@@ -50,6 +53,7 @@ namespace Mikrolet
             public string paintId, saveStatus, nearGarage, garageSlot, garageSelection, garageMessage, notice;
             public bool garageOpen, recoveryPrompt, lastSaveOk;
             public bool passengerTransfer;
+            public HudController.View hud;
             public string passengerVisualVersion;
             public int condition, fuel, saveWrites, completedTotal;
             public List<string> owned = new List<string>();
@@ -92,6 +96,8 @@ namespace Mikrolet
             if (passengerPresentation != null) passengerPresentation.Bind(this, session);
             if (career != null) controls.text += "     G  Garage";
             else if (parts != null) controls.text += "     1  Wheels     2  Bumper";
+            // Same view direction as the follow camera, so up on the minimap is up on screen.
+            if (hud != null) hud.Bind(this, session, Mathf.Atan2(-cameraOffset.x, 3 - cameraOffset.z) * Mathf.Rad2Deg);
             followCamera.transform.position = vehicle.transform.position + cameraOffset;
             followCamera.transform.LookAt(vehicle.transform.position + Vector3.forward * 3);
             Report();
@@ -100,16 +106,16 @@ namespace Mikrolet
         {
             if (session == null) return;
             var key = Keyboard.current;
-            bool blocked = career != null && career.BlocksInput;
+            bool blocked = InputBlocked;
             if (!blocked && key != null && (key.pKey.wasPressedThisFrame || key.escapeKey.wasPressedThisFrame)) paused = !paused;
             if (!paused && !blocked)
             {
                 clock += Time.deltaTime;
                 session.Tick(Time.deltaTime);
                 if (!blocked && key != null && key.eKey.wasPressedThisFrame)
-                    message = session.Interact(CurrentZone(), vehicle.SpeedKmh);
+                    ShowMessage(session.Interact(CurrentZone(), vehicle.SpeedKmh));
             }
-            bool transferring = passengerPresentation != null && passengerPresentation.IsTransferring;
+            bool transferring = Transferring;
             if (transferring) vehicle.StopForPassengers();
             vehicle.Paused = paused || blocked || transferring;
             UpdateVisuals();
@@ -125,7 +131,10 @@ namespace Mikrolet
             return "";
         }
         public bool Paused => paused;
-        public void ShowMessage(string text) { message = text; }
+        /// <summary>A career screen or the city map is open, so driving and passenger keys are ignored.</summary>
+        public bool InputBlocked => (career != null && career.BlocksInput) || (hud != null && hud.BlocksInput);
+        public bool Transferring => passengerPresentation != null && passengerPresentation.IsTransferring;
+        public void ShowMessage(string text) { message = text; messageStamp++; }
         public Vector3 ZonePosition(string id) => Zone(id).position;
         public List<string> ZoneIds()
         {
@@ -135,6 +144,7 @@ namespace Mikrolet
         }
         public void SetHudVisible(bool visible)
         {
+            if (hud != null) { hud.SetVisible(visible); return; }
             foreach (var text in new[] { status, controls, objective, feedback }) if (text != null) text.enabled = visible;
         }
         private PrototypeZone Zone(string id)
@@ -146,7 +156,7 @@ namespace Mikrolet
         {
             if (passengerPresentation != null)
             {
-                passengerPresentation.Render(paused || (career != null && career.BlocksInput));
+                passengerPresentation.Render(paused || InputBlocked);
                 return;
             }
             for (int i = 0; i < session.Trips.Count; i++)
@@ -168,6 +178,18 @@ namespace Mikrolet
                 visual.gameObject.SetActive(trip.state != PassengerState.Despawned);
                 visual.localScale = trip.state == PassengerState.Onboard ? new Vector3(0.24f, 0.3f, 0.24f) : new Vector3(0.5f, 0.8f, 0.5f);
             }
+        }
+        private void ShowDiagnosticText(string destination, string currentZone)
+        {
+            status.text = "MIKROLET / " + (mapId == "prototype" ? "DRIVING PROTOTYPE" : "MASTER MAP V2") + "\nRp" + session.Economy.Balance.ToString("N0") + "    SEATS " + session.OccupiedSeats + "/8" +
+                (career != null ? "    CONDITION " + career.Condition + "%" : "") + "\n" +
+                Mathf.RoundToInt(vehicle.SpeedKmh) + " km/h    " + (paused ? "PAUSED" : Mathf.RoundToInt(1 / Mathf.Max(0.001f, smoothDelta)) + " FPS") +
+                "\nCOMPLETED " + session.CompletedCount + "    " + (currentZone == "" ? "ON THE ROAD" : Zone(currentZone).title);
+            objective.text = destination;
+            string hint = currentZone != "" && vehicle.SpeedKmh < 3 ? "[ E ]  PICK UP / DROP OFF" : "Stop inside a marked zone below 3 km/h.";
+            if (passengerPresentation != null && passengerPresentation.IsTransferring) hint = "Passengers are boarding / getting off. Please wait before driving.";
+            if (career != null && career.NearGarage != "" && !career.GarageOpen) hint = vehicle.SpeedKmh < 3 ? "[ G ]  OPEN GARAGE" : "Stop at the garage marker to customise.";
+            feedback.text = message + "\n" + hint + (career != null && career.Notice != "" ? "\n" + career.Notice : "");
         }
         private void Report()
         {
@@ -194,15 +216,8 @@ namespace Mikrolet
                 bool active = targets.ContainsKey(zone.id);
                 zone.marker.material.SetColor("_BaseColor", active ? new Color(1, 0.77f, 0.22f) : new Color(0.45f, 0.73f, 0.63f));
             }
-            status.text = "MIKROLET / " + (mapId == "prototype" ? "DRIVING PROTOTYPE" : "MASTER MAP V2") + "\nRp" + session.Economy.Balance.ToString("N0") + "    SEATS " + session.OccupiedSeats + "/8" +
-                (career != null ? "    CONDITION " + career.Condition + "%" : "") + "\n" +
-                Mathf.RoundToInt(vehicle.SpeedKmh) + " km/h    " + (paused ? "PAUSED" : Mathf.RoundToInt(1 / Mathf.Max(0.001f, smoothDelta)) + " FPS") +
-                "\nCOMPLETED " + session.CompletedCount + "    " + (currentZone == "" ? "ON THE ROAD" : Zone(currentZone).title);
-            objective.text = destination;
-            string hint = currentZone != "" && vehicle.SpeedKmh < 3 ? "[ E ]  PICK UP / DROP OFF" : "Stop inside a marked zone below 3 km/h.";
-            if (passengerPresentation != null && passengerPresentation.IsTransferring) hint = "Passengers are boarding / getting off. Please wait before driving.";
-            if (career != null && career.NearGarage != "" && !career.GarageOpen) hint = vehicle.SpeedKmh < 3 ? "[ G ]  OPEN GARAGE" : "Stop at the garage marker to customise.";
-            feedback.text = message + "\n" + hint + (career != null && career.Notice != "" ? "\n" + career.Notice : "");
+            if (hud != null) hud.Refresh(currentZone, message, messageStamp);
+            else ShowDiagnosticText(destination, currentZone);
             var state = new State { phase = developmentPhase, vehicleAssetId = vehicleAssetId, vehicleTriangleCount = vehicleTriangleCount,
                 sessionId = sessionId, zone = currentZone, message = message,
                 x = vehicle.transform.position.x, z = vehicle.transform.position.z, speed = vehicle.Speed,
@@ -220,6 +235,7 @@ namespace Mikrolet
                 state.completedTotal = career.CompletedTotal; state.notice = career.Notice; state.owned = career.Customization.Owned();
                 foreach (var spot in career.garages) state.garages.Add(new GarageView { id = spot.id, title = spot.title, x = spot.position.x, z = spot.position.z });
             }
+            if (hud != null) state.hud = hud.Current;
             state.passengerVisualVersion = passengerPresentation != null ? "characters-v1" : "capsules";
             state.passengerTransfer = passengerPresentation != null && passengerPresentation.IsTransferring;
             for (int i = 0; i < session.Trips.Count; i++)
