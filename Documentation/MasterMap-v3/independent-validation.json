@@ -1,0 +1,25 @@
+{
+  "result": "passed",
+  "checks": {
+    "roads_unchanged": true,
+    "stops_unchanged": true,
+    "anchors_unchanged": true,
+    "building_bounds_match": true,
+    "no_building_overlap": true,
+    "all_districts_improved": true,
+    "plant_count_matches": true,
+    "all_12_plant_variants": true,
+    "plants_clear_buildings_roads_bays": true,
+    "all_fuel_grades": true,
+    "fuel_assemblies_not_collapsed": true,
+    "meshes_have_materials": true,
+    "meshes_have_uv": true,
+    "finite_geometry": true
+  },
+  "new_buildings": 56,
+  "new_plants": 960,
+  "unique_meshes": 122,
+  "building_conflicts": [],
+  "plant_conflicts": [],
+  "missing_uv": []
+}

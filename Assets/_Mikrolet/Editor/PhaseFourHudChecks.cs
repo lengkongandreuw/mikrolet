@@ -10,6 +10,8 @@ namespace Mikrolet.Editor
     public static class PhaseFourHudChecks
     {
         private static readonly List<string> cases = new List<string>();
+        [Serializable] private sealed class CompletionCounts { public int total_buildings; }
+        [Serializable] private sealed class CompletionManifest { public CompletionCounts checks; }
 
         [UnityEditor.MenuItem("MIKROLET/Phase 4/Run HUD Checks")]
         public static void Run()
@@ -22,7 +24,10 @@ namespace Mikrolet.Editor
 
             var map = MapData.Load();
             Check(map.mapId == game.mapId, "map data belongs to the main map");
-            Check(map.roads.Length == 30 && map.districts.Length == 10 && map.buildings.Length == 52, "30 roads, 10 districts and 52 buildings");
+            int buildings = map.mapId == "MasterMap-v3" ? JsonUtility.FromJson<CompletionManifest>(
+                File.ReadAllText("Assets/_Mikrolet/Art/Environment/WorldCompletion/WorldCompletion.json")).checks.total_buildings : 52;
+            Check(map.roads.Length == 30 && map.districts.Length == 10 && map.buildings.Length == buildings,
+                "30 roads, 10 districts and building count matching the authoring manifest");
             foreach (var zone in game.zones)
                 Check(RoadGap(map, zone.position) < 4.5f, "stop " + zone.id + " lies beside a drawn road");
             foreach (var spot in game.career.garages)

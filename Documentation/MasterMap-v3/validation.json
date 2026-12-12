@@ -1,0 +1,33 @@
+{
+  "result": "passed",
+  "existing_buildings": 52,
+  "new_buildings": 56,
+  "total_buildings": 108,
+  "existing_vegetation": 123,
+  "new_vegetation": 960,
+  "total_vegetation": 1083,
+  "vegetation_variants": {
+    "VEG_TreeSlender": 165,
+    "VEG_TreeRound": 115,
+    "VEG_TreeBroad": 122,
+    "VEG_ShrubUpright": 84,
+    "VEG_ShrubRound": 77,
+    "VEG_ShrubFlowering": 83,
+    "VEG_ShrubCluster": 54,
+    "VEG_PalmTall": 68,
+    "VEG_PalmShort": 77,
+    "VEG_HedgeStraight_2m": 39,
+    "VEG_HedgeCorner_2m": 25,
+    "VEG_BananaClump": 51
+  },
+  "props": 54,
+  "new_triangles": 2060512,
+  "roads_unchanged": true,
+  "stops_unchanged": true,
+  "anchors_unchanged": true,
+  "fuel_grades": [
+    "Large",
+    "Small",
+    "Retail"
+  ]
+}

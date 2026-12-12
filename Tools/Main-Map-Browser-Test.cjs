@@ -6,7 +6,10 @@ const { spawn } = require('node:child_process');
 const assert = require('node:assert/strict');
 const root = path.resolve(__dirname, '..');
 const characterTest = process.env.MIKROLET_CHARACTER_TEST === '1';
-const out = characterTest ? path.join(root, 'Documentation/Passengers-Gameplay') : path.join(root, 'Documentation');
+const worldCompletionTest = process.env.MIKROLET_WORLD_COMPLETION_TEST === '1';
+const expectedMapId = worldCompletionTest ? 'MasterMap-v3' : process.env.MIKROLET_EXPECTED_MAP_ID ||
+  (fs.existsSync(path.join(root, 'Assets/_Mikrolet/Art/Environment/WorldCompletion/WorldCompletion.json')) ? 'MasterMap-v3' : 'MasterMap-v2');
+const out = worldCompletionTest ? path.join(root, 'Documentation/MasterMap-v3/Browser') : characterTest ? path.join(root, 'Documentation/Passengers-Gameplay') : path.join(root, 'Documentation');
 fs.mkdirSync(out, { recursive: true });
 const layout = JSON.parse(fs.readFileSync(path.join(root, 'Documentation/MasterMap-v2/layout.json')));
 const economy = JSON.parse(fs.readFileSync(path.join(root, 'Assets/_Mikrolet/Resources/MikroletEconomy.json')));
@@ -20,7 +23,7 @@ function expectedFare(zones, pickup, destination, condition = 80, comfort = 0) {
   const base = economy.categories.find(c => c.id === category).baseFare;
   return Math.max(100, roundHalfEven(base * factor * (.75 + condition / 400) * (1 + Math.min(comfort, economy.maxComfortBonus)) / 100) * 100);
 }
-const hudOut = path.join(root, 'Documentation/Phase4-HUD');
+const hudOut = worldCompletionTest ? path.join(out, 'HUD') : path.join(root, 'Documentation/Phase4-HUD');
 fs.mkdirSync(hudOut, { recursive: true });
 const SAVE_KEY = 'mikrolet.save.v1';
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -131,11 +134,11 @@ async function main() {
   await call('Emulation.setDeviceMetricsOverride',{width:characterTest?1280:1440,height:characterTest?720:1000,deviceScaleFactor:1,mobile:false});
   const version=await call('Browser.getVersion');const startTime=Date.now();
   await call('Page.navigate',{url:require('./preview-config.cjs').URL});
-  const first=await until(s=>s.mapId==='MasterMap-v2'&&s.scene==='MasterMap','main map loaded',180000);
+  const first=await until(s=>s.mapId===expectedMapId&&s.scene==='MasterMap','main map loaded',180000);
   const loadMs=Date.now()-startTime;
   // Start from empty browser storage so the run is repeatable.
   await evaluate('localStorage.clear()');await call('Page.reload',{ignoreCache:false});
-  const initial=await until(s=>s.sessionId!==first.sessionId&&s.mapId==='MasterMap-v2','clean session',120000);
+  const initial=await until(s=>s.sessionId!==first.sessionId&&s.mapId===expectedMapId,'clean session',120000);
   assert.equal(initial.saveStatus,'New');assert.equal(initial.garages.length,2);assert.equal(initial.paintId,'paint-stock');
   assert.equal(initial.zoneCount,13);assert.equal(initial.vehicleAssetId,'VEH-01');assert.equal(initial.balance,10000);
   assert.equal(initial.passengers.length,21);assert(Math.abs(initial.x-103)<.1&&Math.abs(initial.z-10)<.1);
@@ -330,10 +333,10 @@ async function main() {
   await keyboard('w',true);await wait(500);await stop();assert(dist(parked,[(await state()).x,(await state()).z])>.2,'driving resumes after the garage');
   final=await state();
   await call('Emulation.setDeviceMetricsOverride',{width:1024,height:768,deviceScaleFactor:1,mobile:false});await wait(700);await checkPage(1024,768);
-  assert.equal((await state()).mapId,'MasterMap-v2');checkHud(await hudSettled());await snap('hud-1024x768.png');
+  assert.equal((await state()).mapId,expectedMapId);checkHud(await hudSettled());await snap('hud-1024x768.png');
   await press('m',350);await snap('city-map-1024x768.png');await press('m',350);checks.resize=true;
   const reloadInto=async label=>{const id=(await state()).sessionId;await call('Page.reload',{ignoreCache:false});
-    return until(s=>s.sessionId!==id&&s.mapId==='MasterMap-v2',label,120000);};
+    return until(s=>s.sessionId!==id&&s.mapId===expectedMapId,label,120000);};
   const fresh=await reloadInto('reloaded session');
   assert.equal(fresh.saveStatus,'Loaded');assert.equal(fresh.balance,final.balance);assert.equal(fresh.paintId,'paint-mint');
   assert(fresh.owned.includes('paint-mint'));assert.equal(fresh.completedTotal,10);assert.equal(fresh.completed,0);assert.equal(fresh.zoneCount,13);
