@@ -11,7 +11,7 @@ Dokumen ini menyerahkan hasil aset kepada programmer gameplay.
 | 0 — Pom bensin FUEL-01 | 21 modul dan 3 rakitan tersedia; divalidasi ulang dan di-commit tanpa membuat ulang model |
 | 1 — Pilihan gaya UI | Dua mockup GPT Images tersedia; pengguna memilih B |
 | 2 — UI final B | 22 PNG RGBA selesai, diimpor ke Unity sebagai Sprite, beserta `.meta`, manifest dan bukti review |
-| 3 — Kendaraan lalu lintas | TRF_Hatchback tiga warna tersedia untuk review; SUV/truk/bus belum dibuat. Lihat `Traffic/README.md` |
+| 3 — Kendaraan lalu lintas | Hatchback disetujui; SUV/truk/bus masing-masing tiga warna kini tersedia untuk review. Lihat `Traffic/FLEET-REVIEW.md` |
 | 4 — Penumpang | Belum dimulai |
 | 5 — Lampu lalu lintas / zebra cross | Belum dimulai; menunggu paket sebelumnya disetujui |
 
@@ -139,8 +139,8 @@ menggambar desain UI. Sumber AI dipertahankan.
 5. Jika memakai kit pom bensin, impor model secara terpisah, buat prefab dan
    collider yang mempertahankan jalur masuk, lalu tempatkan lewat pekerjaan
    scene/gameplay yang memang diizinkan untuk programmer.
-6. Review increment TRF_Hatchback pada `Traffic/README.md`, yang sudah tersedia
-   bersama bukti perbandingan mobil pemain. Tunggu persetujuan sebelum jenis lain.
+6. Review armada lengkap pada `Traffic/FLEET-REVIEW.md`, termasuk SUV/truk/bus
+   dengan bukti perbandingan mobil pemain. Tunggu persetujuan sebelum Paket 4.
 
 Pekerjaan aset ini tidak mengubah `Scripts/`, `Editor/`, `Scenes/`, `Resources/`,
 prefab mobil pemain, UserDrop atau isi referensi pengguna. Console bebas error

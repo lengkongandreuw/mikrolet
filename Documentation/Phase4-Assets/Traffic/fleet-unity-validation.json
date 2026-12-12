@@ -1,0 +1,148 @@
+{
+  "result": "passed",
+  "newVariantCount": 9,
+  "sharedMaterialCountIncludingHatchback": 1,
+  "paletteResolution": [
+    512,
+    512
+  ],
+  "variants": [
+    {
+      "id": "TRF_SUV_Mint",
+      "passed": true,
+      "triangles": 2228,
+      "meshCount": 5,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "driverRightX": 0.34,
+      "dimensionsXYZ": [
+        1.7,
+        1.85249782,
+        3.8
+      ],
+      "ground": -1.78813934E-07
+    },
+    {
+      "id": "TRF_SUV_Sand",
+      "passed": true,
+      "triangles": 2228,
+      "meshCount": 5,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "driverRightX": 0.34,
+      "dimensionsXYZ": [
+        1.7,
+        1.85249782,
+        3.8
+      ],
+      "ground": -1.78813934E-07
+    },
+    {
+      "id": "TRF_SUV_Rose",
+      "passed": true,
+      "triangles": 2228,
+      "meshCount": 5,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "driverRightX": 0.34,
+      "dimensionsXYZ": [
+        1.7,
+        1.85249782,
+        3.8
+      ],
+      "ground": -1.78813934E-07
+    },
+    {
+      "id": "TRF_BoxTruck_Mint",
+      "passed": true,
+      "triangles": 2726,
+      "meshCount": 5,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "driverRightX": 0.36,
+      "dimensionsXYZ": [
+        1.80000007,
+        2.49500012,
+        4.8
+      ],
+      "ground": -2.38418579E-07
+    },
+    {
+      "id": "TRF_BoxTruck_Sand",
+      "passed": true,
+      "triangles": 2726,
+      "meshCount": 5,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "driverRightX": 0.36,
+      "dimensionsXYZ": [
+        1.80000007,
+        2.49500012,
+        4.8
+      ],
+      "ground": -2.38418579E-07
+    },
+    {
+      "id": "TRF_BoxTruck_Coral",
+      "passed": true,
+      "triangles": 2726,
+      "meshCount": 5,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "driverRightX": 0.36,
+      "dimensionsXYZ": [
+        1.80000007,
+        2.49500012,
+        4.8
+      ],
+      "ground": -2.38418579E-07
+    },
+    {
+      "id": "TRF_Bus_Mint",
+      "passed": true,
+      "triangles": 2186,
+      "meshCount": 5,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "driverRightX": 0.4,
+      "dimensionsXYZ": [
+        2.05,
+        2.38500047,
+        5.8
+      ],
+      "ground": -2.38418579E-07
+    },
+    {
+      "id": "TRF_Bus_Cream",
+      "passed": true,
+      "triangles": 2186,
+      "meshCount": 5,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "driverRightX": 0.4,
+      "dimensionsXYZ": [
+        2.05,
+        2.38500047,
+        5.8
+      ],
+      "ground": -2.38418579E-07
+    },
+    {
+      "id": "TRF_Bus_Rose",
+      "passed": true,
+      "triangles": 2186,
+      "meshCount": 5,
+      "sharedMaterial": true,
+      "axlesCorrect": true,
+      "driverRightX": 0.4,
+      "dimensionsXYZ": [
+        2.05,
+        2.38500047,
+        5.8
+      ],
+      "ground": -2.38418579E-07
+    }
+  ],
+  "activeScene": "Assets/_Mikrolet/Scenes/MasterMap.unity",
+  "sceneDirty": false
+}

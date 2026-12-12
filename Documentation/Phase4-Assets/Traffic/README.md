@@ -1,6 +1,7 @@
 # Paket 3 — TRF_Hatchback untuk review
 
-Status: **hatchback pertama siap review; kendaraan lain belum dibuat**.
+Status: **hatchback disetujui untuk kelanjutan Paket 3**. SUV, truk dan bus
+kini tersedia pada [review armada traffic](FLEET-REVIEW.md).
 Model dibuat dengan Blender 4.2 melalui Blender MCP; FBX dan render dihasilkan
 oleh proses Blender background terpisah. Tidak memakai Tripo.
 
@@ -106,5 +107,6 @@ tidak disertakan dalam commit hatchback. Tidak melakukan reset terhadap file itu
 Prefab pemain, Scripts, Editor, Scenes, Resources dan sumber UserDrop/References
 tidak diubah oleh increment hatchback.
 
-Tunggu review pengguna terhadap bentuk/proporsi sebelum membuat SUV, truk boks
-atau bus. Commit hasil increment ini lokal di `fase-4-aset`; push menunggu izin.
+Pengguna sudah mengizinkan SUV, truk boks dan bus setelah hatchback. Hasil
+armada lengkap menunggu review pada `FLEET-REVIEW.md`; karakter belum dimulai.
+Commit increment disimpan lokal di `fase-4-aset`; push menunggu izin.

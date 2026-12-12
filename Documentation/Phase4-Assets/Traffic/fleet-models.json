@@ -1,0 +1,70 @@
+{
+  "status": "Blender and Unity validated; awaiting fleet review",
+  "models": [
+    {
+      "id": "TRF_SUV",
+      "triangles": 2228,
+      "dimensions_blender_xyz": [
+        1.7000000476837158,
+        3.799999952316284,
+        1.8524974584579468
+      ],
+      "colors": [
+        "Mint",
+        "Sand",
+        "Rose"
+      ],
+      "radius": 0.31,
+      "material_count": 1,
+      "texture": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "TRF_BoxTruck",
+      "triangles": 2726,
+      "dimensions_blender_xyz": [
+        1.8000000715255737,
+        4.800000190734863,
+        2.494999885559082
+      ],
+      "colors": [
+        "Mint",
+        "Sand",
+        "Coral"
+      ],
+      "radius": 0.32,
+      "material_count": 1,
+      "texture": [
+        512,
+        512
+      ]
+    },
+    {
+      "id": "TRF_Bus",
+      "triangles": 2186,
+      "dimensions_blender_xyz": [
+        2.049999952316284,
+        5.800000190734863,
+        2.384999990463257
+      ],
+      "colors": [
+        "Mint",
+        "Cream",
+        "Rose"
+      ],
+      "radius": 0.34,
+      "material_count": 1,
+      "texture": [
+        512,
+        512
+      ]
+    }
+  ],
+  "palette_sha256": "72f2c11eacaa15d9ae840db893ec76589760f8de58fab461d2ba855dcb1a755b",
+  "material": "Traffic_Palette",
+  "steering": "RHD anchors; opaque windows, no interior",
+  "blender_forward": "-Y",
+  "unity_forward": "+Z"
+}

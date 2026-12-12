@@ -55,6 +55,6 @@ persetujuan gaya. Validasi Sprite hasil Paket 2 dicatat terpisah pada
 Pengguna sudah memilih B. Paket 2 disiapkan berdasarkan pilihan tersebut:
 lihat [laporan UI final](PACKAGE-2-UI.md), [perbandingan ikon 24 px](icons-24px-comparison.png),
 dan [review komponen](ui-components-review.png). Paket 2 telah diserahkan melalui push atas izin pengguna.
-Increment Paket 3 kini berisi [TRF_Hatchback untuk review](Traffic/README.md),
-termasuk tiga warna, bukti perbandingan dan validasi. SUV/truk/bus menunggu
-persetujuan hatchback; Paket 4–5 belum dimulai.
+Paket 3 kini berisi hatchback yang sudah disetujui serta [SUV, truk dan bus](Traffic/FLEET-REVIEW.md),
+masing-masing tiga warna, prefab dan bukti validasi/perbandingan. Armada lengkap
+menunggu review; Paket 4–5 belum dimulai.

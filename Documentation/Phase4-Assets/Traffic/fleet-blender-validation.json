@@ -1,0 +1,184 @@
+{
+  "result": "passed",
+  "variant_count": 9,
+  "shared_material_count": 1,
+  "palette": [
+    512,
+    512
+  ],
+  "palette_sha256": "72f2c11eacaa15d9ae840db893ec76589760f8de58fab461d2ba855dcb1a755b",
+  "models": [
+    {
+      "model": "TRF_SUV",
+      "style": "Mint",
+      "triangles": 2228,
+      "mesh_count": 5,
+      "windows_outward": 6,
+      "dimensions": [
+        1.7000000476837158,
+        3.799999952316284,
+        1.8524974584579468
+      ],
+      "ground": 0.0
+    },
+    {
+      "model": "TRF_SUV",
+      "style": "Sand",
+      "triangles": 2228,
+      "mesh_count": 5,
+      "windows_outward": 6,
+      "dimensions": [
+        1.7000000476837158,
+        3.799999952316284,
+        1.8524974584579468
+      ],
+      "ground": 0.0
+    },
+    {
+      "model": "TRF_SUV",
+      "style": "Rose",
+      "triangles": 2228,
+      "mesh_count": 5,
+      "windows_outward": 6,
+      "dimensions": [
+        1.7000000476837158,
+        3.799999952316284,
+        1.8524974584579468
+      ],
+      "ground": 0.0
+    },
+    {
+      "model": "TRF_BoxTruck",
+      "style": "Mint",
+      "triangles": 2726,
+      "mesh_count": 5,
+      "windows_outward": 3,
+      "dimensions": [
+        1.8000000715255737,
+        4.800000190734863,
+        2.494999885559082
+      ],
+      "ground": 0.0
+    },
+    {
+      "model": "TRF_BoxTruck",
+      "style": "Sand",
+      "triangles": 2726,
+      "mesh_count": 5,
+      "windows_outward": 3,
+      "dimensions": [
+        1.8000000715255737,
+        4.800000190734863,
+        2.494999885559082
+      ],
+      "ground": 0.0
+    },
+    {
+      "model": "TRF_BoxTruck",
+      "style": "Coral",
+      "triangles": 2726,
+      "mesh_count": 5,
+      "windows_outward": 3,
+      "dimensions": [
+        1.8000000715255737,
+        4.800000190734863,
+        2.494999885559082
+      ],
+      "ground": 0.0
+    },
+    {
+      "model": "TRF_Bus",
+      "style": "Mint",
+      "triangles": 2186,
+      "mesh_count": 5,
+      "windows_outward": 13,
+      "dimensions": [
+        2.049999952316284,
+        5.800000190734863,
+        2.384999990463257
+      ],
+      "ground": 0.0
+    },
+    {
+      "model": "TRF_Bus",
+      "style": "Cream",
+      "triangles": 2186,
+      "mesh_count": 5,
+      "windows_outward": 13,
+      "dimensions": [
+        2.049999952316284,
+        5.800000190734863,
+        2.384999990463257
+      ],
+      "ground": 0.0
+    },
+    {
+      "model": "TRF_Bus",
+      "style": "Rose",
+      "triangles": 2186,
+      "mesh_count": 5,
+      "windows_outward": 13,
+      "dimensions": [
+        2.049999952316284,
+        5.800000190734863,
+        2.384999990463257
+      ],
+      "ground": 0.0
+    }
+  ],
+  "roundtrips": [
+    {
+      "file": "TRF_SUV_Mint.fbx",
+      "triangles": 2228
+    },
+    {
+      "file": "TRF_SUV_Sand.fbx",
+      "triangles": 2228
+    },
+    {
+      "file": "TRF_SUV_Rose.fbx",
+      "triangles": 2228
+    },
+    {
+      "file": "TRF_BoxTruck_Mint.fbx",
+      "triangles": 2726
+    },
+    {
+      "file": "TRF_BoxTruck_Sand.fbx",
+      "triangles": 2726
+    },
+    {
+      "file": "TRF_BoxTruck_Coral.fbx",
+      "triangles": 2726
+    },
+    {
+      "file": "TRF_Bus_Mint.fbx",
+      "triangles": 2186
+    },
+    {
+      "file": "TRF_Bus_Cream.fbx",
+      "triangles": 2186
+    },
+    {
+      "file": "TRF_Bus_Rose.fbx",
+      "triangles": 2186
+    }
+  ],
+  "checks": [
+    "five meshes",
+    "triangle budget",
+    "positive face area",
+    "finite vertices",
+    "UV",
+    "unit scale",
+    "round wheels",
+    "centered wheel axles",
+    "ground contact",
+    "target length",
+    "centered origin",
+    "RHD markers",
+    "outward glass normals",
+    "palette unchanged",
+    "nine FBX imports"
+  ]
+}
